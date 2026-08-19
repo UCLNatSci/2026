@@ -391,6 +391,26 @@ document.write(`
 <div><p>Try experimenting with the value of <code class="docutils literal notranslate"><span class="pre">r</span></code>. Don’t make the value too big - values less than 0.1 are best. Can you find values of <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">q</span></code> and <code class="docutils literal notranslate"><span class="pre">r</span></code> which result in repeated “waves” of infection (as we know, this scenario is quite realistic!)</p>
 </div></blockquote>
 </section>
+
+<p>To visualise the totals of each state over time, add the following code to a new cell in your notebook:</p>
+<div class="highlight-python notranslate">
+<div class="highlight"><pre><span></span>susceptible = np.sum(grid_all == 0, axis=(1, 2))
+infected    = np.sum(grid_all == 1, axis=(1, 2))
+recovered   = np.sum(grid_all == 2, axis=(1, 2))
+time_steps  = np.arange(len(grid_all))
+fig2 = plt.figure(figsize=(8, 5))
+plt.plot(time_steps, susceptible, label=&quot;Susceptible&quot;, color=&quot;blue&quot;)
+plt.plot(time_steps, infected,    label=&quot;Infected&quot;,    color=&quot;red&quot;)
+plt.plot(time_steps, recovered,   label=&quot;Recovered&quot;,   color=&quot;green&quot;)
+plt.xlabel(&quot;Time step&quot;)
+plt.ylabel(&quot;Number of cells&quot;)
+plt.title(&quot;SIR Epidemic Simulation&quot;)
+plt.legend()
+plt.grid(True, alpha=0.3)
+fig2
+</pre></div>
+</div>
+    
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
 <div class="docutils container" id="id2">

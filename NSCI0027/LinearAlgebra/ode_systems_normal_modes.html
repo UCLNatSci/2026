@@ -1,0 +1,754 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>19. Systems of ODEs, Coupled Oscillators and Normal Modes &#8212; NSCI0027</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css?v=20b57f81" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/_static/mystyle.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'LinearAlgebra/ode_systems_normal_modes';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="20. Lagrange Multipliers" href="lagrange_multipliers.html" />
+    <link rel="prev" title="18. Matrix Diagonalisation" href="diagonalisation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="NSCI0027 - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="NSCI0027 - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to Linear Algebra and Vector Calculus
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Background Methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Background/integration.html">1. Integration - Arc Length and Solids of Revolution</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Vector Calculus Methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../VectorCalculus/coordinatesystems.html">2. Coordinate Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../VectorCalculus/multidimensional_integrals.html">3. Multidimensional Integrals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../VectorCalculus/grad_div_curl.html">4. Vector Differential Operators: Gradient, Divergence and Curl</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../VectorCalculus/line_and_surface_integrals.html">5. Line and Surface Integrals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../VectorCalculus/vector_calculus_theorems.html">6. Vector Calculus Theorems</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Linear Algebra Methods</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="matrices.html">7. Matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="echelon_form.html">8. Linear Systems of Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vectors.html">9. Vectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_equations.html">10. Matrix Equation <span class="math notranslate nohighlight">\(Ax = b\)</span></a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_independence.html">11. Linear Independence and Bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="subspaces.html">12. Linear Subspaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_maps.html">13. Linear Transformations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="composition.html">14. Composing Linear Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inverses.html">15. Inverses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="determinants.html">16. Determinants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eigenvectors.html">17. Eigenvalues and Eigenvectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagonalisation.html">18. Matrix Diagonalisation</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">19. Systems of ODEs, Coupled Oscillators and Normal Modes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lagrange_multipliers.html">20. Lagrange Multipliers</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/LinearAlgebra/ode_systems_normal_modes.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Systems of ODEs, Coupled Oscillators and Normal Modes</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">19.1. Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-order-linear-systems-dot-x-ax">19.2. First-Order Linear Systems <span class="math notranslate nohighlight">\(\dot{x} = Ax\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coupled-oscillators-and-normal-modes">19.3. Coupled Oscillators and Normal Modes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-two-coupled-oscillators-a-2d-system">19.4. Worked Example: Two Coupled Oscillators (a 2D System)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-three-coupled-oscillators-a-3d-system">19.5. Worked Example: Three Coupled Oscillators (a 3D System)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">19.6. Solutions</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="systems-of-odes-coupled-oscillators-and-normal-modes">
+<h1><span class="section-number">19. </span>Systems of ODEs, Coupled Oscillators and Normal Modes<a class="headerlink" href="#systems-of-odes-coupled-oscillators-and-normal-modes" title="Link to this heading">#</a></h1>
+<section id="motivation">
+<h2><span class="section-number">19.1. </span>Motivation<a class="headerlink" href="#motivation" title="Link to this heading">#</a></h2>
+<p>Recall the simple undamped oscillator, satisfying the second order differential equation</p>
+<div class="math notranslate nohighlight">
+\[\ddot{x} + \omega^2 x = 0,\]</div>
+<p>with general solution <span class="math notranslate nohighlight">\(x(t) = A\cos(\omega t) + B\sin(\omega t)\)</span>.</p>
+<p>Now suppose that instead of a single mass, we have several masses connected together, for example by springs, so that the motion of each mass depends on the positions of the others. This gives us not one differential equation but a <strong>system</strong> of coupled differential equations. In this chapter we see that diagonalisation is exactly the tool we need to solve such systems: the eigenvectors of the coupled system correspond to special patterns of motion called <strong>normal modes</strong>, in which every mass oscillates at the same frequency.</p>
+</section>
+<section id="first-order-linear-systems-dot-x-ax">
+<h2><span class="section-number">19.2. </span>First-Order Linear Systems <span class="math notranslate nohighlight">\(\dot{x} = Ax\)</span><a class="headerlink" href="#first-order-linear-systems-dot-x-ax" title="Link to this heading">#</a></h2>
+<p>We first consider the general theory for a first-order system of <span class="math notranslate nohighlight">\(n\)</span> coupled linear ODEs, which we can write in matrix form as</p>
+<div class="math notranslate nohighlight">
+\[\dot{x}(t) = Ax(t),\]</div>
+<p>where <span class="math notranslate nohighlight">\(x(t) = \begin{pmatrix}x_1(t)\\\vdots\\x_n(t)\end{pmatrix}\)</span> and <span class="math notranslate nohighlight">\(A\)</span> is a constant <span class="math notranslate nohighlight">\((n\times n)\)</span> matrix.</p>
+<div class="admonition-solving-dot-x-ax-by-diagonalisation admonition">
+<p class="admonition-title">Solving <span class="math notranslate nohighlight">\(\dot{x}=Ax\)</span> by Diagonalisation</p>
+<p>Suppose <span class="math notranslate nohighlight">\(A\)</span> has eigenvalues <span class="math notranslate nohighlight">\(\lambda_1,\ldots,\lambda_n\)</span> with corresponding eigenvectors <span class="math notranslate nohighlight">\(v_1,\ldots,v_n\)</span>. Try a solution of the form</p>
+<div class="math notranslate nohighlight">
+\[x(t) = v e^{\lambda t}\]</div>
+<p>for some constant vector <span class="math notranslate nohighlight">\(v\)</span> and scalar <span class="math notranslate nohighlight">\(\lambda\)</span>. Substituting into <span class="math notranslate nohighlight">\(\dot{x}=Ax\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\lambda v e^{\lambda t} = Av e^{\lambda t} \quad\Longrightarrow\quad Av = \lambda v.\]</div>
+<p>So <span class="math notranslate nohighlight">\(x(t) = ve^{\lambda t}\)</span> is a solution exactly when <span class="math notranslate nohighlight">\(v\)</span> is an eigenvector of <span class="math notranslate nohighlight">\(A\)</span> with eigenvalue <span class="math notranslate nohighlight">\(\lambda\)</span>. The general solution is a linear combination of these:</p>
+<div class="math notranslate nohighlight">
+\[x(t) = c_1v_1e^{\lambda_1t} + \cdots + c_nv_ne^{\lambda_nt},\]</div>
+<p>where the constants <span class="math notranslate nohighlight">\(c_i\)</span> are fixed by the initial condition <span class="math notranslate nohighlight">\(x(0)\)</span>, using <span class="math notranslate nohighlight">\(\begin{pmatrix}c_1\\\vdots\\c_n\end{pmatrix} = X^{-1}x(0)\)</span> where <span class="math notranslate nohighlight">\(X\)</span> is the matrix of eigenvectors.</p>
+</div>
+<div class="tip admonition">
+<p class="admonition-title">Example</p>
+<p>A single oscillator <span class="math notranslate nohighlight">\(\ddot{x}+\omega^2x=0\)</span> can be written as a first-order system. Let <span class="math notranslate nohighlight">\(y_1=x\)</span> and <span class="math notranslate nohighlight">\(y_2=\dot{x}\)</span>, so that</p>
+<div class="math notranslate nohighlight">
+\[\dot{y}_1 = y_2, \qquad \dot{y}_2 = -\omega^2y_1,\]</div>
+<p>or in matrix form <span class="math notranslate nohighlight">\(\dot{y}=Ay\)</span> with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{pmatrix}0&amp;1\\-\omega^2&amp;0\end{pmatrix}.\end{split}\]</div>
+<p><strong>Solution</strong></p>
+<p>The characteristic equation is <span class="math notranslate nohighlight">\(\lambda^2+\omega^2=0\)</span>, giving complex eigenvalues <span class="math notranslate nohighlight">\(\lambda = \pm i\omega\)</span>. For <span class="math notranslate nohighlight">\(\lambda=i\omega\)</span>, solving <span class="math notranslate nohighlight">\((A-i\omega I)v=0\)</span> gives <span class="math notranslate nohighlight">\(v=\begin{pmatrix}1\\i\omega\end{pmatrix}\)</span>, and for <span class="math notranslate nohighlight">\(\lambda=-i\omega\)</span> we get <span class="math notranslate nohighlight">\(v = \begin{pmatrix}1\\-i\omega\end{pmatrix}\)</span>.</p>
+<p>The general solution is therefore</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}y(t) = c_1\begin{pmatrix}1\\i\omega\end{pmatrix}e^{i\omega t} + c_2\begin{pmatrix}1\\-i\omega\end{pmatrix}e^{-i\omega t}.\end{split}\]</div>
+<p>Matching <span class="math notranslate nohighlight">\(y(0) = \begin{pmatrix}x_0\\v_0\end{pmatrix}\)</span> gives <span class="math notranslate nohighlight">\(c_1 = \frac{1}{2}\left(x_0 - \frac{iv_0}{\omega}\right)\)</span> and <span class="math notranslate nohighlight">\(c_2=\frac{1}{2}\left(x_0+\frac{iv_0}{\omega}\right)\)</span>. Taking the first component <span class="math notranslate nohighlight">\(y_1(t)=x(t)\)</span> and simplifying (the imaginary parts cancel, as they must since <span class="math notranslate nohighlight">\(x(t)\)</span> is real):</p>
+<div class="math notranslate nohighlight">
+\[x(t) = x_0\cos(\omega t) + \frac{v_0}{\omega}\sin(\omega t),\]</div>
+<p>recovering the familiar simple harmonic motion solution.</p>
+</div>
+<p>This example previews the key idea of the chapter: complex eigenvalues <span class="math notranslate nohighlight">\(\pm i\omega\)</span> correspond to oscillation at (angular) frequency <span class="math notranslate nohighlight">\(\omega\)</span>. We now apply this directly to systems of <em>coupled</em> oscillators.</p>
+</section>
+<section id="coupled-oscillators-and-normal-modes">
+<h2><span class="section-number">19.3. </span>Coupled Oscillators and Normal Modes<a class="headerlink" href="#coupled-oscillators-and-normal-modes" title="Link to this heading">#</a></h2>
+<p>Consider <span class="math notranslate nohighlight">\(n\)</span> masses, connected to each other (and possibly to fixed walls) by springs. To find the equations of motion, we apply Hooke’s law to <em>each spring in turn</em>, then Newton’s second law to <em>each mass in turn</em>. Because every mass is attached to at least one spring shared with a neighbour, the resulting equations are coupled together - the motion of one mass appears in the equation of motion for another.</p>
+<div class="admonition-hooke-s-law-sign-convention admonition">
+<p class="admonition-title">Hooke’s Law: Sign Convention</p>
+<p>For a spring of natural length <span class="math notranslate nohighlight">\(\ell_0\)</span> and spring constant <span class="math notranslate nohighlight">\(k\)</span>, connecting two points a distance <span class="math notranslate nohighlight">\(\ell\)</span> apart, the spring exerts a restoring force of magnitude <span class="math notranslate nohighlight">\(k(\ell-\ell_0)\)</span> directed so as to return the spring to its natural length: it pulls inward if stretched (<span class="math notranslate nohighlight">\(\ell&gt;\ell_0\)</span>) and pushes outward if compressed (<span class="math notranslate nohighlight">\(\ell&lt;\ell_0\)</span>).</p>
+<p>When we measure everything relative to the <em>equilibrium</em> configuration (where every spring is already at its natural length), the quantity <span class="math notranslate nohighlight">\((\ell-\ell_0)\)</span> - the <strong>extension</strong> of the spring - is simply the <em>difference in displacement</em> of the two ends of the spring, with a sign depending on which end we are considering.</p>
+</div>
+<p>For a general such system, if <span class="math notranslate nohighlight">\(M\)</span> is the (diagonal) mass matrix and <span class="math notranslate nohighlight">\(K\)</span> is the matrix built from the spring constants (found below by assembling Hooke’s law for every spring), Newton’s second law for the whole system takes the matrix form</p>
+<div class="math notranslate nohighlight">
+\[M\ddot{x} = -Kx.\]</div>
+<p>If all the masses are equal to <span class="math notranslate nohighlight">\(m\)</span>, this simplifies to</p>
+<div class="math notranslate nohighlight">
+\[\ddot{x} = -Ax, \qquad A = \frac{1}{m}K.\]</div>
+<div class="admonition-definition-normal-modes admonition">
+<p class="admonition-title">Definition: Normal Modes</p>
+<p>Look for a solution in which <em>every</em> mass oscillates at the same frequency <span class="math notranslate nohighlight">\(\omega\)</span> and passes through equilibrium at the same time:</p>
+<div class="math notranslate nohighlight">
+\[x(t) = v\cos(\omega t - \varphi)\]</div>
+<p>for some constant vector <span class="math notranslate nohighlight">\(v\)</span> and phase <span class="math notranslate nohighlight">\(\varphi\)</span>. Substituting into <span class="math notranslate nohighlight">\(\ddot{x}=-Ax\)</span>, and using <span class="math notranslate nohighlight">\(\ddot{x}(t) = -\omega^2v\cos(\omega t-\varphi)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[-\omega^2v\cos(\omega t-\varphi) = -Av\cos(\omega t-\varphi).\]</div>
+<p>Since this must hold for <em>all</em> <span class="math notranslate nohighlight">\(t\)</span>, we can divide through by <span class="math notranslate nohighlight">\(\cos(\omega t - \varphi)\)</span> (except at isolated instants where it is zero, but by continuity the equation must still hold there too), leaving</p>
+<div class="math notranslate nohighlight">
+\[Av = \omega^2v.\]</div>
+<p>So <span class="math notranslate nohighlight">\(v\)</span> must be an eigenvector of <span class="math notranslate nohighlight">\(A\)</span>, and the allowed frequencies <span class="math notranslate nohighlight">\(\omega\)</span> satisfy <span class="math notranslate nohighlight">\(\omega^2=\lambda\)</span> for an eigenvalue <span class="math notranslate nohighlight">\(\lambda\)</span> of <span class="math notranslate nohighlight">\(A\)</span>. Each such pair <span class="math notranslate nohighlight">\((\omega, v)\)</span> is called a <strong>normal mode</strong>: a pattern of motion in which the relative displacements of the masses (given by <span class="math notranslate nohighlight">\(v\)</span>) stay fixed, while the whole pattern oscillates at the single frequency <span class="math notranslate nohighlight">\(\omega\)</span>.</p>
+</div>
+<p>Because <span class="math notranslate nohighlight">\(A\)</span> is real and symmetric here (a consequence of Newton’s third law - the force each mass exerts on its neighbour is equal and opposite), its eigenvalues are guaranteed to be real, and in fact non-negative, so that <span class="math notranslate nohighlight">\(\omega=\sqrt{\lambda}\)</span> is always a genuine (real) frequency.</p>
+<p>The general solution is the superposition of all the normal modes:</p>
+<div class="math notranslate nohighlight">
+\[x(t) = \sum_{i=1}^n v_i\left(A_i\cos(\omega_it) + B_i\sin(\omega_it)\right),\]</div>
+<p>where <span class="math notranslate nohighlight">\(\omega_i = \sqrt{\lambda_i}\)</span>, and the <span class="math notranslate nohighlight">\(2n\)</span> constants <span class="math notranslate nohighlight">\(A_i, B_i\)</span> are fixed by the <span class="math notranslate nohighlight">\(2n\)</span> initial conditions <span class="math notranslate nohighlight">\(x(0)\)</span> and <span class="math notranslate nohighlight">\(\dot{x}(0)\)</span>.</p>
+</section>
+<section id="worked-example-two-coupled-oscillators-a-2d-system">
+<h2><span class="section-number">19.4. </span>Worked Example: Two Coupled Oscillators (a 2D System)<a class="headerlink" href="#worked-example-two-coupled-oscillators-a-2d-system" title="Link to this heading">#</a></h2>
+<p>Consider two equal masses <span class="math notranslate nohighlight">\(m\)</span>, connected to two fixed walls and to each other by three identical springs of spring constant <span class="math notranslate nohighlight">\(k\)</span>, as shown in <a class="reference internal" href="#two-mass-chain"><span class="std std-numref">Fig. 19.1</span></a>. Let <span class="math notranslate nohighlight">\(x_1,x_2\)</span> denote the displacement of each mass from its own equilibrium position (positive to the right).</p>
+<figure class="align-default" id="two-mass-chain">
+<a class="reference internal image-reference" href="../_images/two_mass_chain.png"><img alt="../_images/two_mass_chain.png" src="../_images/two_mass_chain.png" style="width: 550px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 19.1 </span><span class="caption-text">Two masses <span class="math notranslate nohighlight">\(m\)</span> connected to fixed walls and to each other by three springs of spring constant <span class="math notranslate nohighlight">\(k\)</span>. The dashed lines mark the equilibrium position of each mass, and <span class="math notranslate nohighlight">\(x_1,x_2\)</span> are measured from these lines.</span><a class="headerlink" href="#two-mass-chain" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Deriving the equation of motion for mass 1.</strong> Mass 1 is attached to two springs: the left-hand spring (connecting it to the wall) and the middle spring (connecting it to mass 2).</p>
+<ul class="simple">
+<li><p><em>Left-hand spring:</em> one end is fixed to the wall, the other is attached to mass 1. If mass 1 moves right by <span class="math notranslate nohighlight">\(x_1\)</span>, this spring stretches by exactly <span class="math notranslate nohighlight">\(x_1\)</span> (there is nothing else attached to the wall end). By Hooke’s law it pulls mass 1 back to the left with force <span class="math notranslate nohighlight">\(-kx_1\)</span>.</p></li>
+<li><p><em>Middle spring:</em> connects mass 1 to mass 2. Its extension is the <em>difference</em> in displacement of its two ends, <span class="math notranslate nohighlight">\((x_2-x_1)\)</span>: if mass 2 moves further right than mass 1, the spring stretches by <span class="math notranslate nohighlight">\((x_2-x_1)\)</span> and pulls mass 1 to the <em>right</em> (towards mass 2) with force <span class="math notranslate nohighlight">\(+k(x_2-x_1)\)</span>.</p></li>
+</ul>
+<p>Adding these contributions and applying Newton’s second law to mass 1:</p>
+<div class="math notranslate nohighlight">
+\[m\ddot{x}_1 = \underbrace{-kx_1}_{\text{left spring}} + \underbrace{k(x_2-x_1)}_{\text{middle spring}} = -2kx_1+kx_2.\]</div>
+<p><strong>Deriving the equation of motion for mass 2.</strong> By Newton’s third law, the middle spring pulls mass 2 with the <em>exact opposite</em> force to the one it exerts on mass 1, namely <span class="math notranslate nohighlight">\(-k(x_2-x_1)\)</span> (if it pulls mass 1 right, it pulls mass 2 left, by the same amount). The right-hand spring behaves just like the left-hand one did for mass 1, but for mass 2’s displacement: it exerts a restoring force <span class="math notranslate nohighlight">\(-kx_2\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[m\ddot{x}_2 = \underbrace{-k(x_2-x_1)}_{\text{middle spring}} + \underbrace{(-kx_2)}_{\text{right spring}} = kx_1-2kx_2.\]</div>
+<p><strong>Assembling the matrix form.</strong> Collecting the two equations of motion,</p>
+<div class="math notranslate nohighlight">
+\[m\ddot{x}_1 = -2kx_1+kx_2, \qquad m\ddot{x}_2 = kx_1-2kx_2,\]</div>
+<p>and dividing through by <span class="math notranslate nohighlight">\(m\)</span>, we can write <span class="math notranslate nohighlight">\(\ddot{x} = -Ax\)</span> with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \frac{k}{m}\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix}.\end{split}\]</div>
+<div class="tip admonition">
+<p class="admonition-title">Example</p>
+<p>Find the normal modes of the two-mass system above.</p>
+<p><strong>Solution</strong></p>
+<p>We need the eigenvalues and eigenvectors of <span class="math notranslate nohighlight">\(A = \dfrac{k}{m}\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix}\)</span>. The characteristic equation <span class="math notranslate nohighlight">\(\det(A-\lambda I)=0\)</span> is</p>
+<div class="math notranslate nohighlight">
+\[\left(\frac{2k}{m}-\lambda\right)^2 - \left(\frac{k}{m}\right)^2 = 0.\]</div>
+<p>This is a difference of two squares, <span class="math notranslate nohighlight">\(u^2-v^2=(u-v)(u+v)\)</span> with <span class="math notranslate nohighlight">\(u=\frac{2k}{m}-\lambda\)</span> and <span class="math notranslate nohighlight">\(v=\frac{k}{m}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\left(\frac{2k}{m}-\lambda-\frac{k}{m}\right)\left(\frac{2k}{m}-\lambda+\frac{k}{m}\right) = 0 \quad\Longrightarrow\quad \left(\frac{k}{m}-\lambda\right)\left(\frac{3k}{m}-\lambda\right) = 0,\]</div>
+<p>giving eigenvalues <span class="math notranslate nohighlight">\(\lambda_1=\dfrac{k}{m}\)</span> and <span class="math notranslate nohighlight">\(\lambda_2=\dfrac{3k}{m}\)</span>, and so the two normal mode frequencies are</p>
+<div class="math notranslate nohighlight">
+\[\omega_1 = \sqrt{\frac{k}{m}}, \qquad \omega_2 = \sqrt{\frac{3k}{m}}.\]</div>
+<p><em>Eigenvector for <span class="math notranslate nohighlight">\(\lambda_1=k/m\)</span>:</em> we solve <span class="math notranslate nohighlight">\((A-\lambda_1I)v=0\)</span>, i.e.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac{k}{m}\begin{pmatrix}2-1&amp;-1\\-1&amp;2-1\end{pmatrix}\begin{pmatrix}v_1\\v_2\end{pmatrix} = \begin{pmatrix}0\\0\end{pmatrix} \quad\Longrightarrow\quad \frac{k}{m}\begin{pmatrix}1&amp;-1\\-1&amp;1\end{pmatrix}\begin{pmatrix}v_1\\v_2\end{pmatrix} = \begin{pmatrix}0\\0\end{pmatrix},\end{split}\]</div>
+<p>so <span class="math notranslate nohighlight">\(v_1=v_2\)</span>, giving the eigenvector <span class="math notranslate nohighlight">\(v_1 = \begin{pmatrix}1\\1\end{pmatrix}\)</span>.</p>
+<p><em>Eigenvector for <span class="math notranslate nohighlight">\(\lambda_2=3k/m\)</span>:</em> we solve <span class="math notranslate nohighlight">\((A-\lambda_2I)v=0\)</span>, i.e.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac{k}{m}\begin{pmatrix}2-3&amp;-1\\-1&amp;2-3\end{pmatrix}\begin{pmatrix}v_1\\v_2\end{pmatrix} = \begin{pmatrix}0\\0\end{pmatrix} \quad\Longrightarrow\quad \frac{k}{m}\begin{pmatrix}-1&amp;-1\\-1&amp;-1\end{pmatrix}\begin{pmatrix}v_1\\v_2\end{pmatrix} = \begin{pmatrix}0\\0\end{pmatrix},\end{split}\]</div>
+<p>so <span class="math notranslate nohighlight">\(v_1=-v_2\)</span>, giving the eigenvector <span class="math notranslate nohighlight">\(v_2 = \begin{pmatrix}1\\-1\end{pmatrix}\)</span>.</p>
+</div>
+<p>These two normal modes are shown in <a class="reference internal" href="#two-mass-modes"><span class="std std-numref">Fig. 19.2</span></a>.</p>
+<figure class="align-default" id="two-mass-modes">
+<a class="reference internal image-reference" href="../_images/two_mass_modes.png"><img alt="../_images/two_mass_modes.png" src="../_images/two_mass_modes.png" style="width: 550px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 19.2 </span><span class="caption-text">The two normal modes of the two-mass system. In Mode 1 the masses move together, so the middle spring is never stretched (hence the lower frequency, equal to that of a single mass on one spring). In Mode 2 the masses move apart symmetrically, stretching the middle spring twice as much as the outer springs for a given displacement, which raises the frequency.</span><a class="headerlink" href="#two-mass-modes" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The general solution is the superposition of both modes:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}x(t) = \begin{pmatrix}1\\1\end{pmatrix}\left(A_1\cos(\omega_1t)+B_1\sin(\omega_1t)\right) + \begin{pmatrix}1\\-1\end{pmatrix}\left(A_2\cos(\omega_2t)+B_2\sin(\omega_2t)\right).\end{split}\]</div>
+<div class="tip admonition">
+<p class="admonition-title">Example: An Initial Value Problem</p>
+<p>Suppose the masses start at rest, with the first mass displaced: <span class="math notranslate nohighlight">\(x_1(0)=1,\, x_2(0)=0,\, \dot{x}_1(0)=\dot{x}_2(0)=0\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p>Since the initial velocities are zero, we need only the cosine terms: <span class="math notranslate nohighlight">\(x(t) = A_1v_1\cos(\omega_1t)+A_2v_2\cos(\omega_2t)\)</span>. At <span class="math notranslate nohighlight">\(t=0\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A_1\begin{pmatrix}1\\1\end{pmatrix} + A_2\begin{pmatrix}1\\-1\end{pmatrix} = \begin{pmatrix}1\\0\end{pmatrix} \quad\Longrightarrow\quad A_1=A_2=\frac{1}{2}.\end{split}\]</div>
+<p>So</p>
+<div class="math notranslate nohighlight">
+\[x_1(t) = \frac{1}{2}\left(\cos(\omega_1t)+\cos(\omega_2t)\right), \qquad x_2(t) = \frac{1}{2}\left(\cos(\omega_1t)-\cos(\omega_2t)\right).\]</div>
+<p>Since <span class="math notranslate nohighlight">\(\omega_1\neq\omega_2\)</span>, this describes a <strong>beat pattern</strong>: energy is passed back and forth between the two masses over time, even though neither normal mode alone does this - it is the <em>superposition</em> of the two modes, oscillating at slightly different frequencies, that produces the slow exchange of energy.</p>
+</div>
+</section>
+<section id="worked-example-three-coupled-oscillators-a-3d-system">
+<h2><span class="section-number">19.5. </span>Worked Example: Three Coupled Oscillators (a 3D System)<a class="headerlink" href="#worked-example-three-coupled-oscillators-a-3d-system" title="Link to this heading">#</a></h2>
+<p>Now consider three equal masses <span class="math notranslate nohighlight">\(m\)</span>, connected to two fixed walls and to each other by four identical springs of spring constant <span class="math notranslate nohighlight">\(k\)</span>, as shown in <a class="reference internal" href="#three-mass-chain"><span class="std std-numref">Fig. 19.3</span></a>.</p>
+<figure class="align-default" id="three-mass-chain">
+<a class="reference internal image-reference" href="../_images/three_mass_chain.png"><img alt="../_images/three_mass_chain.png" src="../_images/three_mass_chain.png" style="width: 650px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 19.3 </span><span class="caption-text">Three masses <span class="math notranslate nohighlight">\(m\)</span> connected to fixed walls and to each other by four springs of spring constant <span class="math notranslate nohighlight">\(k\)</span>.</span><a class="headerlink" href="#three-mass-chain" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>We repeat the same procedure as before, spring by spring:</p>
+<ul class="simple">
+<li><p>Mass 1 feels the left wall spring (<span class="math notranslate nohighlight">\(-kx_1\)</span>) and the spring to mass 2 (<span class="math notranslate nohighlight">\(+k(x_2-x_1)\)</span>).</p></li>
+<li><p>Mass 2 feels the reaction from the spring to mass 1 (<span class="math notranslate nohighlight">\(-k(x_2-x_1)\)</span>) and the spring to mass 3 (<span class="math notranslate nohighlight">\(+k(x_3-x_2)\)</span>).</p></li>
+<li><p>Mass 3 feels the reaction from the spring to mass 2 (<span class="math notranslate nohighlight">\(-k(x_3-x_2)\)</span>) and the right wall spring (<span class="math notranslate nohighlight">\(-kx_3\)</span>).</p></li>
+</ul>
+<p>This gives</p>
+<div class="math notranslate nohighlight">
+\[m\ddot{x}_1 = -2kx_1+kx_2, \qquad m\ddot{x}_2 = kx_1-2kx_2+kx_3, \qquad m\ddot{x}_3 = kx_2-2kx_3,\]</div>
+<p>so <span class="math notranslate nohighlight">\(\ddot{x}=-Ax\)</span> with the tridiagonal matrix</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \frac{k}{m}\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;2\end{pmatrix}.\end{split}\]</div>
+<p>Notice the pattern: each row simply records which springs act on that mass, and the matrix is symmetric because every spring’s pull on one mass is matched by an equal and opposite pull on its neighbour.</p>
+<div class="tip admonition">
+<p class="admonition-title">Example</p>
+<p>Find the normal modes of the three-mass system above.</p>
+<p><strong>Solution</strong></p>
+<p>Write <span class="math notranslate nohighlight">\(\mu = \lambda m/k\)</span> for convenience, so we need <span class="math notranslate nohighlight">\(\det(A-\lambda I)=0\)</span>, i.e.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\det\begin{pmatrix}2-\mu&amp;-1&amp;0\\-1&amp;2-\mu&amp;-1\\0&amp;-1&amp;2-\mu\end{pmatrix}=0.\end{split}\]</div>
+<p>Expanding along the first row:</p>
+<div class="math notranslate nohighlight">
+\[(2-\mu)\Big[(2-\mu)^2-1\Big] - (-1)\Big[-(2-\mu)-0\Big] = (2-\mu)\Big[(2-\mu)^2-1\Big] - (2-\mu).\]</div>
+<p>Factoring out <span class="math notranslate nohighlight">\((2-\mu)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[(2-\mu)\Big[(2-\mu)^2-1-1\Big] = (2-\mu)\Big[(2-\mu)^2-2\Big] = 0.\]</div>
+<p>So either <span class="math notranslate nohighlight">\(\mu=2\)</span>, or <span class="math notranslate nohighlight">\((2-\mu)^2=2 \Rightarrow \mu = 2\mp\sqrt2\)</span>. This gives three eigenvalues:</p>
+<div class="math notranslate nohighlight">
+\[\lambda_1 = \left(2-\sqrt{2}\right)\frac{k}{m}, \qquad \lambda_2 = \frac{2k}{m}, \qquad \lambda_3 = \left(2+\sqrt{2}\right)\frac{k}{m}.\]</div>
+<p><em>Eigenvector for <span class="math notranslate nohighlight">\(\lambda_2=2k/m\)</span> (easiest first, since <span class="math notranslate nohighlight">\(\mu=2\)</span>):</em> solving <span class="math notranslate nohighlight">\((A-\lambda_2I)v=0\)</span> gives <span class="math notranslate nohighlight">\(\begin{pmatrix}0&amp;-1&amp;0\\-1&amp;0&amp;-1\\0&amp;-1&amp;0\end{pmatrix}v=0\)</span>, so <span class="math notranslate nohighlight">\(v_2=0\)</span> and <span class="math notranslate nohighlight">\(v_1=-v_3\)</span>, giving <span class="math notranslate nohighlight">\(v_2 = \begin{pmatrix}-1\\0\\1\end{pmatrix}\)</span> (or equivalently <span class="math notranslate nohighlight">\(\begin{pmatrix}1\\0\\-1\end{pmatrix}\)</span>).</p>
+<p><em>Eigenvectors for <span class="math notranslate nohighlight">\(\lambda_{1,3}=(2\mp\sqrt2)k/m\)</span>:</em> here <span class="math notranslate nohighlight">\(2-\mu=\pm\sqrt2\)</span>, and solving <span class="math notranslate nohighlight">\((A-\lambda I)v=0\)</span> (using the first row, <span class="math notranslate nohighlight">\((2-\mu)v_1-v_2=0\)</span>, so <span class="math notranslate nohighlight">\(v_2=(2-\mu)v_1=\pm\sqrt2\,v_1\)</span>, and by symmetry <span class="math notranslate nohighlight">\(v_3=v_1\)</span>) gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}v_1 = \begin{pmatrix}1\\\sqrt{2}\\1\end{pmatrix} \quad (\text{for } \lambda_1), \qquad\qquad v_3 = \begin{pmatrix}1\\-\sqrt{2}\\1\end{pmatrix} \quad (\text{for } \lambda_3).\end{split}\]</div>
+</div>
+<p>We can interpret these normal modes physically, as shown in <a class="reference internal" href="#three-mass-modes"><span class="std std-numref">Fig. 19.4</span></a>:</p>
+<figure class="align-default" id="three-mass-modes">
+<a class="reference internal image-reference" href="../_images/three_mass_modes.png"><img alt="../_images/three_mass_modes.png" src="../_images/three_mass_modes.png" style="width: 600px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 19.4 </span><span class="caption-text">The three normal modes of the three-mass system, with arrow lengths proportional to the size of each mass’s displacement in that mode.</span><a class="headerlink" href="#three-mass-modes" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong>Mode 1</strong> (lowest frequency): all three masses move in the <em>same</em> direction, with the middle mass moving furthest (<span class="math notranslate nohighlight">\(1:\sqrt2:1\)</span>) - the whole chain sways together.</p></li>
+<li><p><strong>Mode 2</strong> (middle frequency): the outer masses move in <em>opposite</em> directions while the middle mass does not move at all.</p></li>
+<li><p><strong>Mode 3</strong> (highest frequency): neighbouring masses always move in <em>opposite</em> directions, giving the most “rippled” pattern.</p></li>
+</ul>
+<p>Notice the general pattern: the more the eigenvector alternates in sign between neighbouring masses, the higher the corresponding frequency - each sign change means a spring is being stretched more, storing more energy for the same size of displacement.</p>
+</section>
+<section id="solutions">
+<h2><span class="section-number">19.6. </span>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h2>
+<div class="solution admonition" id="LinearAlgebra/ode_systems_normal_modes-solution-0">
+
+<p class="admonition-title">Solution to</p>
+<section id="solution-content">
+<p>1. Dividing the first equation by <span class="math notranslate nohighlight">\(m\)</span> and the second by <span class="math notranslate nohighlight">\(2m\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\ddot{x}_1 = -\frac{k}{m}(x_1-x_2), \qquad \ddot{x}_2 = -\frac{k}{2m}(x_2-x_1) = \frac{k}{2m}(x_1-x_2).\]</div>
+<p>So <span class="math notranslate nohighlight">\(\ddot{x}=-Ax\)</span> with</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}A = \begin{pmatrix}\dfrac{k}{m} &amp; -\dfrac{k}{m}\\[4pt] -\dfrac{k}{2m} &amp; \dfrac{k}{2m}\end{pmatrix}.\end{split}\]</div>
+<p>2. The characteristic equation is</p>
+<div class="math notranslate nohighlight">
+\[\left(\frac{k}{m}-\lambda\right)\left(\frac{k}{2m}-\lambda\right) - \frac{k}{m}\cdot\frac{k}{2m} = 0 \;\Longrightarrow\; \lambda^2 - \frac{3k}{2m}\lambda = 0 \;\Longrightarrow\; \lambda\left(\lambda - \frac{3k}{2m}\right)=0,\]</div>
+<p>so <span class="math notranslate nohighlight">\(\lambda_1=0\)</span> and <span class="math notranslate nohighlight">\(\lambda_2 = \dfrac{3k}{2m}\)</span>, giving frequencies <span class="math notranslate nohighlight">\(\omega_1=0\)</span> and <span class="math notranslate nohighlight">\(\omega_2=\sqrt{3k/2m}\)</span>.</p>
+<p>For <span class="math notranslate nohighlight">\(\lambda_1=0\)</span>: solving <span class="math notranslate nohighlight">\(Av=0\)</span> gives <span class="math notranslate nohighlight">\(v_1=\begin{pmatrix}1\\1\end{pmatrix}\)</span>.</p>
+<p>For <span class="math notranslate nohighlight">\(\lambda_2=3k/2m\)</span>: solving <span class="math notranslate nohighlight">\((A-\lambda_2I)v=0\)</span> gives <span class="math notranslate nohighlight">\(v_2=\begin{pmatrix}2\\-1\end{pmatrix}\)</span>.</p>
+<p>3. Mode 1 (<span class="math notranslate nohighlight">\(\omega_1=0\)</span>) is not an oscillation at all: it corresponds to both masses drifting together at constant velocity, with the spring at its natural length throughout. This makes sense, since nothing here anchors the pair of masses in space. Mode 2 is the genuine oscillation: the two masses move in opposite directions (in the ratio <span class="math notranslate nohighlight">\(2:-1\)</span>, so that the heavier mass <span class="math notranslate nohighlight">\(2m\)</span> moves proportionally less, keeping the centre of mass fixed), stretching and compressing the spring between them.</p>
+</section>
+</div>
+<div class="solution admonition" id="LinearAlgebra/ode_systems_normal_modes-solution-1">
+
+<p class="admonition-title">Solution to</p>
+<section id="solution-content">
+<p>The general solution is <span class="math notranslate nohighlight">\(x(t) = \sum_i c_iv_i\cos(\omega_it)\)</span> (cosine only, since all initial velocities are zero), so we need</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}c_1\begin{pmatrix}1\\\sqrt2\\1\end{pmatrix} + c_2\begin{pmatrix}-1\\0\\1\end{pmatrix} + c_3\begin{pmatrix}1\\-\sqrt2\\1\end{pmatrix} = \begin{pmatrix}1\\0\\-1\end{pmatrix}.\end{split}\]</div>
+<p>The middle row gives <span class="math notranslate nohighlight">\(\sqrt2\,c_1 - \sqrt2\,c_3 = 0\)</span>, so <span class="math notranslate nohighlight">\(c_1=c_3\)</span>. Substituting into the first and third rows:</p>
+<div class="math notranslate nohighlight">
+\[c_1 - c_2 + c_1 = 1, \qquad c_1+c_2+c_1=-1,\]</div>
+<p>Adding these two equations gives <span class="math notranslate nohighlight">\(4c_1 = 0\)</span>, so <span class="math notranslate nohighlight">\(c_1=c_3=0\)</span> - confirming that modes 1 and 3 are <em>not</em> excited. Subtracting them gives <span class="math notranslate nohighlight">\(-2c_2=2\)</span>, so <span class="math notranslate nohighlight">\(c_2=-1\)</span>.</p>
+<p>The motion is therefore purely mode 2:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}x(t) = -\begin{pmatrix}-1\\0\\1\end{pmatrix}\cos(\omega_2t) = \begin{pmatrix}1\\0\\-1\end{pmatrix}\cos(\omega_2t),\end{split}\]</div>
+<p>so <span class="math notranslate nohighlight">\(x_1(t) = \cos(\omega_2t)\)</span> with <span class="math notranslate nohighlight">\(\omega_2=\sqrt{2k/m}\)</span>. This makes physical sense: the symmetric, opposite-facing initial displacement (with the middle mass undisturbed) exactly matches the shape of mode 2, so no other mode is needed.</p>
+</section>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./LinearAlgebra"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="diagonalisation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">18. </span>Matrix Diagonalisation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="lagrange_multipliers.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">20. </span>Lagrange Multipliers</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">19.1. Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-order-linear-systems-dot-x-ax">19.2. First-Order Linear Systems <span class="math notranslate nohighlight">\(\dot{x} = Ax\)</span></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coupled-oscillators-and-normal-modes">19.3. Coupled Oscillators and Normal Modes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-two-coupled-oscillators-a-2d-system">19.4. Worked Example: Two Coupled Oscillators (a 2D System)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-three-coupled-oscillators-a-3d-system">19.5. Worked Example: Three Coupled Oscillators (a 3D System)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">19.6. Solutions</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Natural Sciences
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

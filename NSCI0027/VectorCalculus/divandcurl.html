@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>5. Variations of Fields &#8212; NSCI0027</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css?v=20b57f81" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/_static/mystyle.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'VectorCalculus/divandcurl';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. Line Integrals" href="lineintegrals.html" />
+    <link rel="prev" title="4. Vector Fields" href="calculusonfields.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="NSCI0027 - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="NSCI0027 - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to Linear Algebra and Vector Calculus
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Background Methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Background/integration.html">1. Integration</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Vector Calculus Methods</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="coordinatesystems.html">2. Coordinate Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="doubletripleintegrals.html">3. Multidimensional Integrals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="calculusonfields.html">4. Vector Fields</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">5. Variations of Fields</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lineintegrals.html">6. Line Integrals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surfaceintegrals.html">7. Surface Integrals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vectorcalctheorems.html">8. Vector Calculus Theorems</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Linear Algebra Methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/echelon_form.html">9. Linear Systems of Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/vectors.html">10. Vectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/matrices.html">11. Matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/matrix_equations.html">12. Matrix Equation <span class="math notranslate nohighlight">\(Ax = b\)</span></a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/linear_independence.html">13. Linear Independence and Bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/subspaces.html">14. Linear Subspaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/linear_maps.html">15. Linear Transformations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/composition.html">16. Composing Linear Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/inverses.html">17. Inverses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/determinants.html">18. Determinants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/eigenvectors.html">19. Eigenvalues and Eigenvectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/diagonalisation.html">20. Matrix Diagonalisation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/ode_systems_normal_modes.html">21. Systems of ODEs, Coupled Oscillators and Normal Modes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../LinearAlgebra/lagrange_multipliers.html">22. Lagrange Multipliers</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/VectorCalculus/divandcurl.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Variations of Fields</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divergence">5.1. Divergence</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cylindrical-coordinate-system">5.1.1. Cylindrical coordinate system</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spherical-coordinate-system">5.1.2. Spherical coordinate system</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#curl">5.2. Curl</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cylindrical-coordinate-systems">5.2.1. Cylindrical coordinate systems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spherical-coordinate-systems">5.2.2. Spherical coordinate systems</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-variations-of-fields">5.3. Second order variations of fields</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conservative-vector-fields">5.4. Conservative vector fields</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solenoidal-vector-fields">5.5. Solenoidal vector fields</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="variations-of-fields">
+<h1><span class="section-number">5. </span>Variations of Fields<a class="headerlink" href="#variations-of-fields" title="Link to this heading">#</a></h1>
+<section id="divergence">
+<h2><span class="section-number">5.1. </span>Divergence<a class="headerlink" href="#divergence" title="Link to this heading">#</a></h2>
+<p>If we start with a vector field <span class="math notranslate nohighlight">\({\bf A(r)} = A_x({\bf r})\,\mathbf{e_x} + A_y({\bf r})\,\mathbf{e_y} + A_z({\bf r})\,\mathbf{e_z} \)</span>, then we can define the quantity
+<span class="math notranslate nohighlight">\(\nabla\cdot {\bf A(r)}\)</span>, i.e. taking the scalar product of the gradient operator with vector field <span class="math notranslate nohighlight">\({\bf A(r)} \)</span> which since the gradient vector is a differential
+operator, means the expression has the form:</p>
+<div class="math notranslate nohighlight">
+\[\nabla\cdot {\bf A(r)} = \partial_x\, A_x + \partial_y\, A_y + \partial_z\, A_z\]</div>
+<p>This is often known as the <b>Divergence</b> of <span class="math notranslate nohighlight">\({\bf A}\)</span> or <span class="math notranslate nohighlight">\(\text{div}\,{\bf A}\)</span>.  Note that in the case of operators we need to be a little careful of the
+ordering of the terms, since <span class="math notranslate nohighlight">\({\bf A(r)}\cdot \nabla\)</span> would give:</p>
+<div class="math notranslate nohighlight">
+\[{\bf A(r)} \cdot \nabla= A_x\,\partial_x  + A_y\,\partial_y  + A_z\,\partial_z  \]</div>
+<p>which is also a differential operator, waiting to act on another term, which we apply on the right.</p>
+<p>Lets see the effect of this on two vector fields <span class="math notranslate nohighlight">\({\bf A_1(r)} = \begin{pmatrix} x \\ y \\ 0\end{pmatrix}, \,{\bf A_2(r)} = \begin{pmatrix} y \\ -x \\ 0\end{pmatrix}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \cdot {\bf A_1} &amp;=  \partial_x\, x + \partial_y\, y + \partial_z\, 0 = 2 \\
+\nabla \cdot {\bf A_2} &amp;=  \partial_x\, y - \partial_y\, x + \partial_z\, 0 = 0 \end{split}\]</div>
+<p>which we can visualise in <a class="reference internal" href="#div"><span class="std std-numref">Fig. 5.1</span></a>.</p>
+<figure class="align-default" id="div">
+<img alt="../_images/div.png" src="../_images/div.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 5.1 </span><span class="caption-text">Plotting the vector field <span class="math notranslate nohighlight">\({\bf A_1}\)</span> which has non-zero divergence.</span><a class="headerlink" href="#div" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>We can see that the origin here really plays the role of a centre of the divergence, the field lines all appear to flow outwards, becuase here <span class="math notranslate nohighlight">\(\nabla \cdot {\bf A} &gt; 0\)</span>.  In the case of
+<span class="math notranslate nohighlight">\(\nabla \cdot {\bf A} &lt; 0\)</span>, field lines would flow into a point and there would be a <em>convergence</em> of the field.</p>
+<section id="cylindrical-coordinate-system">
+<h3><span class="section-number">5.1.1. </span>Cylindrical coordinate system<a class="headerlink" href="#cylindrical-coordinate-system" title="Link to this heading">#</a></h3>
+<p>In cylindrical polar coordinates, we have the additional complication that the unit vectors:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split} \mathbf{e_R}  = \begin{pmatrix} 
+\cos(\phi) \\ 
+\sin(\phi) \\ 
+0
+\end{pmatrix}, \qquad  \mathbf{e_\phi } = \begin{pmatrix} 
+-\sin(\phi) \\ 
+\cos(\phi)\\ 
+0
+\end{pmatrix},  \qquad \mathbf{e_z} = 
+\begin{pmatrix} 
+0 \\ 
+0\\ 
+1\end{pmatrix} \\\end{split}\]</div>
+<p>are now not all constant, so in fact when we apply the derivative operator, we need to do any derivatives <em>ahead</em> of the dot product:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \cdot {\bf A} &amp;= \left(\mathbf{e_R}\, \frac{\partial }{\partial R}  + \frac{\mathbf{e_\phi }}{R}\,\frac{\partial }{\partial \phi}  + \mathbf{e_z} \,\frac{\partial }{\partial z}  \right) \cdot \left( A_R\,\mathbf{e_R} + A_\phi\,\mathbf{e_\phi} + A_z\,\mathbf{e_z}\right) \\
+&amp;=\mathbf{e_R}\cdot \left(\frac{\partial (A_R\,\mathbf{e_R})}{\partial R} + \frac{\partial (A_\phi\,\mathbf{e_\phi})}{\partial R}  + \frac{\partial (A_z\,\mathbf{e_z})}{\partial R} \right) \\ 
+&amp;+ \frac{\mathbf{e_\phi}}{R}\cdot\left(\frac{\partial (A_R\,\mathbf{e_R})}{\partial \phi} + \frac{\partial (A_\phi\,\mathbf{e_\phi})}{\partial \phi} + \frac{\partial (A_z\,\mathbf{e_z})}{\partial \phi}  \right) \\ 
+&amp;+ \mathbf{e_z}\cdot \left(\frac{\partial (A_R\,\mathbf{e_R})}{\partial z}  + \frac{\partial (A_\phi\,\mathbf{e_\phi})}{\partial z} +\frac{\partial (A_z\,\mathbf{e_z})}{\partial z}  \right) \end{split}\]</div>
+<p>So whereas the first and third sets of terms here will not have additional terms, the middle set of terms will be more complicated, because <span class="math notranslate nohighlight">\(\mathbf{e_R} = \mathbf{e_R} (\phi), \, \mathbf{e_\phi} = \mathbf{e_\phi} (\phi)\)</span>.</p>
+<p>We find that:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac{\partial \mathbf{e_R}}{\partial \phi} = \begin{pmatrix} -\sin(\phi) \\ \cos(\phi)\end{pmatrix} = \mathbf{e_\phi}, 
+\qquad \frac{\partial \mathbf{e_\phi}}{\partial \phi} = \begin{pmatrix} -\cos(\phi) \\ -\sin(\phi)\end{pmatrix} = - \mathbf{e_R}\end{split}\]</div>
+<p>which means that:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \cdot {\bf A} &amp;= \mathbf{e_R}\cdot \left(\frac{\partial (A_R)}{\partial R}\,\mathbf{e_R} + \frac{\partial (A_\phi)}{\partial R} \,\mathbf{e_\phi} + \frac{\partial (A_z)}{\partial R} \,\mathbf{e_z}\right) 
+\\ &amp;+ \frac{\mathbf{e_\phi}}{R}\cdot\left(\frac{\partial (A_R)}{\partial \phi}\,\mathbf{e_R} + A_R \,\mathbf{e_\phi} + \frac{\partial (A_\phi)}{\partial \phi}\,\mathbf{e_\phi} - A_\phi\,\mathbf{e_R} + \frac{\partial (A_z)}{\partial \phi} \,\mathbf{e_z} \right) 
+\\ &amp;+ \mathbf{e_z}\cdot \left(\frac{\partial (A_r)}{\partial z}\,\mathbf{e_r} + \frac{\partial (A_\phi)}{\partial z}\,\mathbf{e_\phi} +\frac{\partial (A_z)}{\partial z} \,\mathbf{e_z} \right) \\
+&amp;= \frac{\partial (A_R)}{\partial R} + \frac{1}{R}\frac{\partial (A_\phi)}{\partial \phi} + \frac{A_r}{R} + \frac{\partial (A_z)}{\partial z} \\
+\Rightarrow \nabla \cdot {\bf A}&amp;= \frac{1}{R}\frac{\partial (R\,A_R)}{\partial R} + \frac{1}{R}\frac{\partial (A_\phi)}{\partial \phi}  + \frac{\partial (A_z)}{\partial z}\end{split}\]</div>
+<p>If we consider a vector in cylindrical coordinates, a vector with constant coefficients, e.g. <span class="math notranslate nohighlight">\(\displaystyle {\bf A} = \begin{pmatrix} a\\b\\c \end{pmatrix}\)</span> will have non-zero divergence if
+and only if the <span class="math notranslate nohighlight">\(A_R \neq 0\)</span>, since:</p>
+<div class="math notranslate nohighlight">
+\[\nabla \cdot {\bf A} = \frac{1}{R}\frac{\partial (R\,a)}{\partial R} + \frac{1}{R}\frac{\partial b}{\partial \phi}  + \frac{\partial c}{\partial z} = \frac{a}{R}\]</div>
+</section>
+<section id="spherical-coordinate-system">
+<h3><span class="section-number">5.1.2. </span>Spherical coordinate system<a class="headerlink" href="#spherical-coordinate-system" title="Link to this heading">#</a></h3>
+<p>In spherical polar coordinates, we also have the additional complication that the unit vectors:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split} \mathbf{e_r}  = \begin{pmatrix} 
+\cos(\phi)\,\sin(\theta) \\ 
+\sin(\phi)\,\sin(\theta) \\ 
+\cos(\theta)
+\end{pmatrix}, \qquad  \mathbf{e_\theta } = \begin{pmatrix} 
+\cos(\phi)\,\cos(\theta) \\ 
+\sin(\phi)\,\cos(\theta) \\ 
+-\sin(\theta)
+\end{pmatrix},  \qquad \mathbf{e_\phi} = 
+\begin{pmatrix} 
+-\sin(\phi) \\ 
+\cos(\phi)\\ 
+0
+\end{pmatrix} \\\end{split}\]</div>
+<p>are now not all constant, so we need to do any derivatives <em>ahead</em> of the dot product:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \cdot {\bf A} &amp;= \left(\mathbf{e_r}\, \frac{\partial }{\partial r}  
++ \frac{\mathbf{e_\theta }}{r}\,\frac{\partial }{\partial \theta}  
++ \frac{\mathbf{e_\phi}}{r\sin(\theta)} \,\frac{\partial }{\partial \phi} 
+ \right) \cdot \left( A_r\,\mathbf{e_r} + A_\theta\,\mathbf{e_\theta} + A_\phi\,\mathbf{e_\phi}\right) \\
+ &amp;=\mathbf{e_r}\cdot \left(\frac{\partial (A_r\,\mathbf{e_r})}{\partial r} + \frac{\partial (A_\theta\,\mathbf{e_\theta})}{\partial r}  + \frac{\partial (A_\phi\,\mathbf{e_\phi})}{\partial r} \right) 
+\\ &amp;+ \frac{\mathbf{e_\theta}}{r}\cdot\left(\frac{\partial (A_r\,\mathbf{e_r})}{\partial \theta} + \frac{\partial (A_\theta\,\mathbf{e_\theta})}{\partial \theta} + \frac{\partial (A_\phi\,\mathbf{e_\phi})}{\partial \theta}  \right) 
+\\ &amp;+ \frac{\mathbf{e_\phi}}{r\,\sin(\theta)}\cdot \left(\frac{\partial (A_r\,\mathbf{e_r})}{\partial \phi}  + \frac{\partial (A_\theta\,\mathbf{e_\theta})}{\partial \phi} +\frac{\partial (A_\phi\,\mathbf{e_\phi})}{\partial \phi}  \right) \end{split}\]</div>
+<p>So whereas the first set of terms here will not have additional terms, the second and third set of terms will be more complicated, because <span class="math notranslate nohighlight">\(\mathbf{e_r} = \mathbf{e_r} (\theta,\, \phi), \, \mathbf{e_\theta} = \mathbf{e_\theta}(\theta,\,\phi),\, \mathbf{e_\phi} = \mathbf{e_\phi} (\theta,\,\phi)\)</span>.</p>
+<p>We find that:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\frac{\partial \mathbf{e_r}}{\partial \theta} &amp;= \begin{pmatrix} 
+\cos(\phi)\,\cos(\theta) \\ 
+\sin(\phi)\,\cos(\theta) \\ 
+-\sin(\theta)
+\end{pmatrix} = \mathbf{e_\theta}, 
+\qquad 
+\frac{\partial \mathbf{e_\theta}}{\partial \theta} = \begin{pmatrix} 
+-\cos(\phi)\,\sin(\theta) \\ 
+-\sin(\phi)\,\sin(\theta) \\ 
+-\cos(\theta)
+\end{pmatrix} = - \mathbf{e_r},
+\qquad
+\frac{\partial \mathbf{e_\phi}}{\partial \theta} = \begin{pmatrix} 
+0 \\ 
+0 \\ 
+0
+\end{pmatrix} 
+\\
+\frac{\partial \mathbf{e_r}}{\partial \phi} &amp;= \begin{pmatrix} 
+-\sin(\phi)\,\sin(\theta) \\ 
+\cos(\phi)\,\sin(\theta)\\ 
+0
+\end{pmatrix} = \sin(\theta)\,\mathbf{e_\phi}, 
+\qquad 
+\frac{\partial \mathbf{e_\theta}}{\partial \phi} = \begin{pmatrix} 
+-\sin(\phi)\,\cos(\theta) \\ 
+\cos(\phi)\,\cos(\theta)\\ 
+0
+\end{pmatrix} = \cos(\theta)\,\mathbf{e_\phi},\\
+\frac{\partial \mathbf{e_\phi}}{\partial \phi} &amp;= \begin{pmatrix} 
+-\cos(\phi) \\ 
+-\sin(\phi) \\ 
+0
+\end{pmatrix} = - (\sin(\theta)\,\mathbf{e_r} + \cos(\theta)\,\mathbf{e_\theta}),\end{split}\]</div>
+<p>which means that:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \cdot {\bf A} &amp;= \mathbf{e_r}\cdot \left(\frac{\partial (A_r)}{\partial r}\,\mathbf{e_r} + \frac{\partial (A_\theta)}{\partial r} \,\mathbf{e_\theta} + \frac{\partial (A_\phi)}{\partial r} \,\mathbf{e_\phi}\right) 
+\\ &amp;+ \frac{\mathbf{e_\theta}}{r}\cdot\left(\frac{\partial (A_r)}{\partial \theta}\,\mathbf{e_r} + A_r \,\mathbf{e_\theta} + \frac{\partial (A_\theta)}{\partial \theta}\,\mathbf{e_\theta} - A_\theta\,\mathbf{e_r} + \frac{\partial (A_\phi)}{\partial \theta} \,\mathbf{e_\phi} \right) 
+\\ &amp;+ \frac{\mathbf{e_\phi}}{r\,\sin(\theta)}\cdot \left(\frac{\partial (A_r)}{\partial \phi}\,\mathbf{e_r} + A_r\,\sin(\theta)\,\mathbf{e_\phi} + \frac{\partial (A_\theta)}{\partial \phi}\,\mathbf{e_\theta} \right.\\
+&amp;\left.\qquad \qquad + A_\theta\,\cos(\phi)\,\mathbf{e_\phi} +\frac{\partial (A_\phi)}{\partial \phi} \,\mathbf{e_\phi} - A_\phi(\mathbf{e_r}\,\sin(\theta) + \mathbf{e_\theta}\,\cos(\theta)) \right) \\
+&amp;= \frac{\partial (A_r)}{\partial r} + 2\frac{A_r}{r} + \frac{1}{r}\frac{\partial (A_\theta)}{\partial \theta} + \frac{A_\theta\,\cos(\theta)}{r\,\sin(\theta)} + \frac{1}{r\,\sin(\theta)}\frac{\partial (A_\phi)}{\partial \phi} \\
+\Rightarrow \nabla \cdot {\bf A}&amp;= \frac{1}{r^2}\frac{\partial (r^2\,A_r)}{\partial r} + \frac{1}{r\,\sin(\theta)}\,\frac{\partial (\sin(\theta)\,A_\theta)}{\partial \theta}  + \frac{1}{r\,\sin(\theta)}\,\frac{\partial (A_\phi)}{\partial \phi}\end{split}\]</div>
+</section>
+</section>
+<section id="curl">
+<h2><span class="section-number">5.2. </span>Curl<a class="headerlink" href="#curl" title="Link to this heading">#</a></h2>
+<p>We can likewise take a vector field <span class="math notranslate nohighlight">\({\bf A(r)} \)</span> and here take the vector product with the gradient operator <span class="math notranslate nohighlight">\(\nabla\times {\bf A(r)}\)</span>, which has components:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla\times {\bf A(r)} = 
+\begin{vmatrix} \mathbf{e_x} &amp; \mathbf{e_y} &amp; \mathbf{e_z}\\ \frac{\partial}{\partial x} &amp; \frac{\partial}{\partial y} &amp; \frac{\partial}{\partial z} \\ A_x &amp; A_y &amp; A_z\end{vmatrix}
+= \begin{pmatrix} \partial_y\, A_z - \partial_z\, A_y \\ \partial_z\, A_x - \partial_x\, A_z \\ \partial_x\, A_y - \partial_y\, A_x  \end{pmatrix}\end{split}\]</div>
+<p>which is know as the <b>Curl</b> or <b>Rotation</b> of the vector field <span class="math notranslate nohighlight">\(\bf A(r)\)</span> or <span class="math notranslate nohighlight">\(\text{curl}\,{\bf A(r)}\)</span>.</p>
+<p>To see the effects of these, lets consider again <span class="math notranslate nohighlight">\({\bf A_1(r)} = \begin{pmatrix} x \\ y \\ 0\end{pmatrix}, \,{\bf A_2(r)} = \begin{pmatrix} y \\ -x \\ 0\end{pmatrix}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \times {\bf A_1} &amp;=  \begin{pmatrix} \partial_y\, 0 + \partial_z\, x \\ \partial_z\, y - \partial_x\, 0 \\ \partial_x\, y - \partial_y\, x  \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix} \\
+\nabla \times {\bf A_2} &amp;=  \begin{pmatrix} \partial_y\, 0 + \partial_z\, x \\ \partial_z\, y - \partial_x\, 0 \\ \partial_x\, x + \partial_y\, y  \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 2 \end{pmatrix}\end{split}\]</div>
+<p>which we can visualise in <a class="reference internal" href="#id1"><span class="std std-numref">Fig. 5.2</span></a>.</p>
+<figure class="align-default" id="id1">
+<img alt="../_images/curl.png" src="../_images/curl.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 5.2 </span><span class="caption-text">Plotting the vector field <span class="math notranslate nohighlight">\({\bf A_2}\)</span> which has non-zero curl.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>We note that “centre” of this rotation is at the origin and that <span class="math notranslate nohighlight">\(\nabla \times {\bf A_2}\)</span> points in the <span class="math notranslate nohighlight">\(z\)</span> direction.  We define this rotation as following the right
+hand rule, depicted in <a class="reference internal" href="#righthandcurl"><span class="std std-numref">Fig. 5.3</span></a>, curling the fingers on our right hand around and the thumb pointing in the direction of the vector.</p>
+<figure class="align-default" id="righthandcurl">
+<img alt="../_images/Rhandrule.png" src="../_images/Rhandrule.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 5.3 </span><span class="caption-text">The right hand rule for a curl field</span><a class="headerlink" href="#righthandcurl" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>We can see that a linear combination of vector fields <span class="math notranslate nohighlight">\(\bf A_1 + A_2\)</span> would produce a vector field with <em>both</em> divergence and curl, which is shown in <a class="reference internal" href="#divcurl"><span class="std std-numref">Fig. 5.4</span></a>.</p>
+<figure class="align-default" id="divcurl">
+<img alt="../_images/divcurl.png" src="../_images/divcurl.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 5.4 </span><span class="caption-text">The effect of adding a divergence (curl free) field (left hand figure) to a curl (divergence free) field (middle figure) is shown in the right hand figure.</span><a class="headerlink" href="#divcurl" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>We can use the product rule as well as the rules following scalar and vector products to find a vareity of vector calculus relations:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla(\phi\,\psi) &amp;=  \psi(\nabla \phi) + \phi(\nabla \psi)\\
+\nabla \cdot(\phi {\bf A}) &amp;=  (\nabla \phi)\cdot {\bf A} + \phi(\nabla \cdot {\bf A})\\
+\nabla \times(\phi {\bf A}) &amp;=  (\nabla \phi)\times {\bf A} + \phi(\nabla \times {\bf A})\\
+\nabla \cdot ({\bf A \times B}) &amp;=  (\nabla \times {\bf A})\cdot {\bf B} - {\bf A}\cdot(\nabla \times {\bf B})\\
+\nabla \times ({\bf A \times B}) &amp;=  (\nabla \cdot {\bf B} + {\bf B}\cdot \nabla)\,{\bf A} - (\nabla \cdot {\bf A}+ {\bf A}\cdot \nabla)\,{\bf B}\end{split}\]</div>
+<section id="cylindrical-coordinate-systems">
+<h3><span class="section-number">5.2.1. </span>Cylindrical coordinate systems<a class="headerlink" href="#cylindrical-coordinate-systems" title="Link to this heading">#</a></h3>
+<p>As with the divergence, the variation of the unit vectors causes additional complexity in calculating the curl:</p>
+<div class="math notranslate nohighlight">
+\[\nabla \times {\bf A} = \left(\mathbf{e_R}\, \frac{\partial }{\partial R} + \frac{\mathbf{e_\phi }}{R}\,\frac{\partial }{\partial \phi}  + \mathbf{e_z} \,\frac{\partial }{\partial z} 
+ \right) \times \left( A_R\,\mathbf{e_R} + A_\phi\,\mathbf{e_\phi} + A_z\,\mathbf{e_z}\right)\]</div>
+<p>which given our expressions for variation of unit vectors with coordinate variables means:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \times {\bf A} &amp;= \mathbf{e_R}\times \left(\frac{\partial (A_R)}{\partial R}\,\mathbf{e_R} + \frac{\partial (A_\phi)}{\partial R} \,\mathbf{e_\phi} + \frac{\partial (A_z)}{\partial R} \,\mathbf{e_z}\right) 
+\\ &amp;+ \frac{\mathbf{e_\phi}}{R}\times\left(\frac{\partial (A_R)}{\partial \phi}\,\mathbf{e_R} + A_R \,\mathbf{e_\phi} + \frac{\partial (A_\phi)}{\partial \phi}\,\mathbf{e_\phi} - A_\phi\,\mathbf{e_R} + \frac{\partial (A_z)}{\partial \phi} \,\mathbf{e_z} \right) 
+\\ &amp;+ \mathbf{e_z}\times \left(\frac{\partial (A_R)}{\partial z}\,\mathbf{e_R} + \frac{\partial (A_\phi)}{\partial z}\,\mathbf{e_\phi} +\frac{\partial (A_z)}{\partial z} \,\mathbf{e_z} \right) \\\end{split}\]</div>
+<p>Given the cylic nature of unit vectors and their orthongality:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{e_R} \times \mathbf{e_\phi} &amp;= \mathbf{e_z}\\
+\mathbf{e_\phi} \times \mathbf{e_z} &amp;= \mathbf{e_R}\\
+\mathbf{e_z} \times \mathbf{e_R} &amp;= \mathbf{e_\phi}\\
+\mathbf{e_r} \times \mathbf{e_R} &amp;= \mathbf{e_\phi} \times \mathbf{e_\phi} = \mathbf{e_z} \times \mathbf{e_z} = 0\end{split}\]</div>
+<p>means we find that:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \times {\bf A} &amp;= \left(\frac{\partial (A_\phi)}{\partial R} \,\mathbf{e_z} - \frac{\partial (A_z)}{\partial R} \,\mathbf{e_\phi}\right) 
++ \left(-\frac{1}{R}\frac{\partial (A_R)}{\partial \phi}\,\mathbf{e_z} + \frac{A_\phi}{R}\,\mathbf{e_z} + \frac{1}{R}\frac{\partial (A_z)}{\partial \phi} \,\mathbf{e_r} \right) \\
+&amp;+ \left(\frac{\partial (A_R)}{\partial z}\,\mathbf{e_\phi} - \frac{\partial (A_\phi)}{\partial z}\,\mathbf{e_R}\right)\\
+\Rightarrow \nabla \times {\bf A}&amp;= \left(\frac{1}{R}\,\frac{\partial A_z}{\partial \phi} - \frac{\partial A_\phi}{\partial z} \right)\,\mathbf{e_R} + \left(\frac{\partial A_R}{\partial z} - \frac{\partial A_z}{\partial R}\right)\,\mathbf{e_\phi} + \frac{1}{R}\left(\frac{\partial (R\,A_\phi)}{\partial R}-\frac{\partial A_R}{\partial \phi}\right)\,\mathbf{e_z}\end{split}\]</div>
+</section>
+<section id="spherical-coordinate-systems">
+<h3><span class="section-number">5.2.2. </span>Spherical coordinate systems<a class="headerlink" href="#spherical-coordinate-systems" title="Link to this heading">#</a></h3>
+<p>In a similar fashion to the cylindrical polar coordinates, we need to consider how the unit vectors change under differentiation first before
+applying the cross product, therefore:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \times {\bf A} &amp;= \left(\mathbf{e_r}\, \frac{\partial }{\partial r}  
++ \frac{\mathbf{e_\theta }}{r}\,\frac{\partial }{\partial \theta}  
++ \frac{\mathbf{e_\phi}}{r\sin(\theta)} \,\frac{\partial }{\partial \phi} 
+ \right) \times \left( A_r\,\mathbf{e_r} + A_\theta\,\mathbf{e_\theta} + A_\phi\,\mathbf{e_\phi}\right) \\
+ &amp;=\mathbf{e_r}\times \left(\frac{\partial (A_r)}{\partial r}\,\mathbf{e_r} + \frac{\partial (A_\theta)}{\partial r} \,\mathbf{e_\theta} + \frac{\partial (A_\phi)}{\partial r} \,\mathbf{e_\phi}\right) 
+\\ &amp;+ \frac{\mathbf{e_\theta}}{r}\times\left(\frac{\partial (A_r)}{\partial \theta}\,\mathbf{e_r} + A_r \,\mathbf{e_\theta} + \frac{\partial (A_\theta)}{\partial \theta}\,\mathbf{e_\theta} - A_\theta\,\mathbf{e_r} + \frac{\partial (A_\phi)}{\partial \theta} \,\mathbf{e_\phi} \right) 
+\\ &amp;+ \frac{\mathbf{e_\phi}}{r\,\sin(\theta)}\times \left(\frac{\partial (A_r)}{\partial \phi}\,\mathbf{e_r} + A_r\,\sin(\theta)\,\mathbf{e_\phi} + \frac{\partial (A_\theta)}{\partial \phi}\,\mathbf{e_\theta} \right.\\
+&amp;\left.\qquad \qquad + A_\theta\,\cos(\phi)\,\mathbf{e_\phi} +\frac{\partial (A_\phi)}{\partial \phi} \,\mathbf{e_\phi} - A_\phi(\mathbf{e_r}\,\sin(\theta) + \mathbf{e_\theta}\,\cos(\theta)) \right) \end{split}\]</div>
+<p>Given the cylic nature of unit vectors and their orthongality:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{e_r} \times \mathbf{e_\theta} &amp;= \mathbf{e_\phi}\\
+\mathbf{e_\theta} \times \mathbf{e_\phi} &amp;= \mathbf{e_r}\\
+\mathbf{e_\phi} \times \mathbf{e_r} &amp;= \mathbf{e_\theta}\\
+\mathbf{e_r} \times \mathbf{e_r} &amp;= \mathbf{e_\theta} \times \mathbf{e_\theta} = \mathbf{e_\phi} \times \mathbf{e_\phi} = 0\end{split}\]</div>
+<p>means we find that:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \times {\bf A} &amp;= \left(\frac{\partial (A_\theta)}{\partial r} \,\mathbf{e_\phi} - \frac{\partial (A_\phi)}{\partial r} \,\mathbf{e_\theta}\right) 
++ \left(-\frac{1}{r}\frac{\partial (A_r)}{\partial \theta}\,\mathbf{e_\phi} + \frac{A_\theta}{r}\,\mathbf{e_\phi} 
++ \frac{1}{r}\frac{\partial (A_\phi)}{\partial \theta} \,\mathbf{e_r} \right) \\
+&amp;+ \left(\frac{1}{r\,\sin(\theta)}\frac{\partial (A_r)}{\partial \phi}\,\mathbf{e_\theta} - \frac{1}{r\,\sin(\theta)}\frac{\partial (A_\theta)}{\partial \phi}\,\mathbf{e_r} - \frac{A_\phi}{r}\,\mathbf{e_\theta} 
++ \frac{A_\phi\,\cos(\theta)}{r\,\sin(\theta)}\,\mathbf{e_r}\right)\\
+\Rightarrow \nabla \times {\bf A}&amp;= \frac{1}{r\,\sin(\theta)}\left(\frac{\partial (A_\phi\,\sin(\theta))}{\partial \theta} - \frac{\partial A_\theta}{\partial \phi} \right)\,\mathbf{e_r} 
+\\&amp;+ \frac{1}{r}\left(\frac{1}{\sin(\theta)}\frac{\partial A_r}{\partial \phi} - \frac{\partial (r\,A_\phi)}{\partial r}\right)\,\mathbf{e_\theta} 
+\\&amp;+ \frac{1}{r}\left(\frac{\partial (r\,A_\theta)}{\partial r}-\frac{\partial A_r}{\partial \theta}\right)\,\mathbf{e_\phi}\end{split}\]</div>
+</section>
+</section>
+<section id="second-order-variations-of-fields">
+<h2><span class="section-number">5.3. </span>Second order variations of fields<a class="headerlink" href="#second-order-variations-of-fields" title="Link to this heading">#</a></h2>
+<p>We can combine two or more gradients in a vector expression, one of the most useful is to find the divergence of the gradient of a scalar field <span class="math notranslate nohighlight">\(\phi\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\textrm{div grad} \,\phi = \nabla \cdot (\nabla \phi) = \nabla^2 \phi = \left(\frac{\partial}{\partial_x^2} + \frac{\partial}{\partial_y^2} + \frac{\partial}{\partial_z^2}\right)\phi\]</div>
+<p>This is sometimes also written as <span class="math notranslate nohighlight">\(\Delta\phi = \nabla^2 \phi \)</span> and is known as the Laplacian of <span class="math notranslate nohighlight">\(\phi\)</span>.</p>
+<p>We can also find the divergence of the curl of a vector field:</p>
+<div class="math notranslate nohighlight">
+\[\text{div}\,\,\text{curl}\,{\bf A} = \nabla \cdot (\nabla \times {\bf A}) = 0\]</div>
+<p>which holds for <em>all</em> vector fields.  Thinking again about the fields shown in <a class="reference internal" href="#divcurl"><span class="std std-numref">Fig. 5.4</span></a>, we can think of these two processes as complementary,
+rotation around a point compared with emergence from / convergence to a point.</p>
+<p>Likewise if we look at the curl of a gradient field:</p>
+<div class="math notranslate nohighlight">
+\[\text{curl}\,\,\text{grad}\,\phi = \nabla \times \nabla \phi = 0\]</div>
+<p>which is true for <em>all</em> scalar fields.</p>
+<p>Also we sometimes find the curl of the curl a useful quantity:</p>
+<div class="math notranslate nohighlight">
+\[\nabla \times \left(\nabla \times {\bf A}\right) = \nabla \left(\nabla \cdot {\bf A} \right) - \nabla^2 {\bf A}\]</div>
+<p>In general we can write a vector field as having two sets of components, one curl free and one divergence free, this is known as the <b>Helmholtz Decomposition</b> of a vector field:</p>
+<div class="math notranslate nohighlight">
+\[{\bf B} = \nabla \phi + \nabla \times {\bf A}\]</div>
+<p>Sometimes this is written as <span class="math notranslate nohighlight">\({\bf B} = -\nabla \phi + \nabla \times {\bf A}\)</span> which is a convention from Physics.  <span class="math notranslate nohighlight">\(\phi\)</span> is usually denoted the <em>Scalar</em> potential here and <span class="math notranslate nohighlight">\(A\)</span> the <em>Vector</em> potential - again these names stem from Physics.</p>
+</section>
+<section id="conservative-vector-fields">
+<h2><span class="section-number">5.4. </span>Conservative vector fields<a class="headerlink" href="#conservative-vector-fields" title="Link to this heading">#</a></h2>
+<p>Recall the concept of a perfect (or exact) differential where the following property holds:</p>
+<div class="math notranslate nohighlight">
+\[P(x,\,y)\,\mathrm{d}x + Q(x,\,y)\,\mathrm{d}y = 0 \Longleftrightarrow \frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x} \]</div>
+<p>where this holds because there is some function <span class="math notranslate nohighlight">\(f(x,\,y)\)</span> which is constant such that <span class="math notranslate nohighlight">\(\mathrm{d}f = 0\)</span> and so this expression
+is really just:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{d}f = \frac{\partial f}{\partial x}\,\mathrm{d}x + \frac{\partial f}{\partial y}\,\mathrm{d}y = 0\]</div>
+<p>and the expression calculated is just:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}  = \frac{\partial^2 f}{\partial x\,\partial y}\]</div>
+<p>There is a vector calculus generalisation of this sort of scalar function, known as the <strong>conservative vector field</strong>.</p>
+<div class="notice admonition">
+<p class="admonition-title">Definition</p>
+<p>A conservative vector field <span class="math notranslate nohighlight">\({\bf v}\)</span> is one which is formed solely from the gradient of some function <span class="math notranslate nohighlight">\(f(x,\,y,\,z)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[{\bf v} = \nabla f\]</div>
+<p>Such a vector field is therefore curl free:</p>
+<div class="math notranslate nohighlight">
+\[\nabla \times {\bf v} = \nabla \times \nabla f = 0\]</div>
+<p>Such a vector field also has a path independent line integral (more on this property later).</p>
+</div>
+<p>Lets examine the case of a vector field <span class="math notranslate nohighlight">\(\bf v\)</span> formed from the function <span class="math notranslate nohighlight">\(f(x,\,y,\,z) = xyz\)</span>, the gradient of this function is given by:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{\bf v} = \nabla f = \begin{pmatrix} yz \\ xz \\ xy \end{pmatrix}\end{split}\]</div>
+<p>and if we take the curl of such a vector field:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \times {\bf v} &amp;= \begin{vmatrix} \mathbf{e_x} &amp; \mathbf{e_y} &amp; \mathbf{e_z} \\ \partial_x &amp; \partial_y &amp; \partial_z \\ yz &amp; xz &amp; xy\end{vmatrix} \\
+&amp;= (x - x)\,\mathbf{e_x} + (y - y)\,\mathbf{e_y} + (z - z)\,\mathbf{e_z} = 0\end{split}\]</div>
+<p>Likewise if we started with some vector field and wanted to work out if it is conservative (and if so which scalar field sourced it), we could examine
+each component and integrate, for instance if:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{\bf v} = \begin{pmatrix} 2x\sin(y) \\ x^2\cos(y) \\ 2 \end{pmatrix}\end{split}\]</div>
+<p>then examining each component we find:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}v_x = 2x\sin(y) &amp;\Rightarrow \phi = \int 2x\sin(y)\,\mathrm{d}x = x^2\sin(y) + a(y,\,z) \\
+v_y = x^2\cos(y) &amp;\Rightarrow \phi = \int 2x\sin(y)\,\mathrm{d}x = x^2\sin(y) + b(x,\,z) \\
+v_z = 2 &amp;\Rightarrow \phi = \int 2\,\mathrm{d}z = 2z + c(x,\,y) \end{split}\]</div>
+<p>Comparing all three expressions we find that <span class="math notranslate nohighlight">\(f = x^2\sin(y) + 2z\)</span> and hence <span class="math notranslate nohighlight">\({\bf v} = \nabla f\)</span>.</p>
+</section>
+<section id="solenoidal-vector-fields">
+<h2><span class="section-number">5.5. </span>Solenoidal vector fields<a class="headerlink" href="#solenoidal-vector-fields" title="Link to this heading">#</a></h2>
+<p>Just like we can have vector field that is only sourced by a gradient term (and hence only has divergence and no curl), we can have a vectpr field that is only sourced by a curl term (and hence only has curl and no divergence).</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{v} = \nabla \times \mathbf{A}\]</div>
+<p>Unless we have some additional information (or a symmetry present) it is not possible to uniquely constrain the vector field (unlike for the scalar field).  This flexibility is often called a <strong>Gauge</strong> freedom in Physics and is in part responsible for a large part of modern physical theories of nature.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./VectorCalculus"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="calculusonfields.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">4. </span>Vector Fields</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="lineintegrals.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">6. </span>Line Integrals</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divergence">5.1. Divergence</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cylindrical-coordinate-system">5.1.1. Cylindrical coordinate system</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spherical-coordinate-system">5.1.2. Spherical coordinate system</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#curl">5.2. Curl</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cylindrical-coordinate-systems">5.2.1. Cylindrical coordinate systems</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spherical-coordinate-systems">5.2.2. Spherical coordinate systems</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-variations-of-fields">5.3. Second order variations of fields</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conservative-vector-fields">5.4. Conservative vector fields</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solenoidal-vector-fields">5.5. Solenoidal vector fields</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Natural Sciences
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

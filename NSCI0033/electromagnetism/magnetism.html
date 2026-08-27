@@ -1,0 +1,997 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3. Magnetism &#8212; Classical Mechanics and Electromagnetism NSCI0033</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css?v=20b57f81" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/_static/mystyle.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystyle.css?v=3e5b5be6" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'electromagnetism/magnetism';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4. Faraday’s Law" href="faradayslaw.html" />
+    <link rel="prev" title="2. Electrostatics" href="electrostatics.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="Classical Mechanics and Electromagnetism NSCI0033 - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="Classical Mechanics and Electromagnetism NSCI0033 - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Classical Mechanics and Electromagnetism NSCI0033
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Mathematical Methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../maths.html">1. Mathematical Preliminaries</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Electromagnetism</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="electrostatics.html">2. Electrostatics</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">3. Magnetism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="faradayslaw.html">4. Faraday’s Law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="maxwellsequations.html">5. Maxwell’s Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EMenergy.html">6. Energy in an Electromagnetic Field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EMpotentials.html">7. Electromagnetic Scalar and Vector Potentials (non-examinable)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Classical Mechanics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/particledynamics.html">8. Particle Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/newtonslaws.html">9. Newton’s Laws of Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/oscillations.html">10. Oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/gravity.html">11. Gravitation and Central Forces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/systemsofparticles.html">12. Dynamics of Systems of Particles</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Felectromagnetism/magnetism.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/electromagnetism/magnetism.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Magnetism</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lorentz-force">3.1. Lorentz Force</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-as-moving-charge">3.2. Current as Moving Charge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laplace-force">3.3. Laplace Force</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#biot-savart-law">3.4. Biot-Savart Law</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gausss-law-for-magnetism">3.5. Gauss’s Law for Magnetism</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#like-and-opposite-poles">3.5.1. Like and Opposite Poles</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#amperes-law">3.6. Ampère’s Law</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#displacement-current">3.7. Displacement Current</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-magnetic-systems">3.8. Solving Magnetic Systems</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tools">3.8.1. The Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetic-field-from-a-wire">3.8.2. Magnetic Field from a Wire</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetic-field-around-a-finite-wire">3.8.3. Magnetic Field around a Finite Wire</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetic-fields-in-coils">3.8.4. Magnetic Fields in Coils*</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetic-field-in-solenoids">3.8.5. Magnetic Field in Solenoids*</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#amperes-force-law">3.8.6. Ampère’s Force Law*</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetism-in-matter-the-bf-h-field">3.8.7. Magnetism in Matter - the <span class="math notranslate nohighlight">\(\bf H\)</span> Field*</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="magnetism">
+<h1><span class="section-number">3. </span>Magnetism<a class="headerlink" href="#magnetism" title="Link to this heading">#</a></h1>
+<section id="lorentz-force">
+<h2><span class="section-number">3.1. </span>Lorentz Force<a class="headerlink" href="#lorentz-force" title="Link to this heading">#</a></h2>
+<p>We discussed in Equation <a class="reference internal" href="electrostatics.html#equation-efieldcharge">(2.2)</a> the definition of electric fields based on the Coulombic force, giving us the relation between the force <span class="math notranslate nohighlight">\(\bf F\)</span> acting on a charge <span class="math notranslate nohighlight">\(q\)</span>
+sitting in an electric field <span class="math notranslate nohighlight">\(\bf E\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[{\bf F} = q{\bf E}\]</div>
+<p>A natural question now is what is the analogous expression for charges in a magnetic field <span class="math notranslate nohighlight">\(\bf B\)</span>?</p>
+<p>To find an answer to this, lets think about current flowing in a wire and the resulting magnetic field:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{matrix}
+\textrm{Current} &amp; \rightarrow &amp; \textrm{Charge velocity} &amp; \rightarrow &amp; \textrm{Magnetic field at a distance} \,{\bf B(r)} &amp; \rightarrow &amp; \textrm{Biot-Savart Law} \\
+I &amp;  &amp; {\bf v} = v\,\hat{\bf z} &amp; &amp; {\bf r} = r\,\hat{{\bf r}}&amp; &amp; {\bf B} \propto {\bf v} \times {\bf r} \propto  v\,r\,\hat{{\bf \theta}}
+\end{matrix}\end{split}\]</div>
+<p>There is a force acting on the charges (due to a potential difference), which pushes the charges in the cylindrical <span class="math notranslate nohighlight">\(\hat{\bf z}\)</span> direction, this produces a perpendicular (radial)
+magnetic field <span class="math notranslate nohighlight">\(\bf B(r)\)</span>, which by the Biot-Savart law is in the <span class="math notranslate nohighlight">\(\hat{\theta}\)</span> direction.  Therefore it should not come as a great surprise that the effect on a charge <span class="math notranslate nohighlight">\(q\)</span> moving
+with velocity <span class="math notranslate nohighlight">\({\bf v}\)</span> in a magnetic field <span class="math notranslate nohighlight">\({\bf B}\)</span> is a force that also acts in a perpendicular direction to both the field and the velocity <span class="math notranslate nohighlight">\(F \propto {\bf v} \times {\bf B}\)</span>,
+thus the magnetic force follows:</p>
+<div class="math notranslate nohighlight">
+\[{\bf F}_B = q\,\left({\bf v}\times {\bf B} \right)\]</div>
+<p>We can write the total force acting on a charge <span class="math notranslate nohighlight">\(Q\)</span> moving with a velocity <span class="math notranslate nohighlight">\({\bf v}\)</span> in an electric field <span class="math notranslate nohighlight">\({\bf E}\)</span> and a magnetic field <span class="math notranslate nohighlight">\({\bf B}\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-lorentzforce">
+<span class="eqno">(3.1)<a class="headerlink" href="#equation-lorentzforce" title="Link to this equation">#</a></span>\[{\bf F} = {\bf F}_E + {\bf F}_B = q\left({\bf E} + {\bf v} \times {\bf B} \right)\]</div>
+<figure class="align-default" id="lorentzforce">
+<img alt="../_images/LorentzForce.png" src="../_images/LorentzForce.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.1 </span><span class="caption-text">A graphical depiction of the Lorentz force on a point charge <span class="math notranslate nohighlight">\(+q\)</span>, the <span class="math notranslate nohighlight">\(\bf E,\, B\)</span> fields are depicted, alongside the momentary velocity <span class="math notranslate nohighlight">\(\bf v\)</span> and each of the individual
+components of the force and the overall force.</span><a class="headerlink" href="#lorentzforce" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>This is known as the <b>Lorentz</b> force and shows a few differences between the electric <span class="math notranslate nohighlight">\({\bf E}\)</span> and magnetic <span class="math notranslate nohighlight">\({\bf B}\)</span> fields acting on a charge <span class="math notranslate nohighlight">\(q\)</span>:</p>
+<ul class="simple">
+<li><p>The force <span class="math notranslate nohighlight">\({\bf F}_E\)</span> due to the electric field acting on <span class="math notranslate nohighlight">\(q\)</span> is simply proportional and in the same direction of the the field <span class="math notranslate nohighlight">\({\bf E}\)</span>.</p></li>
+<li><p>The force <span class="math notranslate nohighlight">\({\bf F}_B\)</span> due to the magnetic field acting on <span class="math notranslate nohighlight">\(q\)</span> is proportional to the magnitude of the magnetic field and charge velocity,
+but moves in a perpendicular direction to both, due to the cross product <span class="math notranslate nohighlight">\({\bf v}\times{\bf B}\)</span>.</p></li>
+<li><p>The magnetic force <span class="math notranslate nohighlight">\(|{\bf F}_B| = q|{\bf v}||{\bf B}|\sin(\theta)\)</span>, which means that if <span class="math notranslate nohighlight">\(|{\bf v}| = 0\)</span>, there is no force due to the magnetic field.  Therefore
+we see that if there is no charge velocity, the magnetic field has no effect on charges, it is only because moving charges produce a magnetic field that an external
+field may then interact with it.  Additionally this means if the magnetic field <span class="math notranslate nohighlight">\({\bf B}\)</span> is directed parallel to the charge velocity <span class="math notranslate nohighlight">\({\bf v}\)</span> i.e. <span class="math notranslate nohighlight">\(\theta = 0\)</span>,
+then the magnetic field has no effect on charges.  Likewise we see a maximum force felt with <span class="math notranslate nohighlight">\(\theta = \pi/2\)</span>, i.e. perpendicular charge velocity to magnetic field.</p></li>
+</ul>
+</section>
+<section id="current-as-moving-charge">
+<h2><span class="section-number">3.2. </span>Current as Moving Charge<a class="headerlink" href="#current-as-moving-charge" title="Link to this heading">#</a></h2>
+<p>Before we can go further — finding either the force on a current-carrying wire, or the field a current produces — it helps to translate “current” into the language
+of moving charges. If we take a conducting wire and pass an electric field <span class="math notranslate nohighlight">\({\bf E}\)</span> through it, free charges will begin to move setting up a current <span class="math notranslate nohighlight">\(I\)</span>.
+These moving charges will follow:</p>
+<div class="math notranslate nohighlight" id="equation-driftvelocity">
+<span class="eqno">(3.2)<a class="headerlink" href="#equation-driftvelocity" title="Link to this equation">#</a></span>\[I = n\,A\,v\,q\]</div>
+<p>where <span class="math notranslate nohighlight">\(n\)</span> is the number density of free charges, <span class="math notranslate nohighlight">\(A\)</span> is the conductor cross sectional area, <span class="math notranslate nohighlight">\(v = |{\bf v}|\)</span> is the charge drift velocity and <span class="math notranslate nohighlight">\(q\)</span> is the
+magnitude of the charge on each charge carrier.  If we take the combination of <span class="math notranslate nohighlight">\(I\,\mathrm{d} {\bf \ell}\)</span> then:</p>
+<div class="math notranslate nohighlight" id="equation-idlvdq">
+<span class="eqno">(3.3)<a class="headerlink" href="#equation-idlvdq" title="Link to this equation">#</a></span>\[I\,\mathrm{\bf d} \ell = n\,A\,\mathrm{d} \ell\,q\,|{\bf v}|\,\hat{\bf z} = \mathrm{d} N\,q\,{\bf v}  = \mathrm{d} Q\,{\bf v}\]</div>
+<p>where <span class="math notranslate nohighlight">\(N\)</span> is the number of free charges in the conductor and we have moved the vector dependence from the direction of the length element
+<span class="math notranslate nohighlight">\(\mathrm{\bf d} \ell\)</span> to the drift velocity <span class="math notranslate nohighlight">\(\bf v\)</span>.  This suggests we have a <em>current momentum</em> <span class="math notranslate nohighlight">\(Q\,{\bf v}\)</span> in the wire — a quantity we will put to
+immediate use both for the force on a current-carrying wire (Laplace Force, below) and for the field it produces (Biot-Savart Law).</p>
+</section>
+<section id="laplace-force">
+<h2><span class="section-number">3.3. </span>Laplace Force<a class="headerlink" href="#laplace-force" title="Link to this heading">#</a></h2>
+<p>If we put a wire carrying a current <span class="math notranslate nohighlight">\(I\)</span>, which has electrons moving with a drift velocity <span class="math notranslate nohighlight">\(v\)</span>, in a magnetic field <span class="math notranslate nohighlight">\(\bf B\)</span>, then by Ampère’s law the current’s magnetic
+field <span class="math notranslate nohighlight">\(\bf B\)</span> should interact, producing some reaction force <span class="math notranslate nohighlight">\(\bf F\)</span> on the wire.  From Equation <a class="reference internal" href="#equation-idlvdq">(3.3)</a>, we find:</p>
+<div class="math notranslate nohighlight" id="equation-idlvdq2">
+<span class="eqno">(3.4)<a class="headerlink" href="#equation-idlvdq2" title="Link to this equation">#</a></span>\[\int_0^{Q_{tot}}{\bf v}\,\mathrm{d}Q = \int_0^{\bf L} I\,\mathrm{\bf d}\ell \Rightarrow Q_{tot}\,{\bf v} = I\,{\bf L}\]</div>
+<p>therefore using the Lorentz force law, the force on a wire of length <span class="math notranslate nohighlight">\(L = |\bf L|\)</span> within a magnetic field <span class="math notranslate nohighlight">\(\bf B\)</span> will follow:</p>
+<div class="math notranslate nohighlight">
+\[{\bf F} = Q\,{\bf v} \times {\bf B} = I\,{\bf L} \times {\bf B}\]</div>
+<p>which we depict in <a class="reference internal" href="#fisbil"><span class="std std-numref">Fig. 3.2</span></a>, showing a straight wire meeting a uniform magnetic field at an angle <span class="math notranslate nohighlight">\(\alpha\)</span>. This is sometimes known under the name of
+the <b>Laplace Force</b> or colloquially as <em>F is BIL</em>.</p>
+<figure class="align-default" id="fisbil">
+<img alt="../_images/FisBIL.png" src="../_images/FisBIL.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.2 </span><span class="caption-text">Right-hand rule for the force <span class="math notranslate nohighlight">\(\bf F\)</span> on a wire carrying a current <span class="math notranslate nohighlight">\(I\)</span> in a uniform magnetic field <span class="math notranslate nohighlight">\(\bf B\)</span>, with the wire meeting the field at an angle <span class="math notranslate nohighlight">\(\alpha\)</span>
+(the vector <span class="math notranslate nohighlight">\(L\)</span> is aligned with the direction of conventional current).</span><a class="headerlink" href="#fisbil" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Likewise if we wish to calculate the force on wire that is not straight, we can use the expression from Equation <a class="reference internal" href="#equation-idlvdq2">(3.4)</a>:</p>
+<div class="math notranslate nohighlight">
+\[{\bf F} = \left(\int_0^{Q_{tot}}{\bf v}\,\mathrm{d}Q\right) \times {\bf B} = \left(\int_0^{\bf L} I\,\mathrm{\bf d} \ell\right) \times {\bf B}\]</div>
+<p>where we consider the line segments <span class="math notranslate nohighlight">\(\mathrm{\bf d} \ell\)</span> over the length of the wire and then integrate up.</p>
+</section>
+<section id="biot-savart-law">
+<h2><span class="section-number">3.4. </span>Biot-Savart Law<a class="headerlink" href="#biot-savart-law" title="Link to this heading">#</a></h2>
+<p>Experimentally we observe that a currents flowing in wires produce magnetic fields, as seen in <a class="reference internal" href="#bfieldcurrent"><span class="std std-numref">Fig. 3.3</span></a>.  As the iron filings pattern shows,  larger currents
+(here from more current carrying wire) produce stronger magnetic fields, so lets posit <span class="math notranslate nohighlight">\(B \propto I\)</span>.</p>
+<figure class="align-default" id="bfieldcurrent">
+<img alt="../_images/WireFillings.jpg" src="../_images/WireFillings.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.3 </span><span class="caption-text">Observed magnetic field from a current carrying wire.</span><a class="headerlink" href="#bfieldcurrent" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>We can see that such a system displays cylindrical symmetry, as there is rotational invariance around the current, aligned on the <span class="math notranslate nohighlight">\(z\)</span> axis. The magnetic
+fields direction appears to follow the right handed screw rule, as shown in <a class="reference internal" href="#rhscrewrule"><span class="std std-numref">Fig. 3.4</span></a>.</p>
+<figure class="align-default" id="rhscrewrule">
+<img alt="../_images/CurrentBField.jpg" src="../_images/CurrentBField.jpg" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.4 </span><span class="caption-text">Circular magnetic field from a current carrying wire follows the right hand screw rule</span><a class="headerlink" href="#rhscrewrule" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>How can we understand the fields created by moving currents in the wire? Lets revisit charges in a line,
+which we will approximate as a line of charge.  We considered the electrostatics of a finite line of charge in <a class="reference internal" href="electrostatics.html#finitelineofcharge"><span class="std std-numref">Fig. 2.11</span></a>,
+which we can modify in <a class="reference internal" href="#finitelineofcurrent"><span class="std std-numref">Fig. 3.5</span></a> with a current <span class="math notranslate nohighlight">\(I\)</span>.  Lets split up the wire into length elements <span class="math notranslate nohighlight">\(\mathrm{d} {\bf \ell}\)</span>,
+each of which we can imagine contributes to the magnetic field at a given point <span class="math notranslate nohighlight">\(r\)</span> away from the wire.</p>
+<figure class="align-default" id="finitelineofcurrent">
+<img alt="../_images/FiniteLineOfCurrent.png" src="../_images/FiniteLineOfCurrent.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.5 </span><span class="caption-text">Examining the fields around a finite line of current <span class="math notranslate nohighlight">\(I\)</span>, broken up into length elements <span class="math notranslate nohighlight">\(\mathrm{\bf d}\ell = \mathrm{d} \ell\,\hat{\bf z}\)</span>
+which are aligned along the <span class="math notranslate nohighlight">\(z\)</span> axis.</span><a class="headerlink" href="#finitelineofcurrent" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Lets revisit Equation <a class="reference internal" href="electrostatics.html#equation-efieldwire">(2.8)</a> replacing static charges <span class="math notranslate nohighlight">\(\mathrm{d} Q\)</span> with moving charges <span class="math notranslate nohighlight">\(\mathrm{d} Q\,{\bf v}\)</span> (Equation <a class="reference internal" href="#equation-idlvdq">(3.3)</a>) and call this the <span class="math notranslate nohighlight">\({\bf B}\)</span> field:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{d} E = \frac{1}{4\pi\,\epsilon_0}\frac{\mathrm{d} Q \,|{\bf R}|}{|{\bf r}|^3} 
+\longrightarrow \mathrm{d} B = \frac{\mu_0}{4\pi}\,\frac{\mathrm{d} Q\,|{\bf v}|\,|{\bf R}|}{|{\bf r}|^3}\]</div>
+<p>Note also that we replaced the electric field constant <span class="math notranslate nohighlight">\(\epsilon_0\)</span> with a magnetic field constant <span class="math notranslate nohighlight">\(\mu_0\)</span>.  <a class="reference internal" href="#finitelineofcurrent"><span class="std std-numref">Fig. 3.5</span></a> shows <span class="math notranslate nohighlight">\(R = r\sin(\theta)\)</span>, hence:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{d} B = \frac{\mu_0}{4\pi}\,\frac{\mathrm{d} Q\,|{\bf v}|\,|{\bf r}|\,\sin(\theta)}{|{\bf r}|^3}\]</div>
+<p>and therefore given the definition of the cross product, we can convert this into a vector equation:</p>
+<div class="math notranslate nohighlight">
+\[\Rightarrow\mathrm{d} {\bf B} = \frac{\mu_0}{4\pi}\,\frac{\mathrm{d} Q\,{\bf v}\times {\bf r}}{|{\bf r}|^3} = 
+\frac{\mu_0}{4\pi}\,\frac{I\,\mathrm{\bf d}\ell\,\times {\bf r}}{\,|{\bf r}|^3} = 
+\frac{\mu_0}{4\pi}\,\frac{I\,\mathrm{\bf d}\ell\,\times \hat{{\bf r}}}{|{\bf r}|^2}\]</div>
+<p>Thus the observed magnetic field from a wire carrying current <span class="math notranslate nohighlight">\(I\)</span> at a distance <span class="math notranslate nohighlight">\({\bf r}\)</span> is given by the <b>Biot-Savart Law:</b></p>
+<div class="math notranslate nohighlight" id="equation-bslaw">
+<span class="eqno">(3.5)<a class="headerlink" href="#equation-bslaw" title="Link to this equation">#</a></span>\[{\bf B}({\bf r}) = \frac{\mu_0}{4\pi}\int_C \frac{I \, \mathrm{\bf d}\ell\times\hat{{\bf r}}}{|{\bf r}|^2} \]</div>
+<p>which is depicted in <a class="reference internal" href="#biotsavart"><span class="std std-numref">Fig. 3.6</span></a>.  We see that the cylindrical symmetry is made explicit, for a wire carrying a current <span class="math notranslate nohighlight">\(I\)</span> in the
+<span class="math notranslate nohighlight">\(z\)</span> direction, we would measure (at a radial distance <span class="math notranslate nohighlight">\(r\)</span> away from the wire) a magnetic field <span class="math notranslate nohighlight">\({\bf B}\)</span> moving in the <span class="math notranslate nohighlight">\({\bf \theta}\)</span> direction -
+following the right hand screw rule.  We see that each element <span class="math notranslate nohighlight">\(\mathrm{d} \ell\)</span> along the current carrying wire contributes to the total magnetic field
+<span class="math notranslate nohighlight">\({\bf B}\)</span> at every point <span class="math notranslate nohighlight">\(r\)</span> through the line integral, not just the current element in the <span class="math notranslate nohighlight">\(z\)</span> plane with the magnetic field <span class="math notranslate nohighlight">\(B_\theta\)</span>.</p>
+<figure class="align-default" id="biotsavart">
+<img alt="../_images/Biot-Savart.png" src="../_images/Biot-Savart.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.6 </span><span class="caption-text">Direction of magnetic field element <span class="math notranslate nohighlight">\(\mathrm{d} {\bf B}\)</span> produced from a wire element <span class="math notranslate nohighlight">\(\mathrm{d} {\bf \ell}\)</span>
+carrying current <span class="math notranslate nohighlight">\(I\)</span> at a distance <span class="math notranslate nohighlight">\({\bf r}\)</span> from the wire element.</span><a class="headerlink" href="#biotsavart" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The <em>magnetic field constant</em> <span class="math notranslate nohighlight">\(\mu_0\)</span>, also known as the <b>vacuum permeability </b> here is used in the definition of the SI current unit, the Ampère (<span class="math notranslate nohighlight">\(A\)</span>) which is defined to be:</p>
+<div class="math notranslate nohighlight">
+\[\mu_0 = 4\pi\times 10^{-7}\,N\,A^{-2}\]</div>
+<p>For an infinite wire, we can use Equation <a class="reference internal" href="electrostatics.html#equation-infinitechargelineefield">(2.6)</a> and take <span class="math notranslate nohighlight">\(\lambda \rightarrow \lambda\,|{\bf v}| = I\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-infinitewirebfield">
+<span class="eqno">(3.6)<a class="headerlink" href="#equation-infinitewirebfield" title="Link to this equation">#</a></span>\[{\bf B} = \frac{\mu_0\,I}{2\pi\,r}\,\hat{{\bf \theta}} \]</div>
+</section>
+<section id="gausss-law-for-magnetism">
+<h2><span class="section-number">3.5. </span>Gauss’s Law for Magnetism<a class="headerlink" href="#gausss-law-for-magnetism" title="Link to this heading">#</a></h2>
+<p>Now that we have got electric fields under control, we should turn our head to magnetic fields.  There are clearly some relationships between the two, as well
+discovering currents, fields and magnets all may interact.  Lets consider a bar magnet, as shown in <a class="reference internal" href="#barmagnetbfield"><span class="std std-numref">Fig. 3.7</span></a>, the field lines show the
+circulation of magnetic field lines from the North pole and into the South pole.  A simple way we can observe this is with iron filings or a compass, to trace
+out the field lines.</p>
+<figure class="align-default" id="barmagnetbfield">
+<img alt="../_images/BarMagnetBFields.png" src="../_images/BarMagnetBFields.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.7 </span><span class="caption-text"><b> Left Panel</b>, magnetic field lines around a bar magnet,
+<b> Right Panel</b>, pattern of iron filings indicating the magnetic field.</span><a class="headerlink" href="#barmagnetbfield" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>We can move from this qualitative understanding of magnetic fields to a mathematical one, using the tools we developed in Chapters 2 and 3.  Lets try and understand how
+Gauss’s law works for magnetic fields:</p>
+<div class="math notranslate nohighlight">
+\[\Phi_B = \iint_A {\bf B} \cdot \mathrm{d} {\bf A}\]</div>
+<p>We can see effect of doing this in <a class="reference internal" href="#gausslawbfield"><span class="std std-numref">Fig. 3.8</span></a>, we see that all the field lines that enter a surface also exit, meaning that the net flux is zero.  Additionally
+if we try to contain all the magnetic field lines within a surface, none of them exit and therefore the flux is zero.  Thus we find for magnetic fields:</p>
+<div class="math notranslate nohighlight" id="equation-gausslawmagnetismeqn">
+<span class="eqno">(3.7)<a class="headerlink" href="#equation-gausslawmagnetismeqn" title="Link to this equation">#</a></span>\[\iint_A {\bf B} \cdot \mathrm{d} {\bf A} = 0 \]</div>
+<figure class="align-default" id="gausslawbfield">
+<img alt="../_images/GaussLAwMagnetism.png" src="../_images/GaussLAwMagnetism.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.8 </span><span class="caption-text">Investigating the magnetic flux through surfaces <span class="math notranslate nohighlight">\(S_A,\, S_B\)</span> around a bar magnet.</span><a class="headerlink" href="#gausslawbfield" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>We can also interpret this through analogy to Gauss’s law for electric fields:</p>
+<div class="math notranslate nohighlight">
+\[\iint_A {\bf B} \cdot \mathrm{d} {\bf A} \propto \sum_i Q_{magnetic}\]</div>
+<p>Where the <span class="math notranslate nohighlight">\(Q_{magnetic}\)</span> would, from the direction of the field lines, represent an isolated north pole <span class="math notranslate nohighlight">\(N\)</span>.  However around a bar magnet, we see there are
+only magnetic dipoles, with north and south poles, hence the sum of the all the magnetic “charges” is found to be zero.  Gauss’s law for magnetism on its
+own is not a very useful way to understand magnetic systems.  However we can find the magnetic flux through <em> open surfaces </em> to be useful, as we will see later.</p>
+<section id="like-and-opposite-poles">
+<h3><span class="section-number">3.5.1. </span>Like and Opposite Poles<a class="headerlink" href="#like-and-opposite-poles" title="Link to this heading">#</a></h3>
+<p>We can see that the addition of different magnetic poles can produce magnetic flux, as <a class="reference internal" href="#likeoppositepoles"><span class="std std-numref">Fig. 3.9</span></a> shows.  Drawing a surface between the poles
+in the middle of the diagram shows that if the net flux is zero, we have the presence of like poles.  If however there is a net flux out of (or in to) a
+surface, then there is a net presence of a north (or south pole) in or near the surface.</p>
+<figure class="align-default" id="likeoppositepoles">
+<img alt="../_images/BarMagnetBFields2.png" src="../_images/BarMagnetBFields2.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.9 </span><span class="caption-text">Field lines around bar magnets with like poles (left panel) and opposite poles (right panel) nearby.</span><a class="headerlink" href="#likeoppositepoles" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Clearly the lowest energy configuration for a system with at least two different orientations of bar magnets is for opposite poles to be neighbouring.  These types of
+systems have been long studied, most notably the <b> Ising Model.</b>  We can consider long chains (in 1D) or lattices (in 2D or higher dimensions) of magnets as
+depicted in <a class="reference internal" href="#isingmodel"><span class="std std-numref">Fig. 3.10</span></a>.  The energy configuration of these systems can be studied using the tools of statistical mechanics.</p>
+<figure class="align-default" id="isingmodel">
+<img alt="../_images/IsingModel.png" src="../_images/IsingModel.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.10 </span><span class="caption-text">Ising models in 1D (left panel) and 2D (right panel)</span><a class="headerlink" href="#isingmodel" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="amperes-law">
+<h2><span class="section-number">3.6. </span>Ampère’s Law<a class="headerlink" href="#amperes-law" title="Link to this heading">#</a></h2>
+<p>Going back to the magnetic field due to an infinite wire in Equation <a class="reference internal" href="#equation-infinitewirebfield">(3.6)</a>:</p>
+<div class="math notranslate nohighlight">
+\[B_\phi = \frac{\mu_0\,I}{2\pi\,R}\]</div>
+<p>and recall that this expression (and its electric field counterpart in <a class="reference internal" href="electrostatics.html#finitelineofcharge"><span class="std std-numref">Fig. 2.11</span></a>) is derived by considering some bounding
+surface around the line of charge.  We found the boundary surface area from the circumference of the cylinder’s cross sectional area and multiplying by the
+cylinder length - but in essence we found a <b> bounding contour </b> for moving charges.  If we rearrange our expression for the magnetic field:</p>
+<div class="math notranslate nohighlight">
+\[B_\phi\,(2\pi\,R) = \mu_0\,I \Longleftrightarrow B \times (\text{boundary around I}) = \mu_0\,I_\text{{enclosed by boundary}}\]</div>
+<p>We can consider breaking up this boundary (containing the current <span class="math notranslate nohighlight">\(I\)</span>) into elements <span class="math notranslate nohighlight">\(\mathrm{d} {\bf \ell}\)</span> and then through a contour integral find the LHS here,
+this would work therefore for <em> any </em> closed boundary would do, as depicted in <a class="reference internal" href="#amperelawboundary"><span class="std std-numref">Fig. 3.11</span></a>.</p>
+<figure class="align-default" id="amperelawboundary">
+<img alt="../_images/AmperesLaw.png" src="../_images/AmperesLaw.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.11 </span><span class="caption-text">Depiction of Ampère’s  circuital law,
+<b> Left Pane </b>  - Applying Ampère’s law on a boundary outside or inside a cylindrical conductor carrying current <span class="math notranslate nohighlight">\(I\)</span>.<br />
+<b> Right Pane </b> - Current <span class="math notranslate nohighlight">\(I\)</span> enclosed by some boundary in segments <span class="math notranslate nohighlight">\(\mathrm{d} {\bf \ell}\)</span>.</span><a class="headerlink" href="#amperelawboundary" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Thus our expression for <b>Ampère’s Law</b> is given by:</p>
+<div class="math notranslate nohighlight" id="equation-ampereslaw">
+<span class="eqno">(3.8)<a class="headerlink" href="#equation-ampereslaw" title="Link to this equation">#</a></span>\[\oint_\ell  {\bf B} \cdot\,\mathrm{d} {\bf \ell} = \mu_0 I_{enclosed} \]</div>
+</section>
+<section id="displacement-current">
+<h2><span class="section-number">3.7. </span>Displacement Current<a class="headerlink" href="#displacement-current" title="Link to this heading">#</a></h2>
+<p>Lets consider a simple circuit with a capacitor, as seen in <a class="reference internal" href="#displacementcurrent"><span class="std std-numref">Fig. 3.12</span></a>, we could take an Ampère’s law path from the current
+flowing in to or out of the capacitor to a path cutting through the capacitor.</p>
+<figure class="align-default" id="displacementcurrent">
+<img alt="../_images/DisplacementCurrent.png" src="../_images/DisplacementCurrent.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.12 </span><span class="caption-text">Applying Ampère’s law to a capacitor with no direct current between the plates.</span><a class="headerlink" href="#displacementcurrent" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>This is problematic because there is no current flowing through the capacitor, yet the exact path taken when calculating Ampère’s law should not
+change the outcome of the expression!  What we do see however is an electric field flowing within the capacity, this results in a current flowing at
+the other end of the capacitor, so we would expect some form of magnetic field contribution. To resolve this, consider the rate of flow of charge
+<span class="math notranslate nohighlight">\(I = \partial Q/\partial t\)</span> in to or out of the capacitor, from Gauss’s law we know that:</p>
+<div class="math notranslate nohighlight">
+\[Q = \epsilon_0 \iint {\bf E} \cdot \mathrm{d} {\bf A} \Longrightarrow I_{capacitor} = \frac{\partial Q}{\partial t} = 
+\frac{ \partial}{\partial t}\left( \epsilon_0 \iint {\bf E} \cdot \mathrm{d} {\bf A}\right) = \epsilon_0 \iint \frac{ \partial {\bf E}}{\partial t} \cdot \mathrm{d} {\bf A} \]</div>
+<p>where we have made use of mixed partial derivatives commuting.  Note that we drop the term <span class="math notranslate nohighlight">\(\iint {\bf E}\cdot \mathrm{d} \left(\frac{\partial {\bf A}}{\partial t}\right)\)</span>
+from the product rule, since the surface <span class="math notranslate nohighlight">\(A\)</span> is constant in time.  So our final expression for Ampère’s law may be written:</p>
+<div class="math notranslate nohighlight" id="equation-ampereslawdisplacement">
+<span class="eqno">(3.9)<a class="headerlink" href="#equation-ampereslawdisplacement" title="Link to this equation">#</a></span>\[\oint_\ell  {\bf B} \cdot\,\mathrm{d} {\bf \ell} = \mu_0 I + \mu_0\epsilon_0 \iint\frac{\partial {\bf E}}{\partial t}\cdot \mathrm{d} {\bf A}\]</div>
+<p>where we have added an additional <b>Displacement Current</b> <span class="math notranslate nohighlight">\(I_D\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[I_D = \epsilon_0\iint\frac{\partial {\bf E}}{\partial t}\cdot \mathrm{d} {\bf A}\]</div>
+</section>
+<section id="solving-magnetic-systems">
+<h2><span class="section-number">3.8. </span>Solving Magnetic Systems<a class="headerlink" href="#solving-magnetic-systems" title="Link to this heading">#</a></h2>
+<p>We now have two general-purpose tools for finding the magnetic field of a current distribution — Ampère’s law, and the Biot-Savart law. As with electrostatics, the trick is recognising which symmetry (if any) a system has, since that dictates which tool is actually tractable. We’ll use Ampère’s law for a symmetric case (a thick wire), fall back on Biot-Savart for a case with no useful symmetry (a finite wire), then build up coils, solenoids, and the force between wires from there.</p>
+<section id="the-tools">
+<h3><span class="section-number">3.8.1. </span>The Tools<a class="headerlink" href="#the-tools" title="Link to this heading">#</a></h3>
+<p>Our first tool is <strong>Ampère’s law</strong>, Equation <a class="reference internal" href="#equation-ampereslaw">(3.8)</a>. Exactly as with Gauss’s law in electrostatics, this is only straightforward to use when the current distribution has enough symmetry to make <span class="math notranslate nohighlight">\(\oint {\bf B}\cdot \mathrm{d}{\bf \ell}\)</span> trivial to evaluate around a well-chosen bounding contour.</p>
+<p>Our second tool is the <strong>Biot-Savart law</strong>, Equation <a class="reference internal" href="#equation-bslaw">(3.5)</a>. This works for <em>any</em> current distribution, symmetric or not, but generally means doing the integral directly — it is the magnetic analogue of superposition.</p>
+</section>
+<section id="magnetic-field-from-a-wire">
+<h3><span class="section-number">3.8.2. </span>Magnetic Field from a Wire<a class="headerlink" href="#magnetic-field-from-a-wire" title="Link to this heading">#</a></h3>
+<p>Now lets consider a thick wire, modelled as a cylinder of current <span class="math notranslate nohighlight">\(I\)</span> with cross sectional radius <span class="math notranslate nohighlight">\(R\)</span>, as depicted in <a class="reference internal" href="#amperelawboundary"><span class="std std-numref">Fig. 3.11</span></a>, we see
+akin to solving Gauss’s law,  that there are two regimes of interest:</p>
+<ul class="simple">
+<li><p><b>REGION I: <span class="math notranslate nohighlight">\(r \geq R\)</span> </b></p></li>
+</ul>
+<p>Applying Ampère’s law, we find the <span class="math notranslate nohighlight">\(I_{enclosed} = I\)</span> here and therefore:</p>
+<div class="math notranslate nohighlight">
+\[\oint {\bf B} \cdot \mathrm{d} {\bf \ell} = B_\phi\,(2\pi\,R) = \mu_0\,I \Rightarrow {\bf B} = \frac{\mu_0\,I}{2\pi\,R}\,{\mathbf{e_ \phi}}\]</div>
+<ul class="simple">
+<li><p><b>REGION II: <span class="math notranslate nohighlight">\(r &lt; R\)</span> </b></p></li>
+</ul>
+<p>In order to find the <span class="math notranslate nohighlight">\(I_{enclosed}\)</span> we can see from Equation <a class="reference internal" href="#equation-driftvelocity">(3.2)</a> that for a conductor <span class="math notranslate nohighlight">\(I \propto A\)</span> and
+therefore we can calculate the uniform current density <span class="math notranslate nohighlight">\(\rho = I / A\)</span>.  Therefore here:</p>
+<div class="math notranslate nohighlight">
+\[\oint {\bf B} \cdot \mathrm{d} {\bf \ell} = B_\phi\,(2\pi\,r) = \mu_0\,I\left(\frac{\,\pi\,r^2}{\pi\,R^2}\right) \Rightarrow {\bf B} = 
+\frac{\mu_0\,I\,r}{2\pi\,R^2}\,{\mathbf{e_ \phi}}\]</div>
+<p>We see that at the boundary of the wire, <span class="math notranslate nohighlight">\(r = R\)</span>, these two magnetic field expressions agree.  Therefore the magnetic field is given by the
+piecewise function:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{\bf B} = \begin{cases} 
+      \mu_0 \,I\, r / 2 \pi\, R^2 \,\mathbf{e_\phi} &amp; r &lt; R \\
+      \mu_0 \,I / 2 \pi\, r \,\mathbf{e_\phi} &amp; r \geq R 
+   \end{cases}\end{split}\]</div>
+<p>and we see a depiction of this in <a class="reference internal" href="#bfieldwire"><span class="std std-numref">Fig. 3.13</span></a>.  Note that once again the fields expression coincide at the boundary <span class="math notranslate nohighlight">\(r = R\)</span>.</p>
+<figure class="align-default" id="bfieldwire">
+<img alt="../_images/magneticfieldwire.png" src="../_images/magneticfieldwire.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.13 </span><span class="caption-text">Magnetic field around a thick wire, with cross sectional radius <span class="math notranslate nohighlight">\(R\)</span>, note the agreement of the fields at the boundary.</span><a class="headerlink" href="#bfieldwire" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="magnetic-field-around-a-finite-wire">
+<h3><span class="section-number">3.8.3. </span>Magnetic Field around a Finite Wire<a class="headerlink" href="#magnetic-field-around-a-finite-wire" title="Link to this heading">#</a></h3>
+<p>Solving the Biot-Savart law for different situations can look tricky, however for a finite wire we can think about the system in terms of angles,
+as depicted in <a class="reference internal" href="#bslawangles"><span class="std std-numref">Fig. 3.14</span></a>.</p>
+<figure class="align-default" id="bslawangles">
+<img alt="../_images/BSLawWire.png" src="../_images/BSLawWire.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.14 </span><span class="caption-text"><b>Left Pane</b> - Geometry of a current carrying wire and solving for Biot-Savart law to calculate magnetic field at <span class="math notranslate nohighlight">\(P\)</span>,
+<b>Right Pane</b> - Converting system of wire elements into angles at <span class="math notranslate nohighlight">\(P\)</span>.</span><a class="headerlink" href="#bslawangles" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>In this system we can think about the length element of the current, <span class="math notranslate nohighlight">\( \mathrm{\bf d}  \ell = \mathrm{d} \ell\,\hat{\bf z}\)</span></p>
+<div class="math notranslate nohighlight">
+\[\mathrm{\bf d}\ell \times \hat{{\bf r}} = \mathrm{d} \ell \,|\hat{\bf z}|\,|\hat{{\bf r}}|\, \sin(\theta)\,\hat{{\bf \theta}} = \cos(\alpha)\,\mathrm{d} \ell\, \hat{{\bf \theta}}\]</div>
+<p>Applying Biot-Savart law here:</p>
+<div class="math notranslate nohighlight">
+\[{\bf B} = \frac{\mu_0}{4\pi}\int_{\mathcal{C}}\frac{I\,\mathrm{\bf d}\ell \,\times \hat{{\bf r}}}{r^2} = 
+\frac{\mu_0\,I}{4\pi}\int_{\mathcal{C}}\frac{\cos(\alpha)}{r^2} \,\mathrm{d} \ell\,\hat{\theta}\]</div>
+<p>Given <span class="math notranslate nohighlight">\(\ell = R \tan(\alpha) \Rightarrow \mathrm{d} \ell = R\,\sec^2(\alpha)\,\mathrm{d}\alpha\)</span> and given <span class="math notranslate nohighlight">\(R = r\, \cos(\alpha) \Rightarrow r = R / \cos(\alpha)\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-finitewirebfield">
+<span class="eqno">(3.10)<a class="headerlink" href="#equation-finitewirebfield" title="Link to this equation">#</a></span>\[\begin{split}{\bf B} &amp;=\, \frac{\mu_0\,I}{4\pi}\int_{\alpha_1}^{\alpha_2} \frac{\cos(\alpha)\,\cos^2(\alpha)}{R^2}\,R\,\sec^2(\alpha)\, \mathrm{d} \alpha\,\hat{ \theta} \\ 
+&amp;= \,\frac{\mu_0\,I}{4\pi\,R}\int_{\alpha_1}^{\alpha_2} \cos(\alpha)\,\mathrm{d} \alpha\,\hat{ \theta} \\
+&amp;=\, \frac{\mu_0\,I}{4\pi\,R}\Big[ \sin(\alpha_2) - \sin(\alpha_1)\Big]\,\hat{ \theta}\end{split}\]</div>
+<p>Notice that if we take <span class="math notranslate nohighlight">\(\alpha_2 \rightarrow \pi/2,\, \alpha_1 \rightarrow -\pi/2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[{\bf B} = \frac{\mu_0\,I}{2\pi\,R}\,\hat{\theta}\]</div>
+<p>then we find the infinite wire result from Equation <a class="reference internal" href="#equation-infinitewirebfield">(3.6)</a>.</p>
+</section>
+<section id="magnetic-fields-in-coils">
+<h3><span class="section-number">3.8.4. </span>Magnetic Fields in Coils*<a class="headerlink" href="#magnetic-fields-in-coils" title="Link to this heading">#</a></h3>
+<p>In order to make sense of solenoids and other systems with coils of wire, we need to first break down the system of a single circular coil of wire,
+as shown in <a class="reference internal" href="#bfieldcoilofwire"><span class="std std-numref">Fig. 3.15</span></a>.</p>
+<figure class="align-default" id="bfieldcoilofwire">
+<img alt="../_images/CoilofCurrent1.png" src="../_images/CoilofCurrent1.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.15 </span><span class="caption-text"><b> Main Pane </b> - A circular coil of current carrying wire, sitting in the <span class="math notranslate nohighlight">\((x,\,y)\)</span> plane, centered on the origin.<br />
+<b> Bottom Pane </b> - At point <span class="math notranslate nohighlight">\(P\)</span> there is a pair-wise cancellation of the magnetic field components in the <span class="math notranslate nohighlight">\((x,\,y )\)</span> plane, leaving only those in the <span class="math notranslate nohighlight">\(z\)</span> direction.</span><a class="headerlink" href="#bfieldcoilofwire" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>In order to find the magnetic field at point <span class="math notranslate nohighlight">\(P\)</span>, we can use the Biot-Savart law.  Given that the coil sits in the <span class="math notranslate nohighlight">\((x,\, y)\)</span> plane here and we are
+interested in the magnetic field at a point on the <span class="math notranslate nohighlight">\(z\)</span> axis, the vectors <span class="math notranslate nohighlight">\(\mathrm{d} {\bf \ell}\)</span> and <span class="math notranslate nohighlight">\({\mathbf{e_ r}}\)</span> are perpendicular, therefore we have:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{d} {\bf B} = \frac{\mu_0}{4\pi} \frac{I\,\mathrm{d} \ell}{r^2}\,{\mathbf{e_ z}} = \frac{\mu_0}{4\pi} \frac{I\,\mathrm{d} \ell}{z^2 + R^2}\,{\mathbf{e_ z}}\]</div>
+<p>A further symmetry we can exploit is there since the direction of the current changes, the direction of <span class="math notranslate nohighlight">\(\mathrm{d} {\bf \ell}'\)</span> is opposite to that of
+<span class="math notranslate nohighlight">\(\mathrm{d} {\bf \ell}''\)</span>.  We find that there will a pair-wise cancellation of some of the magnetic field components therefore around the coil, as
+shown in <a class="reference internal" href="#bfieldcoilofwire"><span class="std std-numref">Fig. 3.15</span></a>.  This means that the components of <span class="math notranslate nohighlight">\({\bf B}\)</span> that are <em> perpendicular </em> to the <span class="math notranslate nohighlight">\(z\)</span> axis will cancel i.e. <span class="math notranslate nohighlight">\({\bf B} \sin(\phi)\)</span>
+and only the net <em> parallel </em> components, i.e. <span class="math notranslate nohighlight">\({\bf B} \cos(\phi)\)</span> will be non-zero.  Therefore the expression we need to find is:</p>
+<div class="math notranslate nohighlight">
+\[{\bf B} = \int_{\mathcal{C}} \frac{\mu_0}{4\pi} \frac{I\,\cos(\phi)\,\mathrm{d} \ell}{z^2 + R^2}\,{\mathbf{e_ z}} \]</div>
+<p>Given that <span class="math notranslate nohighlight">\(\cos(\phi) = R/\sqrt{z^2 + R^2}\)</span>, we can simplify:</p>
+<div class="math notranslate nohighlight">
+\[{\bf B} = \frac{\mu_0\,I\,R}{4\pi\,(z^2 + R^2)^{3/2}}\,\int_{\mathcal{C}}\mathrm{d} \ell\,{\mathbf{e_ z}} \]</div>
+<p>Recall that we are integrating around the current loop, not over the <span class="math notranslate nohighlight">\(z\)</span> axis, so we have moved all the constant terms outside the integral, now
+integrating the segment elements <span class="math notranslate nohighlight">\(\mathrm{d} \ell\)</span> round the loop produces the circumference <span class="math notranslate nohighlight">\(2\pi\,R\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[{\bf B} = \frac{\mu_0\,I\,R}{4\pi\,(z^2 + R^2)^{3/2}} \,(2\pi\,R)\,{\mathbf{e_ z}} = \frac{\mu_0\,I\,R^2}{2(z^2 + R^2)^{3/2}} \,{\mathbf{e_ z}}\]</div>
+<p>At the centre of the loop, <span class="math notranslate nohighlight">\(z = 0\)</span> and therefore:</p>
+<div class="math notranslate nohighlight">
+\[{\bf B} = \frac{\mu_0\,I}{2R} \,{\mathbf{e_ z}}\]</div>
+<p>If we wanted to find the magnetic field at <em> all </em> points in space, the simplification of the cross product in the Biot-Savart law would not be true and the
+calculation would be fairly complicated!  However given we know a fair amount about how magnetic fields behave, we can think about the system qualitatively, as shown
+in <a class="reference internal" href="#bfieldcoilofwirefull"><span class="std std-numref">Fig. 3.16</span></a>.</p>
+<figure class="align-default" id="bfieldcoilofwirefull">
+<img alt="../_images/FullBFieldCoilWire.png" src="../_images/FullBFieldCoilWire.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.16 </span><span class="caption-text">Full magnetic field are a coil of current carrying wire, the straight line through the middle of the coil represents the field calculated along the <span class="math notranslate nohighlight">\(z\)</span> axis.</span><a class="headerlink" href="#bfieldcoilofwirefull" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="magnetic-field-in-solenoids">
+<h3><span class="section-number">3.8.5. </span>Magnetic Field in Solenoids*<a class="headerlink" href="#magnetic-field-in-solenoids" title="Link to this heading">#</a></h3>
+<p>Through superposition of coils, we can find the magnetic field around a solenoid, as shown in <a class="reference internal" href="#bfieldsolenoid"><span class="std std-numref">Fig. 3.17</span></a>.  The (almost)
+uniform magnetic field inside a solenoid follows:</p>
+<div class="math notranslate nohighlight">
+\[B = \frac{\mu_0\,N\,I}{L}\]</div>
+<p>where <span class="math notranslate nohighlight">\(N\)</span> is the number of turns on the solenoid and <span class="math notranslate nohighlight">\(L\)</span> is the length of the coil.  Likewise it is possible to find the magnetic field
+from a solenoid shaped like a torus, as depicted in <a class="reference internal" href="#bfieldsolenoid"><span class="std std-numref">Fig. 3.17</span></a>:</p>
+<div class="math notranslate nohighlight">
+\[B = \frac{\mu_0\,N\,I}{2\pi\,R}\]</div>
+<p>where <span class="math notranslate nohighlight">\(R\)</span> is the torus radius.</p>
+<figure class="align-default" id="bfieldsolenoid">
+<img alt="../_images/BFieldSolenoid.png" src="../_images/BFieldSolenoid.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.17 </span><span class="caption-text"><b> Left Pane </b>-  The magnetic field around a current carrying solenoid.<br />
+<b> Right Pane </b> - The magnetic field around a current carrying toroidal solenoid.<br />
+The magnetic field loops over each turn along the solenoid.</span><a class="headerlink" href="#bfieldsolenoid" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="amperes-force-law">
+<h3><span class="section-number">3.8.6. </span>Ampère’s Force Law*<a class="headerlink" href="#amperes-force-law" title="Link to this heading">#</a></h3>
+<p>Given current carrying wires can produce magnetic fields, neighbouring current carrying wires can therefore feel mutual magnetic fields.  We find that this
+combination of currents and fields causes a force, as depicted in <a class="reference internal" href="#ampereforcelaw"><span class="std std-numref">Fig. 3.18</span></a>.</p>
+<figure class="align-default" id="ampereforcelaw">
+<img alt="../_images/AmpereForceLaw.png" src="../_images/AmpereForceLaw.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.18 </span><span class="caption-text">Depiction of magnetic forces,
+<b> Left Pane </b> - parallel wires magnetic fields and force <span class="math notranslate nohighlight">\(F_{12}\)</span> - there will also be an equal and opposite <span class="math notranslate nohighlight">\(F_{21}\)</span> due to the field from <span class="math notranslate nohighlight">\(I_2\)</span>
+that we have not depicted here.<br />
+<b> Right Pane </b> - face on magnetic fields of each wire, showing opposing magnetic field directions and hence a mutual attractive force.</span><a class="headerlink" href="#ampereforcelaw" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>The neighbouring wires magnetic fields are in opposite directions and therefore the force is attractive.  We can motivate the form of the force on wire 2 <span class="math notranslate nohighlight">\(F_{12}\)</span>,
+due to wire 1’s current <span class="math notranslate nohighlight">\(I_1\)</span> by thinking about the effect of currents and magnetic fields:
+Using this expression for the forces on charges, we find that a current element in wire 2, <span class="math notranslate nohighlight">\(I_2\,\mathrm{\bf d} \ell_2 = \mathrm{d} Q_1 \,{\bf v}_1\)</span>
+would feel a force due to a moving charge element in wire 1, <span class="math notranslate nohighlight">\(I_1\,\mathrm{\bf d} \ell_1\)</span> producing a magnetic field, according to:</p>
+<div class="math notranslate nohighlight" id="equation-ampereforcelaweqn">
+<span class="eqno">(3.11)<a class="headerlink" href="#equation-ampereforcelaweqn" title="Link to this equation">#</a></span>\[{\bf F}_{12} = \frac{\mu_0\,I_1\,I_2}{4\pi}\int_{\ell_1}\int_{\ell_2}\frac{\mathrm{\bf d} \ell_1\times \left(\mathrm{d} {\bf \ell}_2\times \hat{{\bf r}}\right)}{|{\bf r}|^2} \]</div>
+<p>For the case of an infinite parallel current carrying wires, separated by a distance <span class="math notranslate nohighlight">\(d\)</span>, the force on wire 2 due to current in wire 1 is given by:</p>
+<div class="math notranslate nohighlight">
+\[{\bf B}_1 = \frac{\mu_0\,I_1}{2\pi\,d}\,\hat{{\bf \theta}} \Longrightarrow 
+{\bf F}_{12} = Q_2\,{\bf v}_2\times {\bf B}_1 = \frac{\mu_0\,I_1}{2\pi\,d}\,I_2\,\hat{{\bf z}}\times \hat{\theta} = -\frac{\mu_0\,I_1\,I_2}{2\pi\,d}\,\hat{{\bf r}}\]</div>
+<p>where as we see the force is attractive between the two wires carrying currents in the same direction.  Obviously if the currents are reversed then a
+repulsive force would be detected between the wires.  If the wires are not parallel, then the cross products in Equation <a class="reference internal" href="#equation-ampereforcelaweqn">(3.11)</a>
+would take care of the necessary resolving of components.</p>
+</section>
+<section id="magnetism-in-matter-the-bf-h-field">
+<h3><span class="section-number">3.8.7. </span>Magnetism in Matter - the <span class="math notranslate nohighlight">\(\bf H\)</span> Field*<a class="headerlink" href="#magnetism-in-matter-the-bf-h-field" title="Link to this heading">#</a></h3>
+<p>We might rightly now ask what is the magnetostatic equivalent of the <span class="math notranslate nohighlight">\({\bf D}\)</span> field from electrostatics, describing how magnetic fields permeate through matter.
+We call this the <span class="math notranslate nohighlight">\({\bf H}\)</span> field and it may be defined as:</p>
+<div class="math notranslate nohighlight">
+\[{\bf H} = \frac{1}{\mu_0}{\bf B} - {\bf M}\]</div>
+<p>where <span class="math notranslate nohighlight">\({\bf H}\)</span> is also known as the Magnetic field strength (sometimes Magnetic field intensity), <span class="math notranslate nohighlight">\({\bf B}\)</span> is the magnetic flux density
+(sometimes just called the magnetic field) and <span class="math notranslate nohighlight">\({\bf M}\)</span> is the magnetisation vector.  We can see the effects of each vector in a bar magnet in
+<a class="reference internal" href="#bhmfields"><span class="std std-numref">Fig. 3.19</span></a>.</p>
+<figure class="align-default" id="bhmfields">
+<img alt="../_images/BHMFields.png" src="../_images/BHMFields.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 3.19 </span><span class="caption-text">Depiction of different magnetic fields within a bar magnet.</span><a class="headerlink" href="#bhmfields" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>In different materials, it is sometimes possible to relate <span class="math notranslate nohighlight">\({\bf M}\)</span> linearly to other fields:</p>
+<div class="math notranslate nohighlight">
+\[{\bf B} = \mu_0\,({\bf H} + {\bf M}) = \mu\,{\bf H} = \mu_0\,(1 + \chi_M)\,{\bf H}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\mu\)</span> is the relative permeability and <span class="math notranslate nohighlight">\(\chi_M\)</span> is the magnetic susceptibility.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./electromagnetism"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="electrostatics.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">2. </span>Electrostatics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="faradayslaw.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">4. </span>Faraday’s Law</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lorentz-force">3.1. Lorentz Force</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-as-moving-charge">3.2. Current as Moving Charge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#laplace-force">3.3. Laplace Force</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#biot-savart-law">3.4. Biot-Savart Law</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gausss-law-for-magnetism">3.5. Gauss’s Law for Magnetism</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#like-and-opposite-poles">3.5.1. Like and Opposite Poles</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#amperes-law">3.6. Ampère’s Law</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#displacement-current">3.7. Displacement Current</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-magnetic-systems">3.8. Solving Magnetic Systems</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-tools">3.8.1. The Tools</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetic-field-from-a-wire">3.8.2. Magnetic Field from a Wire</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetic-field-around-a-finite-wire">3.8.3. Magnetic Field around a Finite Wire</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetic-fields-in-coils">3.8.4. Magnetic Fields in Coils*</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetic-field-in-solenoids">3.8.5. Magnetic Field in Solenoids*</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#amperes-force-law">3.8.6. Ampère’s Force Law*</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetism-in-matter-the-bf-h-field">3.8.7. Magnetism in Matter - the <span class="math notranslate nohighlight">\(\bf H\)</span> Field*</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By NSCI0033 Module Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

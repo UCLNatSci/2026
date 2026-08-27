@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>20. Lagrange Multipliers &#8212; NSCI0027</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/exercise.css?v=20b57f81" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/_static/mystyle.css" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'LinearAlgebra/lagrange_multipliers';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="19. Systems of ODEs, Coupled Oscillators and Normal Modes" href="ode_systems_normal_modes.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="NSCI0027 - Home"/>
+    <script>document.write(`<img src="../_static/logo.png" class="logo__image only-dark" alt="NSCI0027 - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to Linear Algebra and Vector Calculus
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Background Methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../Background/integration.html">1. Integration - Arc Length and Solids of Revolution</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Vector Calculus Methods</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../VectorCalculus/coordinatesystems.html">2. Coordinate Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../VectorCalculus/multidimensional_integrals.html">3. Multidimensional Integrals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../VectorCalculus/grad_div_curl.html">4. Vector Differential Operators: Gradient, Divergence and Curl</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../VectorCalculus/line_and_surface_integrals.html">5. Line and Surface Integrals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../VectorCalculus/vector_calculus_theorems.html">6. Vector Calculus Theorems</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Linear Algebra Methods</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="matrices.html">7. Matrices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="echelon_form.html">8. Linear Systems of Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="vectors.html">9. Vectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix_equations.html">10. Matrix Equation <span class="math notranslate nohighlight">\(Ax = b\)</span></a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_independence.html">11. Linear Independence and Bases</a></li>
+<li class="toctree-l1"><a class="reference internal" href="subspaces.html">12. Linear Subspaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="linear_maps.html">13. Linear Transformations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="composition.html">14. Composing Linear Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="inverses.html">15. Inverses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="determinants.html">16. Determinants</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eigenvectors.html">17. Eigenvalues and Eigenvectors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="diagonalisation.html">18. Matrix Diagonalisation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ode_systems_normal_modes.html">19. Systems of ODEs, Coupled Oscillators and Normal Modes</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">20. Lagrange Multipliers</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/LinearAlgebra/lagrange_multipliers.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lagrange Multipliers</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">20.1. Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-method-of-lagrange-multipliers">20.2. The Method of Lagrange Multipliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-one-constraint-in-two-dimensions">20.3. Worked Example: One Constraint in Two Dimensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-one-constraint-in-three-dimensions">20.4. Worked Example: One Constraint in Three Dimensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-constraints">20.5. Multiple Constraints</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">20.6. Solutions</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lagrange-multipliers">
+<h1><span class="section-number">20. </span>Lagrange Multipliers<a class="headerlink" href="#lagrange-multipliers" title="Link to this heading">#</a></h1>
+<section id="motivation">
+<h2><span class="section-number">20.1. </span>Motivation<a class="headerlink" href="#motivation" title="Link to this heading">#</a></h2>
+<p>Recall that for an unconstrained scalar field <span class="math notranslate nohighlight">\(f({\bf r})\)</span>, stationary points (candidates for maxima and minima) occur where the gradient vanishes:</p>
+<div class="math notranslate nohighlight">
+\[\nabla f = {\bf 0}.\]</div>
+<p>But in many problems we do not want the extrema of <span class="math notranslate nohighlight">\(f\)</span> over <em>all</em> of space - we want the extrema of <span class="math notranslate nohighlight">\(f\)</span> <em>subject to</em> some constraint. For example, we might want to know the maximum value of <span class="math notranslate nohighlight">\(f(x,y)=xy\)</span> not everywhere, but only for points <span class="math notranslate nohighlight">\((x,y)\)</span> lying on the circle <span class="math notranslate nohighlight">\(x^2+y^2=8\)</span>.</p>
+<p>At such a constrained extremum, <span class="math notranslate nohighlight">\(\nabla f\)</span> need not vanish at all. Instead, we need a new condition - and it turns out that the gradient operator, already familiar from vector calculus, gives us exactly the tool we need.</p>
+</section>
+<section id="the-method-of-lagrange-multipliers">
+<h2><span class="section-number">20.2. </span>The Method of Lagrange Multipliers<a class="headerlink" href="#the-method-of-lagrange-multipliers" title="Link to this heading">#</a></h2>
+<p>Suppose we want to extremise <span class="math notranslate nohighlight">\(f({\bf r})\)</span> subject to the constraint <span class="math notranslate nohighlight">\(g({\bf r})=c\)</span> for some constant <span class="math notranslate nohighlight">\(c\)</span>. The constraint <span class="math notranslate nohighlight">\(g({\bf r})=c\)</span> defines a curve (in 2D) or surface (in 3D) - geometrically, we are only allowed to move <em>along</em> this curve or surface, not in any direction we like.</p>
+<div class="admonition-definition admonition">
+<p class="admonition-title">Definition</p>
+<p>Recall that <span class="math notranslate nohighlight">\(\nabla g\)</span> is always perpendicular to the level surface <span class="math notranslate nohighlight">\(g({\bf r})=c\)</span> (this is exactly the property used in the Vector Calculus section on the gradient, where we used <span class="math notranslate nohighlight">\(\nabla \phi\)</span> as a surface normal). At a point on the constraint surface where <span class="math notranslate nohighlight">\(f\)</span> is extremised <em>relative to the surface</em>, the surface of constant <span class="math notranslate nohighlight">\(f\)</span> passing through that point must be tangent to the constraint surface - otherwise we could move along the constraint surface to increase or decrease <span class="math notranslate nohighlight">\(f\)</span> further. This means <span class="math notranslate nohighlight">\(\nabla f\)</span> and <span class="math notranslate nohighlight">\(\nabla g\)</span> must be parallel at such a point:</p>
+<div class="math notranslate nohighlight">
+\[\nabla f = \lambda \nabla g\]</div>
+<p>for some scalar <span class="math notranslate nohighlight">\(\lambda\)</span>, called the <strong>Lagrange multiplier</strong>. Together with the constraint <span class="math notranslate nohighlight">\(g({\bf r})=c\)</span> itself, this gives enough equations to solve for the location of the constrained extrema (and the value of <span class="math notranslate nohighlight">\(\lambda\)</span>, which we usually discard once we have found the extrema).</p>
+</div>
+<p><a class="reference internal" href="#lagrange-schematic"><span class="std std-numref">Fig. 20.1</span></a> illustrates why this tangency condition picks out the extremum: shrinking a level curve of <span class="math notranslate nohighlight">\(f\)</span> down towards the extreme value, the last one still touching the constraint does so at a single point of tangency, rather than crossing it.</p>
+<figure class="align-default" id="lagrange-schematic">
+<a class="reference internal image-reference" href="../_images/lagrange_schematic.png"><img alt="../_images/lagrange_schematic.png" src="../_images/lagrange_schematic.png" style="width: 500px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 20.1 </span><span class="caption-text">The constraint curve <span class="math notranslate nohighlight">\(g(x,y)=c\)</span> (blue) together with several level curves of <span class="math notranslate nohighlight">\(f\)</span> (red, dashed), here chosen to be circles centred on some point <span class="math notranslate nohighlight">\(P\)</span>. Any level curve smaller than <span class="math notranslate nohighlight">\(f_{\min}\)</span> misses the constraint entirely, so <span class="math notranslate nohighlight">\(T\)</span> - the point of tangency - is where <span class="math notranslate nohighlight">\(f\)</span> is smallest on the constraint. At <span class="math notranslate nohighlight">\(T\)</span>, the gradients <span class="math notranslate nohighlight">\(\nabla f\)</span> and <span class="math notranslate nohighlight">\(\nabla g\)</span> lie along the same line (here pointing in opposite directions, since <span class="math notranslate nohighlight">\(\lambda&lt;0\)</span> at this particular point - Lagrange’s condition only requires <span class="math notranslate nohighlight">\(\nabla f\)</span> and <span class="math notranslate nohighlight">\(\nabla g\)</span> to be proportional, not to point the same way).</span><a class="headerlink" href="#lagrange-schematic" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>It is often convenient to package this up into a single function, the <strong>Lagrangian</strong>:</p>
+<div class="math notranslate nohighlight">
+\[\mathcal{L}({\bf r},\lambda) = f({\bf r}) - \lambda\left(g({\bf r})-c\right).\]</div>
+<div class="admonition-note admonition">
+<p class="admonition-title">Note</p>
+<p>Treating <span class="math notranslate nohighlight">\(\mathcal{L}\)</span> as an ordinary (unconstrained) function of the variables <span class="math notranslate nohighlight">\({\bf r}\)</span> <em>and</em> <span class="math notranslate nohighlight">\(\lambda\)</span>, and setting <span class="math notranslate nohighlight">\(\nabla\mathcal{L}={\bf 0}\)</span> (where now the gradient includes a partial derivative with respect to <span class="math notranslate nohighlight">\(\lambda\)</span> too) exactly reproduces the Lagrange conditions:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial \mathcal{L}}{\partial x_i} = \frac{\partial f}{\partial x_i} - \lambda\frac{\partial g}{\partial x_i} = 0 \;\;\Longrightarrow\;\; \nabla f = \lambda \nabla g, \qquad \frac{\partial \mathcal{L}}{\partial \lambda} = -(g({\bf r})-c) = 0 \;\;\Longrightarrow\;\; g({\bf r})=c.\]</div>
+<p>This is a useful way to remember the method: constrained optimisation of <span class="math notranslate nohighlight">\(f\)</span> subject to <span class="math notranslate nohighlight">\(g=c\)</span> becomes <em>unconstrained</em> optimisation of <span class="math notranslate nohighlight">\(\mathcal{L}\)</span>.</p>
+</div>
+<div class="admonition-how-to-solve-a-lagrange-multiplier-problem admonition">
+<p class="admonition-title">How to solve a Lagrange multiplier problem</p>
+<ol class="arabic simple">
+<li><p>Write down <span class="math notranslate nohighlight">\(\nabla f = \lambda \nabla g\)</span> as a set of scalar equations (one per coordinate).</p></li>
+<li><p>Add the constraint equation <span class="math notranslate nohighlight">\(g({\bf r}) = c\)</span>.</p></li>
+<li><p>Solve the resulting system of equations for the coordinates (typically eliminating <span class="math notranslate nohighlight">\(\lambda\)</span> first).</p></li>
+<li><p>Evaluate <span class="math notranslate nohighlight">\(f\)</span> at each solution point found, and compare the values to identify the maximum and minimum.</p></li>
+</ol>
+</div>
+</section>
+<section id="worked-example-one-constraint-in-two-dimensions">
+<h2><span class="section-number">20.3. </span>Worked Example: One Constraint in Two Dimensions<a class="headerlink" href="#worked-example-one-constraint-in-two-dimensions" title="Link to this heading">#</a></h2>
+<div class="tip admonition">
+<p class="admonition-title">Example</p>
+<p>Find the extrema of <span class="math notranslate nohighlight">\(f(x,y)=xy\)</span> subject to the constraint <span class="math notranslate nohighlight">\(x^2+y^2=8\)</span>.</p>
+<p><strong>Solution</strong></p>
+<p>Here <span class="math notranslate nohighlight">\(g(x,y)=x^2+y^2\)</span> and <span class="math notranslate nohighlight">\(c=8\)</span>. We have</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla f = \begin{pmatrix}y\\x\end{pmatrix}, \qquad \nabla g = \begin{pmatrix}2x\\2y\end{pmatrix},\end{split}\]</div>
+<p>so the Lagrange condition <span class="math notranslate nohighlight">\(\nabla f = \lambda \nabla g\)</span> gives two scalar equations:</p>
+<div class="math notranslate nohighlight">
+\[y = 2\lambda x, \qquad x = 2\lambda y.\]</div>
+<p>Dividing these two equations (assuming <span class="math notranslate nohighlight">\(x,y\neq0\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[\frac{y}{x} = \frac{x}{y} \quad\Longrightarrow\quad y^2=x^2 \quad\Longrightarrow\quad y=\pm x.\]</div>
+<p><strong>Case <span class="math notranslate nohighlight">\(y=x\)</span>:</strong> the constraint becomes <span class="math notranslate nohighlight">\(2x^2=8\)</span>, so <span class="math notranslate nohighlight">\(x=\pm2\)</span>, giving the points <span class="math notranslate nohighlight">\((2,2)\)</span> and <span class="math notranslate nohighlight">\((-2,-2)\)</span>, at which <span class="math notranslate nohighlight">\(f=xy=4\)</span>.</p>
+<p><strong>Case <span class="math notranslate nohighlight">\(y=-x\)</span>:</strong> the constraint becomes <span class="math notranslate nohighlight">\(2x^2=8\)</span> again, so <span class="math notranslate nohighlight">\(x=\pm2\)</span>, giving the points <span class="math notranslate nohighlight">\((2,-2)\)</span> and <span class="math notranslate nohighlight">\((-2,2)\)</span>, at which <span class="math notranslate nohighlight">\(f=xy=-4\)</span>.</p>
+<p>Comparing values, the constrained <strong>maximum</strong> is <span class="math notranslate nohighlight">\(f=4\)</span> (attained at <span class="math notranslate nohighlight">\((2,2)\)</span> and <span class="math notranslate nohighlight">\((-2,-2)\)</span>) and the constrained <strong>minimum</strong> is <span class="math notranslate nohighlight">\(f=-4\)</span> (attained at <span class="math notranslate nohighlight">\((2,-2)\)</span> and <span class="math notranslate nohighlight">\((-2,2)\)</span>).</p>
+</div>
+<p><a class="reference internal" href="#lagrange-example1"><span class="std std-numref">Fig. 20.2</span></a> shows all four points at once: the level curves <span class="math notranslate nohighlight">\(xy=4\)</span> and <span class="math notranslate nohighlight">\(xy=-4\)</span> are exactly the hyperbolas tangent to the circle, and no other level curve of <span class="math notranslate nohighlight">\(f=xy\)</span> touches the circle at all.</p>
+<figure class="align-default" id="lagrange-example1">
+<a class="reference internal image-reference" href="../_images/lagrange_example1.png"><img alt="../_images/lagrange_example1.png" src="../_images/lagrange_example1.png" style="width: 480px;" /></a>
+<figcaption>
+<p><span class="caption-number">Fig. 20.2 </span><span class="caption-text">The constraint circle <span class="math notranslate nohighlight">\(x^2+y^2=8\)</span> together with the two critical level curves of <span class="math notranslate nohighlight">\(f=xy\)</span>: the hyperbola <span class="math notranslate nohighlight">\(xy=4\)</span> (green), tangent to the circle at the two maximum points, and <span class="math notranslate nohighlight">\(xy=-4\)</span> (orange), tangent at the two minimum points. At each tangency, <span class="math notranslate nohighlight">\(\nabla f\)</span> and <span class="math notranslate nohighlight">\(\nabla g\)</span> point in the same direction (here <span class="math notranslate nohighlight">\(\lambda=\tfrac12&gt;0\)</span> at <span class="math notranslate nohighlight">\((2,2)\)</span>), consistent with the level curve just touching the constraint rather than crossing it.</span><a class="headerlink" href="#lagrange-example1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="worked-example-one-constraint-in-three-dimensions">
+<h2><span class="section-number">20.4. </span>Worked Example: One Constraint in Three Dimensions<a class="headerlink" href="#worked-example-one-constraint-in-three-dimensions" title="Link to this heading">#</a></h2>
+<div class="tip admonition">
+<p class="admonition-title">Example</p>
+<p>Find the extrema of <span class="math notranslate nohighlight">\(f(x,y,z)=x+y+z\)</span> subject to the constraint <span class="math notranslate nohighlight">\(x^2+y^2+z^2=1\)</span> (i.e. on the unit sphere).</p>
+<p><strong>Solution</strong></p>
+<p>Here <span class="math notranslate nohighlight">\(\nabla f = \begin{pmatrix}1\\1\\1\end{pmatrix}\)</span> and <span class="math notranslate nohighlight">\(\nabla g = \begin{pmatrix}2x\\2y\\2z\end{pmatrix}\)</span>, so <span class="math notranslate nohighlight">\(\nabla f=\lambda\nabla g\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[1=2\lambda x, \qquad 1 = 2\lambda y, \qquad 1=2\lambda z \quad\Longrightarrow\quad x=y=z=\frac{1}{2\lambda}.\]</div>
+<p>Substituting into the constraint <span class="math notranslate nohighlight">\(x^2+y^2+z^2=1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[3\left(\frac{1}{2\lambda}\right)^2=1 \quad\Longrightarrow\quad \lambda = \pm\frac{\sqrt3}{2}.\]</div>
+<p>This gives two points, <span class="math notranslate nohighlight">\(x=y=z=\dfrac{1}{\sqrt3}\)</span> and <span class="math notranslate nohighlight">\(x=y=z=-\dfrac{1}{\sqrt3}\)</span>, with corresponding values</p>
+<div class="math notranslate nohighlight">
+\[f = \frac{3}{\sqrt3} = \sqrt3 \qquad\text{and}\qquad f = -\sqrt3\]</div>
+<p>respectively. So the maximum value of <span class="math notranslate nohighlight">\(x+y+z\)</span> on the unit sphere is <span class="math notranslate nohighlight">\(\sqrt3\)</span>, and the minimum is <span class="math notranslate nohighlight">\(-\sqrt3\)</span>. Geometrically, these two points are exactly where the sphere touches the planes <span class="math notranslate nohighlight">\(x+y+z=\pm\sqrt3\)</span>, which are the level surfaces of <span class="math notranslate nohighlight">\(f\)</span> tangent to the sphere.</p>
+</div>
+</section>
+<section id="multiple-constraints">
+<h2><span class="section-number">20.5. </span>Multiple Constraints<a class="headerlink" href="#multiple-constraints" title="Link to this heading">#</a></h2>
+<p>If we have more than one constraint, say <span class="math notranslate nohighlight">\(g_1({\bf r})=c_1\)</span> and <span class="math notranslate nohighlight">\(g_2({\bf r})=c_2\)</span> simultaneously, we introduce one Lagrange multiplier <em>per constraint</em>:</p>
+<div class="admonition-definition admonition">
+<p class="admonition-title">Definition</p>
+<p>At a point extremising <span class="math notranslate nohighlight">\(f\)</span> subject to <span class="math notranslate nohighlight">\(g_1({\bf r})=c_1\)</span> and <span class="math notranslate nohighlight">\(g_2({\bf r})=c_2\)</span> together,</p>
+<div class="math notranslate nohighlight">
+\[\nabla f = \lambda_1 \nabla g_1 + \lambda_2 \nabla g_2\]</div>
+<p>for some scalars <span class="math notranslate nohighlight">\(\lambda_1,\lambda_2\)</span>. Together with the two constraint equations, this gives enough equations to solve for the extrema.</p>
+</div>
+<p>The geometric idea is the same as before: with two constraints active simultaneously, we are restricted to moving along the <em>intersection</em> of the two constraint surfaces (typically a curve, even in 3D), and <span class="math notranslate nohighlight">\(\nabla f\)</span> must have no component along this allowed direction of motion - which is guaranteed precisely when <span class="math notranslate nohighlight">\(\nabla f\)</span> lies in the plane spanned by <span class="math notranslate nohighlight">\(\nabla g_1\)</span> and <span class="math notranslate nohighlight">\(\nabla g_2\)</span>.</p>
+<div class="exercise admonition" id="q_lagrange_cylinder">
+
+<p class="admonition-title"><span class="caption-number">Exercise 20.1 </span></p>
+<section id="exercise-content">
+<p>Find the extrema of <span class="math notranslate nohighlight">\(f(x,y,z) = xyz\)</span> subject to the constraint <span class="math notranslate nohighlight">\(x+y+z=12\)</span>, with <span class="math notranslate nohighlight">\(x,y,z&gt;0\)</span>. (<em>This is a classic problem: among all boxes with a fixed sum of edge lengths, which has the largest volume?</em>)</p>
+</section>
+</div>
+<div class="exercise admonition" id="q_lagrange_two_constraints">
+
+<p class="admonition-title"><span class="caption-number">Exercise 20.2 </span></p>
+<section id="exercise-content">
+<p>Find the extrema of <span class="math notranslate nohighlight">\(f(x,y,z)=x+y+z\)</span> subject to <em>both</em> <span class="math notranslate nohighlight">\(x^2+y^2+z^2=1\)</span> and <span class="math notranslate nohighlight">\(x+y-z=0\)</span> simultaneously (i.e. on the circle where the unit sphere meets this plane).</p>
+</section>
+</div>
+</section>
+<section id="solutions">
+<h2><span class="section-number">20.6. </span>Solutions<a class="headerlink" href="#solutions" title="Link to this heading">#</a></h2>
+<div class="solution admonition" id="LinearAlgebra/lagrange_multipliers-solution-2">
+
+<p class="admonition-title">Solution to</p>
+<section id="solution-content">
+<p>Here <span class="math notranslate nohighlight">\(g(x,y,z)=x+y+z\)</span> and <span class="math notranslate nohighlight">\(c=12\)</span>, so <span class="math notranslate nohighlight">\(\nabla g = \begin{pmatrix}1\\1\\1\end{pmatrix}\)</span>, while <span class="math notranslate nohighlight">\(\nabla f = \begin{pmatrix}yz\\xz\\xy\end{pmatrix}\)</span>. The condition <span class="math notranslate nohighlight">\(\nabla f=\lambda\nabla g\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[yz=\lambda, \qquad xz=\lambda, \qquad xy=\lambda.\]</div>
+<p>From the first two, <span class="math notranslate nohighlight">\(yz=xz \Rightarrow z(y-x)=0\)</span>. Since <span class="math notranslate nohighlight">\(z\neq0\)</span> (as <span class="math notranslate nohighlight">\(z&gt;0\)</span>), we need <span class="math notranslate nohighlight">\(x=y\)</span>. By the same argument using the second and third equations, <span class="math notranslate nohighlight">\(y=z\)</span>. So <span class="math notranslate nohighlight">\(x=y=z\)</span>, and the constraint gives <span class="math notranslate nohighlight">\(3x=12 \Rightarrow x=4\)</span>.</p>
+<p>The single critical point is therefore <span class="math notranslate nohighlight">\((4,4,4)\)</span>, at which <span class="math notranslate nohighlight">\(f=4\times4\times4=64\)</span>. Since <span class="math notranslate nohighlight">\(f\to0\)</span> as any variable approaches the boundary of the constraint region (i.e. as any of <span class="math notranslate nohighlight">\(x,y,z\to0\)</span>) while <span class="math notranslate nohighlight">\(f&gt;0\)</span> throughout the interior, this critical point must be the <strong>maximum</strong>: the box with the largest volume, given a fixed sum of edge lengths, is the cube.</p>
+</section>
+</div>
+<div class="solution admonition" id="LinearAlgebra/lagrange_multipliers-solution-3">
+
+<p class="admonition-title">Solution to</p>
+<section id="solution-content">
+<p>Here <span class="math notranslate nohighlight">\(\nabla f = \begin{pmatrix}1\\1\\1\end{pmatrix}\)</span>, <span class="math notranslate nohighlight">\(\nabla g_1 = \begin{pmatrix}2x\\2y\\2z\end{pmatrix}\)</span> and <span class="math notranslate nohighlight">\(\nabla g_2=\begin{pmatrix}1\\1\\-1\end{pmatrix}\)</span>. The condition <span class="math notranslate nohighlight">\(\nabla f = \lambda_1\nabla g_1 + \lambda_2\nabla g_2\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[1 = 2\lambda_1x+\lambda_2, \qquad 1=2\lambda_1y+\lambda_2, \qquad 1=2\lambda_1z-\lambda_2.\]</div>
+<p>Subtracting the first two equations gives <span class="math notranslate nohighlight">\(2\lambda_1(x-y)=0\)</span>, so (assuming <span class="math notranslate nohighlight">\(\lambda_1\neq0\)</span>) <span class="math notranslate nohighlight">\(x=y\)</span>. Using the second constraint <span class="math notranslate nohighlight">\(x+y-z=0\)</span> then gives <span class="math notranslate nohighlight">\(z=2x\)</span>.</p>
+<p>Substituting <span class="math notranslate nohighlight">\(x=y,\, z=2x\)</span> into the first constraint <span class="math notranslate nohighlight">\(x^2+y^2+z^2=1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[x^2+x^2+4x^2=1 \quad\Longrightarrow\quad x^2=\frac16 \quad\Longrightarrow\quad x=\pm\frac{1}{\sqrt6}.\]</div>
+<p>This gives two points, <span class="math notranslate nohighlight">\((x,y,z)=\left(\frac{1}{\sqrt6},\frac{1}{\sqrt6},\frac{2}{\sqrt6}\right)\)</span> and its negative, with</p>
+<div class="math notranslate nohighlight">
+\[f = x+y+z = \frac{4}{\sqrt6} = \frac{2\sqrt6}{3}\]</div>
+<p>at the first point, and <span class="math notranslate nohighlight">\(f=-\dfrac{2\sqrt6}{3}\)</span> at the second. These are the maximum and minimum of <span class="math notranslate nohighlight">\(f\)</span> on the circle where the sphere and plane intersect.</p>
+</section>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./LinearAlgebra"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ode_systems_normal_modes.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">19. </span>Systems of ODEs, Coupled Oscillators and Normal Modes</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#motivation">20.1. Motivation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-method-of-lagrange-multipliers">20.2. The Method of Lagrange Multipliers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-one-constraint-in-two-dimensions">20.3. Worked Example: One Constraint in Two Dimensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#worked-example-one-constraint-in-three-dimensions">20.4. Worked Example: One Constraint in Three Dimensions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multiple-constraints">20.5. Multiple Constraints</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solutions">20.6. Solutions</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Natural Sciences
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

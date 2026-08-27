@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1. Mathematical Preliminaries &#8212; Classical Mechanics and Electromagnetism NSCI0033</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/exercise.css?v=20b57f81" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/_static/mystyle.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystyle.css?v=3e5b5be6" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'maths';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Electrostatics" href="electromagnetism/electrostatics.html" />
+    <link rel="prev" title="Classical Mechanics and Electromagnetism NSCI0033" href="intro.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Classical Mechanics and Electromagnetism NSCI0033 - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Classical Mechanics and Electromagnetism NSCI0033 - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Classical Mechanics and Electromagnetism NSCI0033
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Mathematical Methods</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">1. Mathematical Preliminaries</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Electromagnetism</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="electromagnetism/electrostatics.html">2. Electrostatics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electromagnetism/magnetism.html">3. Magnetism</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electromagnetism/faradayslaw.html">4. Faraday’s Law</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electromagnetism/maxwellsequations.html">5. Maxwell’s Equations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electromagnetism/EMenergy.html">6. Energy in an Electromagnetic Field</a></li>
+<li class="toctree-l1"><a class="reference internal" href="electromagnetism/EMpotentials.html">7. Electromagnetic Scalar and Vector Potentials (non-examinable)</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Classical Mechanics</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="classicalmechanics/particledynamics.html">8. Particle Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classicalmechanics/newtonslaws.html">9. Newton’s Laws of Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classicalmechanics/oscillations.html">10. Oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classicalmechanics/gravity.html">11. Gravitation and Central Forces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="classicalmechanics/systemsofparticles.html">12. Dynamics of Systems of Particles</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fmaths.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/maths.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Mathematical Preliminaries</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ordinary-differential-equations">1.1. Ordinary Differential Equations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-homogeneous-odes">1.1.1. Second-Order Homogeneous ODEs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-inhomogeneous-odes">1.1.2. Second-Order Inhomogeneous ODEs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forcing-terms-and-particular-solutions">1.1.3. Forcing Terms and Particular Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-exponentials-and-eulers-formula">1.2. Complex Exponentials and Euler’s Formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-numbers-in-polar-form">1.3. Complex Numbers in Polar Form</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#small-angle-approximations">1.4. Small-Angle Approximations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-products-angular-momentum-and-torque">1.5. Cross Products, Angular Momentum and Torque</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cylindrical-coordinates">1.6. Cylindrical Coordinates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spherical-coordinates">1.7. Spherical Coordinates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#area-and-volume-elements-in-cylindrical-and-spherical-coordinates">1.8. Area and Volume Elements in Cylindrical and Spherical Coordinates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gradient">1.9. The Gradient</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#line-integrals-work-and-circulation">1.10. Line Integrals: Work and Circulation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flux">1.11. Flux</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divergence-and-stokes-theorems">1.12. Divergence and Stokes Theorems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#helmholtz-decomposition">1.13. Helmholtz Decomposition</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="mathematical-preliminaries">
+<h1><span class="section-number">1. </span>Mathematical Preliminaries<a class="headerlink" href="#mathematical-preliminaries" title="Link to this heading">#</a></h1>
+<section id="ordinary-differential-equations">
+<h2><span class="section-number">1.1. </span>Ordinary Differential Equations<a class="headerlink" href="#ordinary-differential-equations" title="Link to this heading">#</a></h2>
+<p>One area we need to confident in is solving second-order ordinary differential equations (ODEs), both homogeneous and inhomogeneous.</p>
+<section id="second-order-homogeneous-odes">
+<h3><span class="section-number">1.1.1. </span>Second-Order Homogeneous ODEs<a class="headerlink" href="#second-order-homogeneous-odes" title="Link to this heading">#</a></h3>
+<p>A second-order homogeneous ODE has the form:</p>
+<div class="math notranslate nohighlight">
+\[a x'' + b x' + c x = 0\]</div>
+<p>where <span class="math notranslate nohighlight">\( a \)</span>, <span class="math notranslate nohighlight">\( b \)</span>, and <span class="math notranslate nohighlight">\( c \)</span> are constants.</p>
+<p><em>Steps to Solve:</em></p>
+<ol class="arabic">
+<li><p>Write the Characteristic Equation:
+Substitute <span class="math notranslate nohighlight">\( x = e^{\lambda t} \)</span> into the equation, which leads to the characteristic equation:</p>
+<div class="math notranslate nohighlight">
+\[a \lambda^2 + b \lambda + c = 0\]</div>
+</li>
+<li><p>Solve for <span class="math notranslate nohighlight">\(\lambda\)</span>:
+Use the quadratic formula to find the roots, <span class="math notranslate nohighlight">\(\lambda_1\)</span> and <span class="math notranslate nohighlight">\(\lambda_2\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\lambda = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\]</div>
+</li>
+<li><p>Determine the Solution Based on the Roots:</p>
+<ul>
+<li><p>Distinct Real Roots (<span class="math notranslate nohighlight">\(\lambda_1 \neq \lambda_2\)</span>): The solution is</p>
+<div class="math notranslate nohighlight">
+\[x(t) = C_1 e^{\lambda_1 t} + C_2 e^{\lambda_2 t}\]</div>
+</li>
+<li><p>Repeated Real Roots (<span class="math notranslate nohighlight">\(\lambda_1 = \lambda_2\)</span>): The solution is</p>
+<div class="math notranslate nohighlight">
+\[x(t) = (C_1 + C_2 t) e^{\lambda t}\]</div>
+</li>
+<li><p>Complex Roots (<span class="math notranslate nohighlight">\(\lambda = \alpha \pm \beta i\)</span>): The solution is</p>
+<div class="math notranslate nohighlight">
+\[x(t) = e^{\alpha t} (C_1 \cos(\beta t) + C_2 \sin(\beta t))\]</div>
+</li>
+</ul>
+</li>
+</ol>
+<p><em>Example</em>
+For <span class="math notranslate nohighlight">\( x'' - 5x' + 6x = 0 \)</span>:</p>
+<ul class="simple">
+<li><p>Characteristic equation: <span class="math notranslate nohighlight">\(\lambda^2 - 5\lambda + 6 = 0\)</span></p></li>
+<li><p>Roots: <span class="math notranslate nohighlight">\(\lambda_1 = 2\)</span>, <span class="math notranslate nohighlight">\(\lambda_2 = 3\)</span></p></li>
+<li><p>Solution: <span class="math notranslate nohighlight">\( x(t) = C_1 e^{2t} + C_2 e^{3t} \)</span></p></li>
+</ul>
+</section>
+<section id="second-order-inhomogeneous-odes">
+<h3><span class="section-number">1.1.2. </span>Second-Order Inhomogeneous ODEs<a class="headerlink" href="#second-order-inhomogeneous-odes" title="Link to this heading">#</a></h3>
+<p>A second-order inhomogeneous ODE has the form:</p>
+<div class="math notranslate nohighlight">
+\[a x'' + b x' + c x = g(t)\]</div>
+<p>where <span class="math notranslate nohighlight">\( g(t) \)</span> is a non-zero function, known as the forcing function or inhomogeneous term.</p>
+<p><em>Steps to Solve:</em></p>
+<ol class="arabic">
+<li><p>Find the Complementary Solution (<span class="math notranslate nohighlight">\(x_c\)</span>):
+Solve the associated homogeneous equation (as above), which gives the complementary solution <span class="math notranslate nohighlight">\( x_c \)</span>.</p></li>
+<li><p>Find the Particular Solution (<span class="math notranslate nohighlight">\(x_p\)</span>):
+Use an appropriate method to find a particular solution <span class="math notranslate nohighlight">\( x_p \)</span> that satisfies the full equation.</p>
+<p>Methods for Finding <span class="math notranslate nohighlight">\(x_p\)</span>:</p>
+<ul class="simple">
+<li><p>Method of Undetermined Coefficients:
+If <span class="math notranslate nohighlight">\( g(t) \)</span> is a polynomial, exponential, sine, or cosine function, guess a form for <span class="math notranslate nohighlight">\( x_p \)</span> and determine the coefficients by substitution.</p></li>
+<li><p>Variation of Parameters:
+If <span class="math notranslate nohighlight">\( g(t) \)</span> is more complicated, use variation of parameters to express <span class="math notranslate nohighlight">\( x_p \)</span> in terms of integrals involving <span class="math notranslate nohighlight">\( x_c \)</span>.</p></li>
+</ul>
+</li>
+<li><p>Write the General Solution:
+The general solution to the inhomogeneous ODE is the sum of the complementary and particular solutions:</p>
+<div class="math notranslate nohighlight">
+\[x(t) = x_c(t) + x_p(t)\]</div>
+</li>
+</ol>
+</section>
+<section id="forcing-terms-and-particular-solutions">
+<h3><span class="section-number">1.1.3. </span>Forcing Terms and Particular Solutions<a class="headerlink" href="#forcing-terms-and-particular-solutions" title="Link to this heading">#</a></h3>
+<p>The method of undetermined coefficients is often used to find <span class="math notranslate nohighlight">\( x_p(t) \)</span> based on the type of forcing function <span class="math notranslate nohighlight">\( g(t) \)</span>. Here are common types of forcing terms and the typical forms to try for <span class="math notranslate nohighlight">\( x_p \)</span>.</p>
+<p><em>Polynomial Forcing Term</em>
+If <span class="math notranslate nohighlight">\( g(t) = P_n(t) \)</span>, a polynomial of degree <span class="math notranslate nohighlight">\( n \)</span> (e.g., <span class="math notranslate nohighlight">\( g(t) = t^2 + 3t + 4 \)</span>), then assume</p>
+<div class="math notranslate nohighlight">
+\[x_p(t) = A_n t^n + A_{n-1} t^{n-1} + \dots + A_0\]</div>
+<p>where <span class="math notranslate nohighlight">\( A_n, A_{n-1}, \dots, A_0 \)</span> are constants to be determined.</p>
+<p><em>Exponential Forcing Term</em>
+If <span class="math notranslate nohighlight">\( g(t) = e^{\alpha t} \)</span>:</p>
+<ul>
+<li><p>If <span class="math notranslate nohighlight">\( e^{\alpha t} \)</span> is <strong>not</strong> part of <span class="math notranslate nohighlight">\( x_c \)</span>, assume</p>
+<div class="math notranslate nohighlight">
+\[x_p(t) = A e^{\alpha t}\]</div>
+</li>
+<li><p>If <span class="math notranslate nohighlight">\( e^{\alpha t} \)</span> <strong>is</strong> part of <span class="math notranslate nohighlight">\( x_c \)</span>, multiply by <span class="math notranslate nohighlight">\( t \)</span>:</p>
+<div class="math notranslate nohighlight">
+\[x_p(t) = A t e^{\alpha t}\]</div>
+</li>
+<li><p>If <span class="math notranslate nohighlight">\( e^{\alpha t} \)</span> appears in <span class="math notranslate nohighlight">\( x_c \)</span> with multiplicity <span class="math notranslate nohighlight">\( m \)</span>, multiply by <span class="math notranslate nohighlight">\( t^m \)</span>:</p>
+<div class="math notranslate nohighlight">
+\[x_p(t) = A t^m e^{\alpha t}\]</div>
+</li>
+</ul>
+<p><em>Trigonometric Forcing Term</em>
+If <span class="math notranslate nohighlight">\( g(t) = \cos(\beta t) \)</span> or <span class="math notranslate nohighlight">\( g(t) = \sin(\beta t) \)</span>:</p>
+<ul>
+<li><p>If neither <span class="math notranslate nohighlight">\( \cos(\beta t) \)</span> nor <span class="math notranslate nohighlight">\( \sin(\beta t) \)</span> is part of <span class="math notranslate nohighlight">\( x_c \)</span>, assume</p>
+<div class="math notranslate nohighlight">
+\[x_p(t) = A \cos(\beta t) + B \sin(\beta t)\]</div>
+</li>
+<li><p>If <span class="math notranslate nohighlight">\( \cos(\beta t) \)</span> or <span class="math notranslate nohighlight">\( \sin(\beta t) \)</span> is part of <span class="math notranslate nohighlight">\( x_c \)</span>, multiply by <span class="math notranslate nohighlight">\( t \)</span>:</p>
+<div class="math notranslate nohighlight">
+\[x_p(t) = (A t) \cos(\beta t) + (B t) \sin(\beta t)\]</div>
+</li>
+</ul>
+<p><em>Example</em>
+For <span class="math notranslate nohighlight">\( x'' - 5x' + 6x = e^{3t} \)</span>:</p>
+<ul>
+<li><p>Complementary Solution <span class="math notranslate nohighlight">\( x_c \)</span>: Solve <span class="math notranslate nohighlight">\( x'' - 5x' + 6x = 0 \)</span> (as done in the homogeneous example above), giving <span class="math notranslate nohighlight">\( x_c = C_1 e^{2t} + C_2 e^{3t} \)</span>.</p></li>
+<li><p>Particular Solution <span class="math notranslate nohighlight">\( x_p \)</span>: Try <span class="math notranslate nohighlight">\( x_p = A t e^{3t} \)</span> (since <span class="math notranslate nohighlight">\( e^{3t} \)</span> is part of <span class="math notranslate nohighlight">\( x_c \)</span>), substitute and solve for <span class="math notranslate nohighlight">\( A \)</span>.</p></li>
+<li><p>General Solution: Combine both solutions:</p>
+<div class="math notranslate nohighlight">
+\[x(t) = x_c(t) + x_p(t) = C_1 e^{2t} + C_2 e^{3t} + A t e^{3t}\]</div>
+</li>
+</ul>
+</section>
+</section>
+<section id="complex-exponentials-and-eulers-formula">
+<h2><span class="section-number">1.2. </span>Complex Exponentials and Euler’s Formula<a class="headerlink" href="#complex-exponentials-and-eulers-formula" title="Link to this heading">#</a></h2>
+<p>A recurring tool throughout this course, especially when solving oscillator problems, is the use of complex numbers to represent oscillating quantities. The key relationship, known as <mark>Euler’s formula</mark>, is:</p>
+<div class="math notranslate nohighlight" id="equation-eq-euler">
+<span class="eqno">(1.1)<a class="headerlink" href="#equation-eq-euler" title="Link to this equation">#</a></span>\[e^{i\theta} = \cos\theta + i\,\sin\theta,\]</div>
+<p>where <span class="math notranslate nohighlight">\(i=\sqrt{-1}\)</span>. Taking the real and imaginary parts separately:</p>
+<div class="math notranslate nohighlight">
+\[\cos\theta = \mathrm{Re}\left(e^{i\theta}\right), \qquad \sin\theta = \mathrm{Im}\left(e^{i\theta}\right).\]</div>
+<p>This is useful because exponentials are often much easier to differentiate, integrate, and manipulate algebraically than trigonometric functions, while still allowing us to recover the physically meaningful (real-valued) oscillating quantity at the end of a calculation by taking the real part.</p>
+<p>For example, recall from the section on homogeneous ODEs that when the characteristic equation has complex roots <span class="math notranslate nohighlight">\(\lambda=\alpha\pm i\beta\)</span>, the general solution can be written <span class="math notranslate nohighlight">\(x(t)=C_1e^{(\alpha+i\beta)t}+C_2e^{(\alpha-i\beta)t}\)</span>. Using Euler’s formula, this combination of complex exponentials can always be rewritten as the real-valued function <span class="math notranslate nohighlight">\(x(t)=e^{\alpha t}(C_1'\cos(\beta t)+C_2'\sin(\beta t))\)</span> for suitable constants <span class="math notranslate nohighlight">\(C_1',\,C_2'\)</span> – exactly the form quoted for the complex-root case above.</p>
+<p>Later in this course we will make extensive use of this trick: writing a physical oscillating quantity such as a position or a driving force as the real part of a complex exponential <span class="math notranslate nohighlight">\(e^{i\omega t}\)</span>, solving the resulting (often algebraically simpler) equation for a complex amplitude, and only taking the real part again at the very end to recover the physical answer.</p>
+</section>
+<section id="complex-numbers-in-polar-form">
+<h2><span class="section-number">1.3. </span>Complex Numbers in Polar Form<a class="headerlink" href="#complex-numbers-in-polar-form" title="Link to this heading">#</a></h2>
+<p>Combining Euler’s formula with the usual Cartesian representation of a complex number lets us convert freely between two equivalent descriptions of the same complex number. Writing a general complex number as <span class="math notranslate nohighlight">\(z=x+iy\)</span>, with <span class="math notranslate nohighlight">\(x,\,y\)</span> real, we can equally write it in polar form:</p>
+<div class="math notranslate nohighlight" id="equation-eq-complexpolar">
+<span class="eqno">(1.2)<a class="headerlink" href="#equation-eq-complexpolar" title="Link to this equation">#</a></span>\[z = x+iy = r\,e^{i\theta},\]</div>
+<p>where <span class="math notranslate nohighlight">\(r=|z|=\sqrt{x^2+y^2}\)</span> is the <mark>modulus</mark> (or magnitude) of <span class="math notranslate nohighlight">\(z\)</span>, and <span class="math notranslate nohighlight">\(\theta=\arg(z)=\tan^{-1}(y/x)\)</span> is its <mark>argument</mark> (or phase), with the quadrant of <span class="math notranslate nohighlight">\(\theta\)</span> chosen according to the signs of <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span>.</p>
+<p>This is particularly useful when a calculation produces a complex answer for some physical amplitude, <span class="math notranslate nohighlight">\(A=x+iy\)</span> for some real <span class="math notranslate nohighlight">\(x,\,y\)</span>. Converting to polar form, <span class="math notranslate nohighlight">\(A=r\,e^{i\theta}\)</span>, lets us immediately read off the physically meaningful real amplitude <span class="math notranslate nohighlight">\(r\)</span> and phase <span class="math notranslate nohighlight">\(\theta\)</span> of the corresponding oscillation, since:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{Re}\left(A\,e^{i\omega t}\right) = \mathrm{Re}\left(r\,e^{i(\omega t+\theta)}\right) = r\,\cos(\omega t+\theta).\]</div>
+<p>We will use exactly this technique later in the course when finding the amplitude and phase of a driven oscillator’s steady-state response.</p>
+</section>
+<section id="small-angle-approximations">
+<h2><span class="section-number">1.4. </span>Small-Angle Approximations<a class="headerlink" href="#small-angle-approximations" title="Link to this heading">#</a></h2>
+<p>Many systems we study are only tractable, or only exhibit simple harmonic motion, when we restrict attention to small displacements from equilibrium. The relevant tool here is the Taylor series of a function about a point, and in particular the small-angle forms of the trigonometric functions, valid for <span class="math notranslate nohighlight">\(|\theta|\ll1\)</span> (in radians):</p>
+<div class="math notranslate nohighlight" id="equation-eq-smallangle">
+<span class="eqno">(1.3)<a class="headerlink" href="#equation-eq-smallangle" title="Link to this equation">#</a></span>\[\sin\theta \approx \theta, \qquad \cos\theta \approx 1-\frac{1}{2}\theta^2, \qquad \tan\theta\approx\theta.\]</div>
+<p>These approximations come from truncating the Taylor series of each function after its first non-trivial term. They are what allow us, for example, to replace an exact pendulum equation of motion <span class="math notranslate nohighlight">\(\ddot\theta=-(g/l)\sin\theta\)</span> with the much simpler linear equation <span class="math notranslate nohighlight">\(\ddot\theta\approx-(g/l)\theta\)</span>, recovering simple harmonic motion for small oscillations.</p>
+</section>
+<section id="cross-products-angular-momentum-and-torque">
+<h2><span class="section-number">1.5. </span>Cross Products, Angular Momentum and Torque<a class="headerlink" href="#cross-products-angular-momentum-and-torque" title="Link to this heading">#</a></h2>
+<p>Many quantities in this course – angular momentum, torque, the effect of a rotating reference frame – are expressed using the vector (or cross) product of two vectors. For two vectors <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, the cross product <span class="math notranslate nohighlight">\(\mathbf{a}\times\mathbf{b}\)</span> is itself a vector, defined by:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a}\times\mathbf{b} = |\mathbf{a}||\mathbf{b}|\sin\theta\,\hat{\mathbf{n}},\]</div>
+<p>where <span class="math notranslate nohighlight">\(\theta\)</span> is the angle between <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, and <span class="math notranslate nohighlight">\(\hat{\mathbf{n}}\)</span> is the unit vector perpendicular to both, in the direction given by the right-hand rule (curl the fingers of the right hand from <span class="math notranslate nohighlight">\(\mathbf{a}\)</span> towards <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>; the thumb then points along <span class="math notranslate nohighlight">\(\hat{\mathbf{n}}\)</span>). In Cartesian components:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{a}\times\mathbf{b} = (a_yb_z-a_zb_y)\,\mathbf{e}_x + (a_zb_x-a_xb_z)\,\mathbf{e}_y + (a_xb_y-a_yb_x)\,\mathbf{e}_z.\]</div>
+<p>Two properties worth remembering: the cross product of any vector with itself is zero, <span class="math notranslate nohighlight">\(\mathbf{a}\times\mathbf{a}=\mathbf{0}\)</span>, and it is anticommutative, <span class="math notranslate nohighlight">\(\mathbf{a}\times\mathbf{b}=-\mathbf{b}\times\mathbf{a}\)</span>.</p>
+<p>We will use the cross product repeatedly: to define angular momentum, <span class="math notranslate nohighlight">\(\mathbf{L}=\mathbf{r}\times\mathbf{p}\)</span>, and torque (moment of force), <span class="math notranslate nohighlight">\(\mathbf{N}=\mathbf{r}\times\mathbf{F}\)</span>, and again when describing motion viewed from a rotating reference frame, where a vector <span class="math notranslate nohighlight">\(\mathbf{p}\)</span> of fixed length rotating with angular velocity <span class="math notranslate nohighlight">\(\boldsymbol{\omega}\)</span> changes according to <span class="math notranslate nohighlight">\(\dot{\mathbf{p}}=\boldsymbol{\omega}\times\mathbf{p}\)</span>.</p>
+</section>
+<section id="cylindrical-coordinates">
+<h2><span class="section-number">1.6. </span>Cylindrical Coordinates<a class="headerlink" href="#cylindrical-coordinates" title="Link to this heading">#</a></h2>
+<p>An illustration of cylindrical coordinates and associated, locally defined unit vectors is shown in <a class="reference internal" href="#fig-cylcoords"><span class="std std-numref">Fig. 1.1</span></a>. The three coordinates are: <span class="math notranslate nohighlight">\( R \)</span> (cylindrical radial distance), which is the perpendicular distance of the point of interest from some reference axis (here chosen to be the Cartesian <span class="math notranslate nohighlight">\( z \)</span>-axis); <span class="math notranslate nohighlight">\( \phi \)</span>, the azimuthal angle between the <span class="math notranslate nohighlight">\( x \)</span>-axis and the projection of the position vector onto the <span class="math notranslate nohighlight">\( xy \)</span>-plane; and <span class="math notranslate nohighlight">\( z \)</span>, which is identical to the usual Cartesian <span class="math notranslate nohighlight">\( z \)</span>-coordinate.</p>
+<figure class="align-default" id="fig-cylcoords">
+<img alt="_images/cylcoords.png" src="_images/cylcoords.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 1.1 </span><span class="caption-text">Illustration of cylindrical coordinates and unit vectors (from the book by Fowles and Cassiday).</span><a class="headerlink" href="#fig-cylcoords" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Now, the position vector of any moving particle with respect to the origin can be expressed, using the corresponding (locally defined) unit vectors in this system, as:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{r}(t) = R\,\mathbf{e_R} + z\,\mathbf{e_z}.\]</div>
+<p>The unit vector <span class="math notranslate nohighlight">\( \mathbf{e_R} \)</span> will change direction as the particle moves, since it is parallel to the direction from the closest point on the <span class="math notranslate nohighlight">\( z \)</span>-axis to the position of the particle itself. On the other hand, the unit vector <span class="math notranslate nohighlight">\( \mathbf{e_z} \)</span> will not change with the particle motion.</p>
+<p>We can thus use similar calculations as were done in the previous section to prove that:</p>
+<div class="math notranslate nohighlight">
+\[\frac{\mathrm{d}\mathbf{e_R}}{\mathrm{d}t} = \dot{\phi}\,\mathbf{e_{\phi}},\]</div>
+<p>where we have used the ‘overdot’ notation to denote time derivative, <span class="math notranslate nohighlight">\( \dot{\phi} = \frac{\mathrm{d}\phi}{\mathrm{d}t} \)</span>.</p>
+<p>Using this same notation now to calculate the velocity in cylindrical coordinates:</p>
+<div class="math notranslate nohighlight">
+\[\dot{\mathbf{r}} = \dot{R}\,\mathbf{e_R} + R\,\frac{\mathrm{d}\mathbf{e_R}}{\mathrm{d}t} + \dot{z}\,\mathbf{e_z}
+            = \dot{R}\,\mathbf{e_R} + R\,\dot{\phi}\,\mathbf{e_{\phi}} + \dot{z}\,\mathbf{e_z}.\]</div>
+<p>The cylindrical components of the above equation represent the cylindrical radial velocity, the azimuthal velocity (equivalent to a local rotational component of motion about the <span class="math notranslate nohighlight">\( z \)</span>-axis), and the axial velocity.</p>
+<p>Differentiating the azimuthal unit vector <span class="math notranslate nohighlight">\( \mathbf{e_{\phi}} \)</span> with respect to time, using similar reasoning as for equation <span class="math notranslate nohighlight">\( \frac{\mathrm{d}\mathbf{e_{\phi}}}{\mathrm{d}t} \)</span>, gives us:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{e_{\phi}}'(t) = -\dot{\phi}\,\mathbf{e_R}.\]</div>
+<p>If we now use this result and the equation for <span class="math notranslate nohighlight">\( \frac{\mathrm{d}\mathbf{e_R}}{\mathrm{d}t} \)</span> when we differentiate velocity (equation <span class="math notranslate nohighlight">\( \dot{\mathbf{r}} \)</span>) to get acceleration, we arrive at (proof is left for the reader as an exercise):</p>
+<div class="math notranslate nohighlight">
+\[\ddot{\mathbf{r}} = (\ddot{R}-R\,\dot{\phi}^2)\,\mathbf{e_R} + (R\,\ddot{\phi} + 2\dot{R}\dot{\phi})\,\mathbf{e_{\phi}} + \ddot{z}\,\mathbf{e_z}.\]</div>
+<p>We can identify the term <span class="math notranslate nohighlight">\( -R\,\dot{\phi}^2\,\mathbf{e_R} \)</span> in this expression as the centripetal acceleration associated with that component of the motion which represents rotation about the <span class="math notranslate nohighlight">\( z \)</span>-axis.</p>
+</section>
+<section id="spherical-coordinates">
+<h2><span class="section-number">1.7. </span>Spherical Coordinates<a class="headerlink" href="#spherical-coordinates" title="Link to this heading">#</a></h2>
+<p>In this section, we repeat the same general strategy for deriving formulas for velocity and acceleration in the <mark>spherical polar coordinates</mark> for three-dimensional space. We remind ourselves, from the previous section, that this strategy involves expressing the local unit vectors of our coordinate system in a form that is relatively straightforward to differentiate — the Cartesian form of these vectors is a good choice here. Differentiation then allows us to express the time derivatives of each of our local unit vectors in terms of other unit vectors in the triad, which in turn allows us to make final derivations of the spherical polar implementations of velocity and acceleration of a moving particle. Note that the vectors which we obtain for a particle’s velocity and acceleration ultimately must have the same final magnitude and direction in all coordinate systems. However, the different orientations of unit coordinate vectors in these different systems mean that the individual <mark>components</mark> of acceleration and velocity are indeed dependent on our choice of coordinates.</p>
+<figure class="align-default" id="fig-spherecoords">
+<img alt="_images/spherecoords.png" src="_images/spherecoords.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 1.2 </span><span class="caption-text">Illustration of spherical coordinates and unit vectors (from the book by Fowles and Cassiday).</span><a class="headerlink" href="#fig-spherecoords" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>With these concepts in mind, we now turn to the spherical polar coordinate system, whose position coordinates and local unit vectors are illustrated in <a class="reference internal" href="#fig-spherecoords"><span class="std std-numref">Fig. 1.2</span></a>. We see that in this system, the three quantities which now specify a particle’s position are: <span class="math notranslate nohighlight">\(r\)</span>, its radial distance from the origin; <span class="math notranslate nohighlight">\(\theta\)</span>, the polar angle which is the angle between the <span class="math notranslate nohighlight">\(z\)</span>-Cartesian axis and the position vector of the particle; <span class="math notranslate nohighlight">\(\phi\)</span>, the azimuthal angle, which is the angle between the <span class="math notranslate nohighlight">\(x\)</span>-axis and the projection of the position vector onto the <span class="math notranslate nohighlight">\(xy\)</span>-plane. If we express these unit vectors in the Cartesian components, we obtain:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{e_{r}} &amp;= \sin\theta \cos\phi\,\mathbf{e_x} + \sin\theta \sin\phi\,\mathbf{e_y} + \cos\theta\,\mathbf{e_z}
+\\
+\mathbf{e_{\theta}} &amp;= \cos\theta \cos\phi\,\mathbf{e_x} + \cos\theta \sin\phi\,\mathbf{e_y} - \sin\theta\,\mathbf{e_z}
+\\
+\mathbf{e_{\phi}} &amp;= -\sin\phi\,\mathbf{e_x} + \cos\phi\,\mathbf{e_y}\end{split}\]</div>
+<p>As usual, these unit vectors point along the local direction of maximum increase of the corresponding position coordinate.</p>
+<p>Taking the general time derivative of the radial unit vector (assuming that both <span class="math notranslate nohighlight">\(\theta\)</span> and <span class="math notranslate nohighlight">\(\phi\)</span> are functions of time along the particle trajectory):</p>
+<div class="math notranslate nohighlight" id="equation-eq-duvecrdt">
+<span class="eqno">(1.4)<a class="headerlink" href="#equation-eq-duvecrdt" title="Link to this equation">#</a></span>\[\begin{split}\frac{\mathrm{d}\mathbf{e_r}}{\mathrm{d}t} &amp;= \frac{\partial \mathbf{e_r}}{\partial \theta}\,\dot{\theta} + \frac{\partial \mathbf{e_r}}{\partial \phi}\,\dot{\phi} \\
+&amp;= \cos\theta \cos\phi\,\dot{\theta}\,\mathbf{e_x} + \cos\theta \sin\phi\,\dot{\theta}\,\mathbf{e_y} - \sin\theta\,\dot{\theta}\,\mathbf{e_z}
+\\
+&amp;- \sin\theta \sin\phi\,\dot{\phi}\,\mathbf{e_x} + \sin\theta \cos\phi\,\dot{\phi}\,\mathbf{e_y}
+\\
+&amp;= \dot{\theta}\,\mathbf{e_{\theta}} + \sin\theta\,\dot{\phi}\,\mathbf{e_{\phi}}.\end{split}\]</div>
+<p>Note that these expressions have geometrical meaning. For example, if a particle moves such that its <span class="math notranslate nohighlight">\(\phi\)</span> coordinate does not change, and it only increases its coordinate <span class="math notranslate nohighlight">\(\theta\)</span>, following a circular path of constant radial distance <span class="math notranslate nohighlight">\(r\)</span>, then in a time <span class="math notranslate nohighlight">\(\delta t\)</span>, the incremental change in the radial unit vector `carried along’ with the particle would be of magnitude <span class="math notranslate nohighlight">\(\dot{\theta}\,\delta t\)</span> and of direction parallel to the maximum-rate direction of increasing <span class="math notranslate nohighlight">\(\theta\)</span>, i.e., parallel to <span class="math notranslate nohighlight">\(\mathbf{e_{\theta}}\)</span>.</p>
+<p>We now have enough information to evaluate all the terms (scalar and vector derivatives) needed in the definition of velocity:</p>
+<div class="math notranslate nohighlight" id="equation-eq-dvecrdt">
+<span class="eqno">(1.5)<a class="headerlink" href="#equation-eq-dvecrdt" title="Link to this equation">#</a></span>\[\begin{split}\dfrac{\mathrm{d}(r\mathbf{e_r})}{\mathrm{d}t} &amp;= \dot{r}\,\mathbf{e_r} + r\,\dfrac{\mathrm{d}\mathbf{e_r}}{\mathrm{d}t}
+\\
+&amp;= \dot{r}\,\mathbf{e_r} + r\,\dot{\theta}\,\mathbf{e_{\theta}} + r\,\sin\theta\,\dot{\phi}\,\mathbf{e_{\phi}}.\end{split}\]</div>
+<p>Similar calculations to those which led to Equation <a class="reference internal" href="#equation-eq-duvecrdt">(1.4)</a>, for the other unit vectors (proof is left to the reader), give:</p>
+<div class="math notranslate nohighlight" id="equation-eq-duvecthetadt">
+<span class="eqno">(1.6)<a class="headerlink" href="#equation-eq-duvecthetadt" title="Link to this equation">#</a></span>\[\frac{\mathrm{d}\mathbf{e_{\theta}}}{\mathrm{d}t} = -\dot{\theta}\,\mathbf{e_{r}} + \cos\theta\,\dot{\phi}\,\mathbf{e_{\phi}},\]</div>
+<div class="math notranslate nohighlight" id="equation-eq-duvecphidtsp">
+<span class="eqno">(1.7)<a class="headerlink" href="#equation-eq-duvecphidtsp" title="Link to this equation">#</a></span>\[\frac{\mathrm{d}\mathbf{e_{\phi}}}{\mathrm{d}t} = -\sin\theta\,\dot{\phi}\,\mathbf{e_{r}} - \cos\theta\,\dot{\phi}\,\mathbf{e_{\theta}}.\]</div>
+<p>Finally, we can obtain the spherical polar components of acceleration by differentiating Equation <a class="reference internal" href="#equation-eq-dvecrdt">(1.5)</a>, and using the unit vector results from Equations
+<a class="reference internal" href="#equation-eq-duvecrdt">(1.4)</a>, <a class="reference internal" href="#equation-eq-duvecthetadt">(1.6)</a> and <a class="reference internal" href="#equation-eq-duvecphidtsp">(1.7)</a>:</p>
+<div class="math notranslate nohighlight" id="equation-eq-accelsph">
+<span class="eqno">(1.8)<a class="headerlink" href="#equation-eq-accelsph" title="Link to this equation">#</a></span>\[\begin{split}\mathbf{a} = \dfrac{\mathrm{d}^2(r\mathbf{e_r})}{\mathrm{d}t^2} &amp;= \ddot{r}\,\mathbf{e_r} + \dot{r}\,\dot{\theta}\mathbf{e_{\theta}} + 
++ r\,\ddot{\theta}\,\mathbf{e_{\theta}}  \\
+&amp;+ \dot{r}\,\sin\theta\,\dot{\phi}\,\mathbf{e_{\phi}} 
+ + r\,\cos\theta\,\dot{\theta}\,\dot{\phi}\,\mathbf{e_{\phi}} 
+ + r\,\sin\theta\,\ddot{\phi}\,\mathbf{e_{\phi}}  \\
+ &amp; + \dot{r}\dfrac{\mathrm{d}\mathbf{e_r}}{\mathrm{d}t}
+ + r\,\dot{\theta}\dfrac{\mathrm{d}\mathbf{e_{\theta}}}{\mathrm{d}t}
+ + r\,\sin\theta\,\dot{\phi}\dfrac{\mathrm{d}\mathbf{e_{\phi}}}{\mathrm{d}t} \notag \\
+ &amp;= \ddot{r}\,\mathbf{e_r} + \dot{r}\,\dot{\theta}\mathbf{e_{\theta}} + 
++ r\,\ddot{\theta}\,\mathbf{e_{\theta}}  \\
+&amp;+ \dot{r}\,\sin\theta\,\dot{\phi}\,\mathbf{e_{\phi}} 
+ + r\,\cos\theta\,\dot{\theta}\,\dot{\phi}\,\mathbf{e_{\phi}} 
+ + r\,\sin\theta\,\ddot{\phi}\,\mathbf{e_{\phi}}  \\
+ &amp; + \dot{r}\,\dot{\theta}\,\mathbf{{e}_{\theta}} + \dot{r}\,\sin\theta\,\dot{\phi}\,\mathbf{{e}_{\phi}}
+ -r\,\dot{\theta}^2\,\mathbf{{e}_{r}} +
+r\,\cos\theta\,\dot{\theta}\,\dot{\phi}\,\mathbf{{e}_{\phi}} \notag \\
+ &amp; -r\,\sin^2\theta\,\dot{\phi}^2\,\mathbf{{e}_{r}} -
+r\,\sin\theta\,\cos\theta\,\dot{\phi}^2\,\mathbf{{e}_{\theta}}. \end{split}\]</div>
+<p>Collecting terms corresponding to each component of the acceleration vector, this expression simplifies to:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\mathbf{a} =&amp; (\ddot{r}-r \dot{\theta}^2-r\, {\sin^2\theta} \, \dot{\phi}^2)\,\mathbf{e_r} \\
+&amp; (r \ddot{\theta} + 2 \dot{r} \dot{\theta} -r\,\sin\theta\,\cos\theta\,\dot{\phi}^2) \, \mathbf{e_{\theta}}  \\
+&amp; (r\,\sin\theta\,\ddot{\phi} + 2\sin\theta\,\dot{r}\dot{\phi}
++ 2 r\,\cos\theta\,\dot{\theta}\dot{\phi})\,\mathbf{e_{\phi}}.\end{split}\]</div>
+</section>
+<section id="area-and-volume-elements-in-cylindrical-and-spherical-coordinates">
+<h2><span class="section-number">1.8. </span>Area and Volume Elements in Cylindrical and Spherical Coordinates<a class="headerlink" href="#area-and-volume-elements-in-cylindrical-and-spherical-coordinates" title="Link to this heading">#</a></h2>
+<p>The Cylindrical Coordinates and Spherical Coordinates sections above focus on describing the motion of a single particle – position, velocity and acceleration. Later in this course we will also need to integrate density, mass or charge over an extended body, for which we need the volume and area elements in these coordinate systems.</p>
+<p>In cylindrical coordinates <span class="math notranslate nohighlight">\((R,\,\phi,\,z)\)</span>, the volume element is:</p>
+<div class="math notranslate nohighlight" id="equation-eq-cylvolelement">
+<span class="eqno">(1.9)<a class="headerlink" href="#equation-eq-cylvolelement" title="Link to this equation">#</a></span>\[\mathrm{d}\mathcal{V} = R\,\mathrm{d}R\,\mathrm{d}\phi\,\mathrm{d}z,\]</div>
+<p>and on the curved surface of a cylinder of fixed radius <span class="math notranslate nohighlight">\(R\)</span>, the area element is <span class="math notranslate nohighlight">\(\mathrm{d}S = R\,\mathrm{d}\phi\,\mathrm{d}z\)</span>.</p>
+<p>In spherical coordinates <span class="math notranslate nohighlight">\((r,\,\theta,\,\phi)\)</span>, the volume element is:</p>
+<div class="math notranslate nohighlight" id="equation-eq-sphvolelement">
+<span class="eqno">(1.10)<a class="headerlink" href="#equation-eq-sphvolelement" title="Link to this equation">#</a></span>\[\mathrm{d}\mathcal{V} = r^2\,\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\phi,\]</div>
+<p>and on the surface of a sphere of fixed radius <span class="math notranslate nohighlight">\(r\)</span>, the area element is <span class="math notranslate nohighlight">\(\mathrm{d}S = r^2\,\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\phi\)</span> – this is exactly the surface element used, for example, when calculating the moment of inertia of a thin spherical shell.</p>
+</section>
+<section id="the-gradient">
+<h2><span class="section-number">1.9. </span>The Gradient<a class="headerlink" href="#the-gradient" title="Link to this heading">#</a></h2>
+<p>For a scalar function <span class="math notranslate nohighlight">\(f(x,\,y,\,z)\)</span>, the <mark>gradient</mark> <span class="math notranslate nohighlight">\(\nabla f\)</span> is a vector field that points in the direction of steepest increase of <span class="math notranslate nohighlight">\(f\)</span>, with magnitude equal to the rate of change of <span class="math notranslate nohighlight">\(f\)</span> in that direction. In Cartesian coordinates:</p>
+<div class="math notranslate nohighlight" id="equation-eq-graddefn">
+<span class="eqno">(1.11)<a class="headerlink" href="#equation-eq-graddefn" title="Link to this equation">#</a></span>\[\nabla f = \frac{\partial f}{\partial x}\,\mathbf{e}_x + \frac{\partial f}{\partial y}\,\mathbf{e}_y + \frac{\partial f}{\partial z}\,\mathbf{e}_z.\]</div>
+<p>By definition, the small change in <span class="math notranslate nohighlight">\(f\)</span> produced by a small displacement <span class="math notranslate nohighlight">\(\mathrm{d}\mathbf{r}\)</span> is given, to a good approximation, by <span class="math notranslate nohighlight">\(\mathrm{d}f \approx (\nabla f)\cdot\mathrm{d}\mathbf{r}\)</span>.</p>
+<p>This idea underlies the relationship between a conservative force <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> and its associated potential energy <span class="math notranslate nohighlight">\(V\)</span>, which we meet repeatedly throughout this course:</p>
+<div class="math notranslate nohighlight">
+\[\mathbf{F} = -\nabla V.\]</div>
+<p>The minus sign means that the force points in the direction of decreasing potential energy – ‘downhill’. We will use exactly this relationship both for general conservative forces and, later, for the gravitational force and gravitational potential, <span class="math notranslate nohighlight">\(\mathbf{g}=-\nabla\Phi\)</span>.</p>
+<p>The gradient can also be written down in cylindrical or spherical coordinates, though the expressions are more involved there since the unit vectors themselves depend on position; we will quote the relevant forms as needed.</p>
+</section>
+<section id="line-integrals-work-and-circulation">
+<h2><span class="section-number">1.10. </span>Line Integrals: Work and Circulation<a class="headerlink" href="#line-integrals-work-and-circulation" title="Link to this heading">#</a></h2>
+<p>Just as we build up the idea of flux below by considering how much of a vector field passes through a surface, we can build up an analogous idea for how a vector field acts along a path. The clearest physical example is the work done by a force <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> on a particle as it moves along some path.</p>
+<p>If a particle moves through a small displacement <span class="math notranslate nohighlight">\(\mathrm{d}\mathbf{r}\)</span> while a force <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> acts on it, the small amount of work done is:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{d}W = \mathbf{F}\cdot\mathrm{d}\mathbf{r}.\]</div>
+<p>Only the component of <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> <em>along</em> the direction of motion contributes to the work; a force perpendicular to <span class="math notranslate nohighlight">\(\mathrm{d}\mathbf{r}\)</span> does no work at all. To find the total work done as the particle moves along some path <span class="math notranslate nohighlight">\(\mathcal{C}\)</span> from a point <span class="math notranslate nohighlight">\(\mathbf{r}_i\)</span> to a point <span class="math notranslate nohighlight">\(\mathbf{r}_f\)</span>, we sum up all these small contributions along the path:</p>
+<div class="math notranslate nohighlight" id="equation-eq-lineintegral">
+<span class="eqno">(1.12)<a class="headerlink" href="#equation-eq-lineintegral" title="Link to this equation">#</a></span>\[W = \int_{\mathcal{C}} \mathbf{F}\cdot\mathrm{d}\mathbf{r}.\]</div>
+<p>This is known as a <mark>line integral</mark> of <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> along <span class="math notranslate nohighlight">\(\mathcal{C}\)</span>. In general its value depends not just on the endpoints <span class="math notranslate nohighlight">\(\mathbf{r}_i,\,\mathbf{r}_f\)</span> but on the particular path taken between them – except for the special case of a <mark>conservative</mark> force, where the line integral depends only on the endpoints, and is related to a change in potential energy, as we see elsewhere in this course.</p>
+<p>If the path is a closed loop (so that <span class="math notranslate nohighlight">\(\mathbf{r}_i=\mathbf{r}_f\)</span>), we write the line integral with a circle through the integral sign:</p>
+<div class="math notranslate nohighlight">
+\[\oint_{\ell} \mathbf{F}\cdot\mathrm{d}\boldsymbol{\ell},\]</div>
+<p>and refer to this as the <mark>circulation</mark> of <span class="math notranslate nohighlight">\(\mathbf{F}\)</span> around the closed loop <span class="math notranslate nohighlight">\(\ell\)</span>. For a conservative force, the circulation around any closed loop is exactly zero, since the particle returns to its starting point with no net change in potential energy. We will use exactly this kind of closed-loop line integral – circulation – throughout the rest of this course: in Stokes’ Theorem below, and later when we meet Ampère’s law and Faraday’s law.</p>
+</section>
+<section id="flux">
+<h2><span class="section-number">1.11. </span>Flux<a class="headerlink" href="#flux" title="Link to this heading">#</a></h2>
+<p>Lets think about a house pipe, as depicted in <a class="reference internal" href="#hosepipe"><span class="std std-numref">Fig. 1.3</span></a> with water of density <span class="math notranslate nohighlight">\(\rho\)</span>, moving through a hose pipe of cross sectional
+area <span class="math notranslate nohighlight">\(A\)</span> with a velocity of <span class="math notranslate nohighlight">\(\bf v\)</span>,</p>
+<figure class="align-default" id="hosepipe">
+<img alt="_images/HoseFlux2.png" src="_images/HoseFlux2.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 1.3 </span><span class="caption-text">Flux of water passing through a hose pipe, with cross sectional area <span class="math notranslate nohighlight">\(A\)</span></span><a class="headerlink" href="#hosepipe" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>We can see that the cross sectional area is perpendicular to the velocity in this case, so we define:</p>
+<div class="math notranslate nohighlight">
+\[{\bf A} = A\,\hat{\bf n}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\hat{\bf n}\)</span> is a unit vector normal to the surface area <span class="math notranslate nohighlight">\(A\)</span>.  We can find the rate of mass flowing through the pipe, which is sometimes
+called the <b>Mass Current</b> <span class="math notranslate nohighlight">\(I_m\)</span> of the water flow, with units of <span class="math notranslate nohighlight">\([\textrm{mass}][\textrm{time}]^{-1}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[I_m = \rho {\bf v} \cdot {\bf A}\]</div>
+<p>and so we can find the <b>Mass Flux</b> <span class="math notranslate nohighlight">\(\Phi_m\)</span>, with units of <span class="math notranslate nohighlight">\([\textrm{mass}][\textrm{length}]^{-2}[\textrm{time}]^{-1}\)</span></p>
+<div class="math notranslate nohighlight">
+\[\Phi_m = \rho {\bf v}\]</div>
+<p>If we increase or decrease the size of the hose, we can figure out the flow rate of the resulting water flow using this mass flux, as we illustrate
+in <a class="reference internal" href="#id1"><span class="std std-numref">Fig. 1.4</span></a>.</p>
+<figure class="align-default" id="id1">
+<img alt="_images/flux.png" src="_images/flux.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 1.4 </span><span class="caption-text"><b>Left panel,</b> flux changes with increase to flow;
+<b>Middle panel</b>, flux changes with increase to area;
+<b>Right panel</b>, distorting the area can change the flux through it.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>If we increase the size of <span class="math notranslate nohighlight">\(A\)</span>, the resulting mass current is smaller (water would flow slower out of hose) and likewise if we
+decrease <span class="math notranslate nohighlight">\(A\)</span>, then the mass current would be larger (water would flower faster out of the hose).  We notice that in this hose pipe example, the water
+flows the cross sectional area <span class="math notranslate nohighlight">\(A\)</span> which is perpendicular to the direction of fluid flow, this may not necessarily be true in other systems.</p>
+<figure class="align-default" id="flux3dda">
+<img alt="_images/Flux3DdA.png" src="_images/Flux3DdA.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 1.5 </span><span class="caption-text">Depiction of some 3D surface area <span class="math notranslate nohighlight">\(A\)</span> decomposed into area elements <span class="math notranslate nohighlight">\(\mathrm{d} A\)</span>, with some vector field <span class="math notranslate nohighlight">\(\bf F\)</span> shown in the red. The flux of the vector
+field is shown in blue as the components of <span class="math notranslate nohighlight">\(\bf F\)</span> in the direction of the normal vectors <span class="math notranslate nohighlight">\(\bf n\)</span> in <span class="math notranslate nohighlight">\(\mathrm{d} A\)</span>.</span><a class="headerlink" href="#flux3dda" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Consider the system shown in <a class="reference internal" href="#flux3dda"><span class="std std-numref">Fig. 1.5</span></a>, where some vector field <span class="math notranslate nohighlight">\(\bf F(x)\)</span> is passing through a surface with area <span class="math notranslate nohighlight">\(A\)</span>.  We can split up
+the area into smaller surface elements <span class="math notranslate nohighlight">\(\mathrm{d} A\)</span> and consider the flux <span class="math notranslate nohighlight">\(\Phi\)</span> passing through each of these.  In each surface element,
+we can define a surface normal <span class="math notranslate nohighlight">\(\bf n\)</span> and then just resolve <span class="math notranslate nohighlight">\(\bf F\)</span> into <span class="math notranslate nohighlight">\(\bf F_\parallel\)</span> and <span class="math notranslate nohighlight">\(\bf F_\perp\)</span> components, as shown in <a class="reference internal" href="#flux3d"><span class="std std-numref">Fig. 1.6</span></a>.</p>
+<figure class="align-default" id="flux3d">
+<img alt="_images/flux3D.png" src="_images/flux3D.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 1.6 </span><span class="caption-text">A vector <span class="math notranslate nohighlight">\(\bf F\)</span> passes through some surface (depicted in the green), <b>Left panel,</b> the situation for a flat surface, <b>Right panel</b> the situation for a curved surface.
+Notice that in each case the setting up a surface normal vector at each position and resolving the vector <span class="math notranslate nohighlight">\(\bf F\)</span> into parallel <span class="math notranslate nohighlight">\(\bf F_\parallel\)</span> and
+perpendicular <span class="math notranslate nohighlight">\(\bf F_\perp\)</span> components.</span><a class="headerlink" href="#flux3d" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>Thus we will have the flux for each surface element <span class="math notranslate nohighlight">\(\mathrm{d} A\)</span> as:</p>
+<div class="math notranslate nohighlight">
+\[\mathrm{d} \Phi = {\bf F} \cdot {\bf n}\]</div>
+<p>and so the total flux will be described by summing up all of these components over the surface, which we can do with a closed surface integral:</p>
+<div class="math notranslate nohighlight">
+\[\Phi = \iint_A \left({\bf F} \cdot {\bf n}\right) \,\mathrm{d} A = \iint_A {\bf F} \cdot \mathrm{d} {\bf A}\]</div>
+</section>
+<section id="divergence-and-stokes-theorems">
+<h2><span class="section-number">1.12. </span>Divergence and Stokes Theorems<a class="headerlink" href="#divergence-and-stokes-theorems" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>For a vector field <span class="math notranslate nohighlight">\(\bf F\)</span> within some volume <span class="math notranslate nohighlight">\(V\)</span>, bounded by a surface area <span class="math notranslate nohighlight">\(A\)</span> with surface normal <span class="math notranslate nohighlight">\(\bf n\)</span>, as depicted in
+<a class="reference internal" href="#divergencetheorem"><span class="std std-numref">Fig. 1.7</span></a>, then we can relate:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\iiint _{V}\left(\nabla\cdot {\bf F} \right)\,\mathrm{d} V = \iint_A {\bf F} \cdot \mathrm{d} {\bf A}\]</div>
+<figure class="align-default" id="divergencetheorem">
+<img alt="_images/DivergenceTheorem2.png" src="_images/DivergenceTheorem2.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 1.7 </span><span class="caption-text">A pictorial look at flux of a vector field <span class="math notranslate nohighlight">\(\bf F\)</span> crossing a bounding area <span class="math notranslate nohighlight">\(A\)</span> which can be related to a divergence <span class="math notranslate nohighlight">\(\nabla \cdot {\bf F}\)</span> within the volume <span class="math notranslate nohighlight">\(V\)</span>.</span><a class="headerlink" href="#divergencetheorem" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>For a vector field <span class="math notranslate nohighlight">\(\bf F\)</span> within boundary <span class="math notranslate nohighlight">\(\ell\)</span> of a surface area <span class="math notranslate nohighlight">\(A\)</span> with surface normal <span class="math notranslate nohighlight">\(\bf n\)</span>, as depicted in <a class="reference internal" href="#stokestheorem"><span class="std std-numref">Fig. 1.8</span></a>, then we can relate:</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\int _{\ell}\,{\bf F}\cdot\mathrm{d} \ell = \iint_A (\nabla \times {\bf F}) \cdot \mathrm{d}  {\bf A}\]</div>
+<figure class="align-default" id="stokestheorem">
+<img alt="_images/StokesTheorem.png" src="_images/StokesTheorem.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 1.8 </span><span class="caption-text">A pictorial look at a vector <span class="math notranslate nohighlight">\({\bf F}\)</span> on the boundary <span class="math notranslate nohighlight">\(\ell\)</span> which can be related to the curl <span class="math notranslate nohighlight">\(\nabla \times {\bf F}\)</span> within the area <span class="math notranslate nohighlight">\(A\)</span>.</span><a class="headerlink" href="#stokestheorem" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="helmholtz-decomposition">
+<h2><span class="section-number">1.13. </span>Helmholtz Decomposition<a class="headerlink" href="#helmholtz-decomposition" title="Link to this heading">#</a></h2>
+<p>The Helmholtz decomposition, shown in Equation <a class="reference internal" href="#equation-helmholtzdecomp">(1.13)</a> states that a suitably smooth vector field <span class="math notranslate nohighlight">\(\bf F\)</span> can, in general, be decomposed
+into two components:</p>
+<div class="math notranslate nohighlight" id="equation-helmholtzdecomp">
+<span class="eqno">(1.13)<a class="headerlink" href="#equation-helmholtzdecomp" title="Link to this equation">#</a></span>\[{\bf F} = -\nabla \phi + \nabla \times {\bf A}\]</div>
+<p>where <span class="math notranslate nohighlight">\(\phi\)</span> is a scalar field, also called the <b>Scalar Potential</b>, and <span class="math notranslate nohighlight">\(\bf A\)</span> is a vector field, also called the <b>Vector Potential</b>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Classical Mechanics and Electromagnetism NSCI0033</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="electromagnetism/electrostatics.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">2. </span>Electrostatics</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ordinary-differential-equations">1.1. Ordinary Differential Equations</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-homogeneous-odes">1.1.1. Second-Order Homogeneous ODEs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#second-order-inhomogeneous-odes">1.1.2. Second-Order Inhomogeneous ODEs</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#forcing-terms-and-particular-solutions">1.1.3. Forcing Terms and Particular Solutions</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-exponentials-and-eulers-formula">1.2. Complex Exponentials and Euler’s Formula</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-numbers-in-polar-form">1.3. Complex Numbers in Polar Form</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#small-angle-approximations">1.4. Small-Angle Approximations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-products-angular-momentum-and-torque">1.5. Cross Products, Angular Momentum and Torque</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cylindrical-coordinates">1.6. Cylindrical Coordinates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spherical-coordinates">1.7. Spherical Coordinates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#area-and-volume-elements-in-cylindrical-and-spherical-coordinates">1.8. Area and Volume Elements in Cylindrical and Spherical Coordinates</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gradient">1.9. The Gradient</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#line-integrals-work-and-circulation">1.10. Line Integrals: Work and Circulation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#flux">1.11. Flux</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#divergence-and-stokes-theorems">1.12. Divergence and Stokes Theorems</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#helmholtz-decomposition">1.13. Helmholtz Decomposition</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By NSCI0033 Module Team
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -195,15 +195,14 @@
 <li class="toctree-l1"><a class="reference internal" href="faradayslaw.html">4. Faraday’s Law</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">5. Maxwell’s Equations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="EMenergy.html">6. Energy in an Electromagnetic Field</a></li>
-<li class="toctree-l1"><a class="reference internal" href="EMpotentials.html">7. Electromagnetic Scalar and Vector Potentials (non-examinable)</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Classical Mechanics</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/particledynamics.html">8. Particle Dynamics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/newtonslaws.html">9. Newton’s Laws of Motion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/oscillations.html">10. Oscillations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/gravity.html">11. Gravitation and Central Forces</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/systemsofparticles.html">12. Dynamics of Systems of Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/particledynamics.html">7. Particle Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/newtonslaws.html">8. Newton’s Laws of Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/oscillations.html">9. Oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/gravity.html">10. Gravitation and Central Forces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/systemsofparticles.html">11. Dynamics of Systems of Particles</a></li>
 </ul>
 
     </div>
@@ -403,7 +402,10 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#amperes-law-in-differential-form">5.2. Ampère’s Law in Differential Form</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#faradays-law-in-differential-form">5.3. Faraday’s Law in Differential Form</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maxwells-equations-in-vacuum">5.4. Maxwell’s Equations in Vacuum</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maxwells-equations-in-matter">5.5. Maxwell’s Equations in Matter*</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maxwells-equations-in-matter">5.5. Maxwell’s Equations in Matter*</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions-at-an-interface">5.5.1. Boundary Conditions at an Interface*</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetic-monopoles">5.6. Magnetic Monopoles*</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-maxwells-equations">5.7. Solving Maxwell’s Equations</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#electromagnetic-waves">5.7.1. Electromagnetic Waves</a></li>
@@ -411,6 +413,7 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drude-model">5.7.3. Drude Model</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electromagnetic-scalar-and-vector-potentials-non-examinable">5.8. Electromagnetic Scalar and Vector Potentials (non-examinable)</a></li>
 </ul>
             </nav>
         </div>
@@ -475,7 +478,7 @@ causing a current to flow.  We can write <span class="math notranslate nohighlig
 <span class="math notranslate nohighlight">\(\mathrm{d} {\bf \ell}\)</span> in the circuit:</p>
 <div class="math notranslate nohighlight">
 \[\mathcal{E} = -\int_{{\bf r}_1}^{{\bf r}_2} {\bf E} \cdot \mathrm{d}{\bf \ell} = \oint_c {\bf E} \cdot \mathrm{d}{\bf \ell}\]</div>
-<p>where the final sign on the integral is given by the convention for clockwise conventional current.  <a class="reference internal" href="faradayslaw.html#magnetinacoil"><span class="std std-numref">Fig. 4.1</span></a> shows that a positive
+<p>where the final sign on the integral is given by the convention for clockwise conventional current.  <a class="reference internal" href="faradayslaw.html#magnetinacoil"><span class="std std-numref">Fig. 4.3</span></a> shows that a positive
 change in <span class="math notranslate nohighlight">\(\Phi_B\)</span> eventually produces current in a negative direction.</p>
 <p>We can rewrite this using Stoke’s theorem:</p>
 <div class="math notranslate nohighlight">
@@ -510,12 +513,47 @@ sourced by additional scalar/vector fields <span class="math notranslate nohighl
 \nabla \times {\bf E} &amp;= -\frac{\partial {\bf B}}{\partial t} \\
 \nabla \times {\bf H} &amp;=  {\bf J}_{free} + \frac{\partial {\bf D}}{\partial t} \end{split}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\rho_{free}\)</span> and <span class="math notranslate nohighlight">\({\bf J}_{free}\)</span> represent charges that move within matter.</p>
+<section id="boundary-conditions-at-an-interface">
+<h3><span class="section-number">5.5.1. </span>Boundary Conditions at an Interface*<a class="headerlink" href="#boundary-conditions-at-an-interface" title="Link to this heading">#</a></h3>
+<p>Since real systems are rarely uniform all the way to infinity, it’s worth asking how <span class="math notranslate nohighlight">\({\bf E},\,{\bf D},\,{\bf B},\,{\bf H}\)</span> behave when we cross a
+boundary between two different media (or between a medium and vacuum). We can find these <b>boundary conditions</b> by shrinking Gauss’s-law
+pillboxes and Ampère/Faraday loops down until they hug the interface.</p>
+<figure class="align-default" id="boundaryconditionsinterface">
+<img alt="../_images/BoundaryConditionsInterface.png" src="../_images/BoundaryConditionsInterface.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 5.1 </span><span class="caption-text"><b>Left</b> — a pillbox shrunk flat across the interface, used to find the normal-component jump conditions on <span class="math notranslate nohighlight">\(\bf D,\,B\)</span>. <b>Right</b> — a loop
+shrunk flat the same way, used to find the tangential-component conditions on <span class="math notranslate nohighlight">\(\bf E,\,H\)</span>.</span><a class="headerlink" href="#boundaryconditionsinterface" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p><strong>Normal components.</strong> Take a thin pillbox straddling the interface, with its flat faces parallel to the surface and its height shrunk to zero.
+Only the flat faces contribute to the flux integral, so Gauss’s law <span class="math notranslate nohighlight">\(\oint {\bf D}\cdot\mathrm{d}{\bf A} = Q_{free,enc}\)</span> gives:</p>
+<div class="math notranslate nohighlight" id="equation-boundarydnormal">
+<span class="eqno">(5.7)<a class="headerlink" href="#equation-boundarydnormal" title="Link to this equation">#</a></span>\[D_{2\perp} - D_{1\perp} = \sigma_{free}\]</div>
+<p>i.e. the normal component of <span class="math notranslate nohighlight">\(\bf D\)</span> jumps by exactly the free surface charge density <span class="math notranslate nohighlight">\(\sigma_{free}\)</span> on the interface. Since <span class="math notranslate nohighlight">\(\nabla\cdot{\bf B}=0\)</span>
+always (Equation <a class="reference internal" href="#equation-divb">(5.2)</a>), the same pillbox argument applied to <span class="math notranslate nohighlight">\(\bf B\)</span> finds no equivalent source term:</p>
+<div class="math notranslate nohighlight" id="equation-boundarybnormal">
+<span class="eqno">(5.8)<a class="headerlink" href="#equation-boundarybnormal" title="Link to this equation">#</a></span>\[B_{2\perp} = B_{1\perp}\]</div>
+<p>— the normal component of <span class="math notranslate nohighlight">\(\bf B\)</span> is always continuous.</p>
+<p><strong>Tangential components.</strong> Now take a thin rectangular loop straddling the interface, with its long sides parallel to the surface and its short
+sides shrunk to zero. Faraday’s law <span class="math notranslate nohighlight">\(\oint {\bf E}\cdot\mathrm{d}{\bf \ell} = -\mathrm{d}\Phi_B/\mathrm{d}t\)</span> has its right-hand side vanish as the
+loop’s enclosed area shrinks to zero, leaving:</p>
+<div class="math notranslate nohighlight" id="equation-boundaryetangential">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-boundaryetangential" title="Link to this equation">#</a></span>\[E_{2\parallel} = E_{1\parallel}\]</div>
+<p>— the tangential component of <span class="math notranslate nohighlight">\(\bf E\)</span> is always continuous. Applying the same shrinking-loop argument to Ampère’s law <span class="math notranslate nohighlight">\(\oint {\bf H}\cdot 
+\mathrm{d}{\bf \ell} = I_{free,enc}\)</span>, the displacement-current term vanishes with the area but a free <em>surface</em> current density <span class="math notranslate nohighlight">\(K_{free}\)</span>
+can still contribute to <span class="math notranslate nohighlight">\(I_{enc}\)</span> even in the limit:</p>
+<div class="math notranslate nohighlight" id="equation-boundaryhtangential">
+<span class="eqno">(5.10)<a class="headerlink" href="#equation-boundaryhtangential" title="Link to this equation">#</a></span>\[H_{2\parallel} - H_{1\parallel} = K_{free}\]</div>
+<p><strong>A familiar special case.</strong> Inside a conductor in electrostatic equilibrium we already found <span class="math notranslate nohighlight">\({\bf E}=0\)</span> (recall the Conductors section from the
+first chapter). Equation <a class="reference internal" href="#equation-boundaryetangential">(5.9)</a> then tells us the tangential field just outside the conductor’s surface must vanish too — the
+electric field at a conductor’s surface is always purely normal to it, exactly as the field lines were drawn in that earlier figure.</p>
+</section>
 </section>
 <section id="magnetic-monopoles">
 <h2><span class="section-number">5.6. </span>Magnetic Monopoles*<a class="headerlink" href="#magnetic-monopoles" title="Link to this heading">#</a></h2>
 <p>If magnetic monopoles were found to exist, then we could add the additional terms to Maxwell’s equations that would need to be present:</p>
 <div class="math notranslate nohighlight" id="equation-maxwellseqnsbmonopole">
-<span class="eqno">(5.7)<a class="headerlink" href="#equation-maxwellseqnsbmonopole" title="Link to this equation">#</a></span>\[\begin{split}\nabla\cdot {\bf E} &amp;= \frac{1}{\epsilon_0}\,\rho_E  \\
+<span class="eqno">(5.11)<a class="headerlink" href="#equation-maxwellseqnsbmonopole" title="Link to this equation">#</a></span>\[\begin{split}\nabla\cdot {\bf E} &amp;= \frac{1}{\epsilon_0}\,\rho_E  \\
 \nabla \cdot {\bf B} &amp;= \mu_0 \,\rho_B  \\
 \nabla \times {\bf E} &amp;= - {\bf J}_B -\frac{\partial {\bf B}}{\partial t}  \\
 \nabla \times {\bf B} &amp;= \mu_0 {\bf J}_E + \mu_0\epsilon_0\frac{\partial {\bf E}}{\partial t}\end{split}\]</div>
@@ -551,25 +589,25 @@ substitute in Equation <a class="reference internal" href="#equation-curlb">(5.3
 \[\nabla (\nabla \cdot {\bf E}) - \nabla^2 {\bf E} = -\mu_0\frac{\partial\, {\bf J}}{\partial t} - \mu_0\epsilon_0 \frac{\partial^2\, {\bf E}}{\partial t^2}\]</div>
 <p>If we then assume vacuum conditions, with no charges <span class="math notranslate nohighlight">\(\rho = 0\)</span> or currents <span class="math notranslate nohighlight">\({\bf J} = (0,0,0)\)</span> present, then <span class="math notranslate nohighlight">\(\nabla \cdot {\bf E} = 0\)</span> and this equation becomes</p>
 <div class="math notranslate nohighlight" id="equation-emwaveeqn">
-<span class="eqno">(5.8)<a class="headerlink" href="#equation-emwaveeqn" title="Link to this equation">#</a></span>\[\nabla^2 {\bf E} = \mu_0\epsilon_0 \frac{\partial^2\, {\bf E}}{\partial t^2} \]</div>
+<span class="eqno">(5.12)<a class="headerlink" href="#equation-emwaveeqn" title="Link to this equation">#</a></span>\[\nabla^2 {\bf E} = \mu_0\epsilon_0 \frac{\partial^2\, {\bf E}}{\partial t^2} \]</div>
 <p>which is a wave equation!  Recall the general 3D wave equation for a disturbance <span class="math notranslate nohighlight">\(\psi\)</span> travelling at speed <span class="math notranslate nohighlight">\(v\)</span>:</p>
 <div class="math notranslate nohighlight" id="equation-generalwaveeqn3d">
-<span class="eqno">(5.9)<a class="headerlink" href="#equation-generalwaveeqn3d" title="Link to this equation">#</a></span>\[\nabla^2 \psi = \frac{1}{v^2}\frac{\partial^2 \psi}{\partial t^2}\]</div>
-<p>Comparing Equation <a class="reference internal" href="#equation-emwaveeqn">(5.8)</a> with this general form, we can associate:</p>
+<span class="eqno">(5.13)<a class="headerlink" href="#equation-generalwaveeqn3d" title="Link to this equation">#</a></span>\[\nabla^2 \psi = \frac{1}{v^2}\frac{\partial^2 \psi}{\partial t^2}\]</div>
+<p>Comparing Equation <a class="reference internal" href="#equation-emwaveeqn">(5.12)</a> with this general form, we can associate:</p>
 <div class="math notranslate nohighlight" id="equation-speedoflight">
-<span class="eqno">(5.10)<a class="headerlink" href="#equation-speedoflight" title="Link to this equation">#</a></span>\[c = \frac{1}{\sqrt{\mu_0\epsilon_0}} \]</div>
+<span class="eqno">(5.14)<a class="headerlink" href="#equation-speedoflight" title="Link to this equation">#</a></span>\[c = \frac{1}{\sqrt{\mu_0\epsilon_0}} \]</div>
 <p>and we can also find wave solutions for <span class="math notranslate nohighlight">\(\bf B\)</span>, with the same constant wave speed <span class="math notranslate nohighlight">\(c\)</span>.  Einstein was led (in part) to his celebrated Special Theory of Relativity by
 noticing that the speed of light <span class="math notranslate nohighlight">\(c\)</span> is related to two vacuum parameters that are thought to be constant.</p>
-<p>If we solve for <span class="math notranslate nohighlight">\(\bf E,\ B\)</span> from Equation <a class="reference internal" href="#equation-emwaveeqn">(5.8)</a>, these produce:</p>
+<p>If we solve for <span class="math notranslate nohighlight">\(\bf E,\ B\)</span> from Equation <a class="reference internal" href="#equation-emwaveeqn">(5.12)</a>, these produce:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}{\bf E} &amp;= {\bf E_0}\,\exp(i({\bf k}\cdot {\bf x} - \omega t))\\
 {\bf B} &amp;= {\bf B_0}\,\exp(i({\bf k}\cdot {\bf x} - \omega t))\end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(\bf E_0,\, B_0\)</span> are the polarization vectors of the electric and magnetic field, <a class="reference internal" href="#emplanewaves"><span class="std std-numref">Fig. 5.1</span></a> shows some different choices of <span class="math notranslate nohighlight">\(\bf E_0,\, B_0\)</span> for plane
+<p>where <span class="math notranslate nohighlight">\(\bf E_0,\, B_0\)</span> are the polarization vectors of the electric and magnetic field, <a class="reference internal" href="#emplanewaves"><span class="std std-numref">Fig. 5.2</span></a> shows some different choices of <span class="math notranslate nohighlight">\(\bf E_0,\, B_0\)</span> for plane
 polarised and circularly polarised waves.</p>
 <figure class="align-default" id="emplanewaves">
 <img alt="../_images/EMWaves1.png" src="../_images/EMWaves1.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.1 </span><span class="caption-text"><b> Left Pane </b> - Depiction of electric and magnetic plane waves,
+<p><span class="caption-number">Fig. 5.2 </span><span class="caption-text"><b> Left Pane </b> - Depiction of electric and magnetic plane waves,
 <b> Right Pane </b> - Depiction of electric and magnetic circularly polarised waves.</span><a class="headerlink" href="#emplanewaves" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
@@ -578,11 +616,11 @@ polarised and circularly polarised waves.</p>
 <h3><span class="section-number">5.7.2. </span>Polarisation of Waves<a class="headerlink" href="#polarisation-of-waves" title="Link to this heading">#</a></h3>
 <p>Plugging in wave solutions into Maxwell’s equations in vacuum:</p>
 <div class="math notranslate nohighlight" id="equation-kebperp">
-<span class="eqno">(5.11)<a class="headerlink" href="#equation-kebperp" title="Link to this equation">#</a></span>\[\begin{split}\nabla \cdot {\bf E} &amp;= \,0 \Longrightarrow {\bf k} \cdot {\bf E}_0 = 0 \\
+<span class="eqno">(5.15)<a class="headerlink" href="#equation-kebperp" title="Link to this equation">#</a></span>\[\begin{split}\nabla \cdot {\bf E} &amp;= \,0 \Longrightarrow {\bf k} \cdot {\bf E}_0 = 0 \\
 \nabla \cdot {\bf B} &amp;= \,0 \Longrightarrow {\bf k} \cdot {\bf B}_0 = 0 \\
 \nabla \times {\bf E} &amp;= \,-\frac{\partial {\bf B}}{\partial t} \Longrightarrow {\bf k} \times {\bf E}_0 = \omega\, {\bf B}_0 \end{split}\]</div>
 <p>These first two equations means <span class="math notranslate nohighlight">\(\bf k \perp E\)</span> and <span class="math notranslate nohighlight">\(\bf k \perp  B\)</span> and the third that <span class="math notranslate nohighlight">\(\bf B \perp (k,\, E)\)</span> implying <span class="math notranslate nohighlight">\(\bf E \perp B\)</span>.</p>
-<p>Therefore once we pick a direction of oscillation for <span class="math notranslate nohighlight">\(\bf E\)</span>, then <span class="math notranslate nohighlight">\(\bf B\)</span> is also set (and vice-versa).  Choosing to orientate along the <span class="math notranslate nohighlight">\(z\)</span> axis, Equation <a class="reference internal" href="#equation-kebperp">(5.11)</a>
+<p>Therefore once we pick a direction of oscillation for <span class="math notranslate nohighlight">\(\bf E\)</span>, then <span class="math notranslate nohighlight">\(\bf B\)</span> is also set (and vice-versa).  Choosing to orientate along the <span class="math notranslate nohighlight">\(z\)</span> axis, Equation <a class="reference internal" href="#equation-kebperp">(5.15)</a>
 implies in general:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}{\bf k} = \begin{bmatrix}
@@ -599,7 +637,7 @@ implies in general:</p>
 <p>For plane polarised solutions, we must pick one of <span class="math notranslate nohighlight">\(E_x,\,E_y\)</span> to be zero, such that the oscillations are only in <em>one</em> dimension and clearly the wave propagates
 in a perpendicular <span class="math notranslate nohighlight">\(z\)</span> dimension.  So lets pick <span class="math notranslate nohighlight">\(E_y = 0\)</span>, which results in:</p>
 <div class="math notranslate nohighlight" id="equation-planewavesolns">
-<span class="eqno">(5.12)<a class="headerlink" href="#equation-planewavesolns" title="Link to this equation">#</a></span>\[\begin{split}{\bf E}_0 = 
+<span class="eqno">(5.16)<a class="headerlink" href="#equation-planewavesolns" title="Link to this equation">#</a></span>\[\begin{split}{\bf E}_0 = 
 \begin{bmatrix}
  E_x \\
  0 \\
@@ -628,11 +666,11 @@ a variable - the resistance of a conductor can change depending on the length or
 resistances is through the resistivity <span class="math notranslate nohighlight">\(\rho\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\rho = R\frac{A}{\ell}\]</div>
-<p>where <span class="math notranslate nohighlight">\(R\)</span> is the electrical resistance, <span class="math notranslate nohighlight">\(\ell\)</span>  is the length of the conductor and <span class="math notranslate nohighlight">\(A\)</span> is the cross-sectional area of the conductor, as depicted in <a class="reference internal" href="#resistivity"><span class="std std-numref">Fig. 5.2</span></a>.</p>
+<p>where <span class="math notranslate nohighlight">\(R\)</span> is the electrical resistance, <span class="math notranslate nohighlight">\(\ell\)</span>  is the length of the conductor and <span class="math notranslate nohighlight">\(A\)</span> is the cross-sectional area of the conductor, as depicted in <a class="reference internal" href="#resistivity"><span class="std std-numref">Fig. 5.3</span></a>.</p>
 <figure class="align-default" id="resistivity">
 <img alt="../_images/Resistivity_geometry.png" src="../_images/Resistivity_geometry.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.2 </span><span class="caption-text">A schematic of the geometry of some resistive material between some electrical contacts on both ends.</span><a class="headerlink" href="#resistivity" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5.3 </span><span class="caption-text">A schematic of the geometry of some resistive material between some electrical contacts on both ends.</span><a class="headerlink" href="#resistivity" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Thus we can rewrite Ohm’s law as:</p>
@@ -655,9 +693,78 @@ conductors.</p>
 <div class="math notranslate nohighlight">
 \[\epsilon_r(\omega) = \frac{\epsilon(\omega)}{\epsilon_0} = \underbrace{1}_{vacuum\, part} + \underbrace{i \frac{\sigma}{\epsilon_0\omega}}_{dispersion\,part} \]</div>
 <p>If we calculate the energy of waves travelling through this media, the dispersion part corresponds to the energy losses of the electromagnetic field.</p>
-<p>Maxwell’s equations can also be rewritten in terms of a scalar and vector potential <span class="math notranslate nohighlight">\(\phi,\,{\bf A}\)</span> - a different, and often more powerful, way to view
-the same physics, which we take up in its own chapter next.</p>
+<p>Maxwell’s equations can also be rewritten in terms of a scalar and vector potential <span class="math notranslate nohighlight">\(\phi,\,{\bf A}\)</span> - a different, and often more powerful, way to view the same physics.</p>
 </section>
+</section>
+<section id="electromagnetic-scalar-and-vector-potentials-non-examinable">
+<h2><span class="section-number">5.8. </span>Electromagnetic Scalar and Vector Potentials (non-examinable)<a class="headerlink" href="#electromagnetic-scalar-and-vector-potentials-non-examinable" title="Link to this heading">#</a></h2>
+<p>There is a different way to view these equations of electromagnetism, using the rules of vector calculus. Lets begin simply by expressing the
+electric field <span class="math notranslate nohighlight">\({\bf E}\)</span> in terms of a potential:</p>
+<div class="math notranslate nohighlight" id="equation-electricpotential1">
+<span class="eqno">(5.17)<a class="headerlink" href="#equation-electricpotential1" title="Link to this equation">#</a></span>\[{\bf E} = -\nabla \phi\]</div>
+<p>where <span class="math notranslate nohighlight">\(\phi = \phi(x,\,y,\,z)\)</span> is the scalar electric potential.  Gauss’s law <span class="math notranslate nohighlight">\(\nabla\cdot {\bf E} = \rho/\epsilon_0\)</span> means this now forms a Poisson equation:</p>
+<div class="math notranslate nohighlight">
+\[\nabla^2\phi = -\frac{\rho}{\epsilon_0}\]</div>
+<p>However the issue with Equation <a class="reference internal" href="#equation-electricpotential1">(5.17)</a> is that it lacks any time dependence, which to solve Faraday’s law
+<span class="math notranslate nohighlight">\(\nabla \times {\bf E} = -\partial {\bf B}/\partial t\)</span> can cause issues:</p>
+<div class="math notranslate nohighlight">
+\[\nabla \times {\bf E} = -\nabla \times \nabla \phi = 0 \]</div>
+<p>where this result stems simply from vector calculus identities.  Therefore in order to solve problems with time dependence, we must add a vector potential <span class="math notranslate nohighlight">\({\bf A}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[{\bf E} = -\nabla \phi - \frac{\partial {\bf A}}{\partial t}\]</div>
+<p>Substituting this into Faraday’s law now results in:</p>
+<div class="math notranslate nohighlight">
+\[\nabla \times {\bf E} = -\nabla \times \nabla \phi - \nabla \times \frac{\partial {\bf A}}{\partial t} = 
+0 - \frac{\partial}{\partial t}\left(\nabla \times {\bf A}\right) = - \frac{\partial {\bf B}}{\partial t}\]</div>
+<p>which neatly suggests that:</p>
+<div class="math notranslate nohighlight">
+\[{\bf B} = \nabla \times {\bf A}\]</div>
+<p>which again through vector calculus identities satisfies <span class="math notranslate nohighlight">\(\nabla \cdot {\bf B} = 0\)</span>.  If we re-examine Gauss’s and Ampère’s laws in light of these additions we find:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \cdot {\bf E} &amp;= \,-\frac{\partial}{\partial t}\left( \nabla \cdot {\bf A}\right) - \nabla^2\phi = \frac{\rho}{\epsilon_0}\\
+\nabla \times {\bf B} &amp;=\, \nabla \times \left( \nabla \times {\bf A} \right) = \mu_0 {\bf J} + \mu_0 \epsilon_0 \frac{\partial {\bf E}}{\partial t} \\ 
+&amp;= \,\mu_0 {\bf J} - \mu_0 \epsilon_0 \frac{\partial}{\partial t} \nabla \phi - \mu_0 \epsilon_0 \frac{\partial^2 {\bf A}}{\partial t^2}\end{split}\]</div>
+<p>which we can rearrange, collect together terms and use vector identities to find a modified wave equation:</p>
+<div class="math notranslate nohighlight">
+\[\frac{1}{c^2}\frac{\partial^2 {\bf A}}{\partial t^2} = 
+\nabla^2 {\bf A} - \nabla \left(\nabla \cdot {\bf A} + \frac{1}{c^2}\frac{\partial \phi}{\partial t} \right) + \mu_0 {\bf J}\]</div>
+<p>These two sets of equations are non-trivial to solve for <span class="math notranslate nohighlight">\(\phi\)</span> and <span class="math notranslate nohighlight">\({\bf A}\)</span>. There are however a number of symmetries in this system of equations,
+one is that we can shift the parameters <span class="math notranslate nohighlight">\(\phi,\,{\bf A}\)</span> by functions of space and time and see what equations these should satisfy:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{\bf A} &amp;\rightarrow\, {\bf A} + \alpha({\bf x},\,t) \\
+\phi &amp;\rightarrow\, \phi + f({\bf x},\,t)\end{split}\]</div>
+<p>where <span class="math notranslate nohighlight">\(f\)</span> is a scalar shift and <span class="math notranslate nohighlight">\(\alpha\)</span> is a vector shift.  If these shifts are to be symmetries of the electromagnetic equations,
+then they should NOT change the electric and magnetic fields overall, which means that:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{\bf E} &amp;\rightarrow -\frac{\partial}{\partial t}\left( {\bf A} + \alpha\right) - \nabla(\phi + f) = {\bf E} - \frac{\partial \alpha}{\partial t} - \nabla f \\
+{\bf B} &amp;\rightarrow \nabla \times \left( {\bf A} + \alpha\right) = \nabla \times {\bf A} + \nabla \times \alpha = {\bf B} + \nabla \times \alpha \end{split}\]</div>
+<p>and hence for unchanged fields, we must simultaneously satisfy:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\nabla \times \alpha &amp;=\, 0 \\
+\frac{\partial \alpha}{\partial t} + \nabla f &amp;=\, 0\end{split}\]</div>
+<p>Given that we can write a vector field with vanishing curl as a gradient of a scalar,</p>
+<div class="math notranslate nohighlight">
+\[\alpha = \nabla \lambda\]</div>
+<p>this means our second condition has the form</p>
+<div class="math notranslate nohighlight">
+\[\nabla f = -\frac{\partial \alpha}{\partial t} = -\nabla \left(\frac{\partial \lambda}{\partial t} \right)\]</div>
+<p>which we can rewrite our initial transformations in terms of</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}{\bf A} &amp;\rightarrow\, {\bf A} + \nabla \lambda\\
+\phi &amp;\rightarrow\, \phi - \frac{\partial \lambda}{\partial t}\end{split}\]</div>
+<p>Despite these transformations leaving <span class="math notranslate nohighlight">\({\bf E},\,{\bf B}\)</span> unchanged, the equations for Gauss’s and Ampère’s laws are not invariant, since <span class="math notranslate nohighlight">\(\nabla \cdot {\bf A}\)</span>
+is still unconstrained.  Thus we can use different choices of <span class="math notranslate nohighlight">\(\phi\)</span> and <span class="math notranslate nohighlight">\({\bf A}\)</span> here to simplify solving these.  These different choices are known as
+<b>Gauge Choices</b>.</p>
+<p>Two choices are particularly common. The <b>Lorenz gauge</b> imposes:</p>
+<div class="math notranslate nohighlight">
+\[\nabla \cdot {\bf A} + \frac{1}{c^2}\frac{\partial \phi}{\partial t} = 0\]</div>
+<p>which is exactly the combination needed to turn the modified wave equation above (and its scalar counterpart) into two clean, decoupled wave
+equations — one for <span class="math notranslate nohighlight">\(\bf A\)</span>, one for <span class="math notranslate nohighlight">\(\phi\)</span> — each sourced only by <span class="math notranslate nohighlight">\({\bf J}\)</span> or <span class="math notranslate nohighlight">\(\rho\)</span> respectively. The <b>Coulomb gauge</b>, <span class="math notranslate nohighlight">\(\nabla\cdot{\bf A}=0\)</span>,
+is often more convenient in problems with no time dependence, since it reduces Gauss’s law back to the familiar Poisson equation for <span class="math notranslate nohighlight">\(\phi\)</span> alone.</p>
+<p>Writing electromagnetism this way opens the door to genuinely quantum effects with no classical analogue - the clearest example is the
+Aharonov-Bohm (AB) effect, in which the potentials <span class="math notranslate nohighlight">\(\phi,\,{\bf A}\)</span> produce a measurable physical effect (a phase shift in a charged particle’s
+wavefunction) even in a region where <span class="math notranslate nohighlight">\({\bf E}\)</span> and <span class="math notranslate nohighlight">\({\bf B}\)</span> are both exactly zero.  For more information on the AB effect, check out
+<a class="reference external" href="https://www.damtp.cam.ac.uk/user/tong/qhe/qhe.pdf">these DAMTP notes</a>.</p>
 </section>
 </section>
 
@@ -729,7 +836,10 @@ the same physics, which we take up in its own chapter next.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#amperes-law-in-differential-form">5.2. Ampère’s Law in Differential Form</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#faradays-law-in-differential-form">5.3. Faraday’s Law in Differential Form</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maxwells-equations-in-vacuum">5.4. Maxwell’s Equations in Vacuum</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maxwells-equations-in-matter">5.5. Maxwell’s Equations in Matter*</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maxwells-equations-in-matter">5.5. Maxwell’s Equations in Matter*</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boundary-conditions-at-an-interface">5.5.1. Boundary Conditions at an Interface*</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#magnetic-monopoles">5.6. Magnetic Monopoles*</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#solving-maxwells-equations">5.7. Solving Maxwell’s Equations</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#electromagnetic-waves">5.7.1. Electromagnetic Waves</a></li>
@@ -737,6 +847,7 @@ the same physics, which we take up in its own chapter next.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#drude-model">5.7.3. Drude Model</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electromagnetic-scalar-and-vector-potentials-non-examinable">5.8. Electromagnetic Scalar and Vector Potentials (non-examinable)</a></li>
 </ul>
   </nav></div>
 

@@ -195,15 +195,14 @@
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">4. Faraday’s Law</a></li>
 <li class="toctree-l1"><a class="reference internal" href="maxwellsequations.html">5. Maxwell’s Equations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="EMenergy.html">6. Energy in an Electromagnetic Field</a></li>
-<li class="toctree-l1"><a class="reference internal" href="EMpotentials.html">7. Electromagnetic Scalar and Vector Potentials (non-examinable)</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Classical Mechanics</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/particledynamics.html">8. Particle Dynamics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/newtonslaws.html">9. Newton’s Laws of Motion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/oscillations.html">10. Oscillations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/gravity.html">11. Gravitation and Central Forces</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/systemsofparticles.html">12. Dynamics of Systems of Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/particledynamics.html">7. Particle Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/newtonslaws.html">8. Newton’s Laws of Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/oscillations.html">9. Oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/gravity.html">10. Gravitation and Central Forces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/systemsofparticles.html">11. Dynamics of Systems of Particles</a></li>
 </ul>
 
     </div>
@@ -404,7 +403,15 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electric-generators">4.2. Electric Generators</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electrical-transformers">4.3. Electrical Transformers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inductance">4.3. Inductance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#self-inductance">4.3.1. Self-Inductance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mutual-inductance">4.3.2. Mutual Inductance</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electrical-transformers">4.4. Electrical Transformers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#self-and-mutual-inductance-of-the-transformer">4.4.1. Self and Mutual Inductance of the Transformer</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -437,6 +444,13 @@ magnetic field, where we already know how to find the force on a charge - the Lo
 <div class="math notranslate nohighlight">
 \[\mathcal{E} = BLv.\]</div>
 <p>Now place the moving rod into a rectangular circuit so that the area enclosed by the loop changes with time.</p>
+<figure class="align-default" id="motionalemfrod">
+<img alt="../_images/MotionalEMFRod.png" src="../_images/MotionalEMFRod.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 4.1 </span><span class="caption-text"><b>Left</b> — the isolated rod: the magnetic force separates charge until the internal field <span class="math notranslate nohighlight">\(E=vB\)</span> balances it. <b>Right</b> — the same rod
+closing a rectangular circuit, sweeping out area <span class="math notranslate nohighlight">\(A(t)=Lx(t)\)</span> as it moves.</span><a class="headerlink" href="#motionalemfrod" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 <p>If the rod moves a distance <span class="math notranslate nohighlight">\(x(t)\)</span>,</p>
 <div class="math notranslate nohighlight">
 \[A(t) = Lx(t).\]</div>
@@ -465,6 +479,13 @@ feel a genuine magnetic force <span class="math notranslate nohighlight">\(q({\b
 <li><p>In the <strong>rest frame of the conductor</strong>, however, the charges start out at rest - yet a current is still induced.  There is no charge velocity for
 the magnetic force to act on, so something else must be pushing the charges around the loop.</p></li>
 </ul>
+<figure class="align-default" id="twoframeargument">
+<img alt="../_images/TwoFrameArgument.png" src="../_images/TwoFrameArgument.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 4.2 </span><span class="caption-text">The same relative motion, viewed in each frame: in the magnet’s frame the induced current comes from a genuine <span class="math notranslate nohighlight">\(q\mathbf{v}\times\mathbf{B}\)</span> force
+on the loop’s moving charges; in the loop’s frame the same current comes from an induced <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> field circulating around the (stationary) loop.</span><a class="headerlink" href="#twoframeargument" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 <p>In this second frame, the effect of the moving magnet is described as an <strong>induced electric field</strong> circulating around the loop.  This is the deeper
 content of Faraday’s law:</p>
 <blockquote>
@@ -495,16 +516,16 @@ is increasing, or a field reinforcing <span class="math notranslate nohighlight"
 <li><p>Use the right hand rule (curl the fingers of the right hand in the direction of current flow; the thumb then gives the direction of the field it
 creates, exactly as in Ampère’s law) to read off the current direction from the field direction found in step 2.</p></li>
 </ol>
-<p>As an example, if we push a permanent magnet’s north pole into a coil of wire, as shown in <a class="reference internal" href="#magnetinacoil"><span class="std std-numref">Fig. 4.1</span></a>, the flux through the coil
+<p>As an example, if we push a permanent magnet’s north pole into a coil of wire, as shown in <a class="reference internal" href="#magnetinacoil"><span class="std std-numref">Fig. 4.3</span></a>, the flux through the coil
 <em>increases</em> in the direction of the magnet’s field.  By step 2, the induced current must create a field that opposes this increase - one pointing
 back out of the coil, towards the approaching magnet.  By step 3 (the right hand rule), this fixes the direction of the induced current: the coil
 behaves, momentarily, like a magnet with its north pole facing the approaching magnet, and so it repels it.  Withdrawing the magnet reverses the
 argument: the flux now <em>decreases</em>, so the induced current reverses direction to try to maintain it, and the coil’s effective north pole now faces to
-attract the departing magnet instead.  Both cases are shown in <a class="reference internal" href="#magnetinacoil"><span class="std std-numref">Fig. 4.1</span></a>.</p>
+attract the departing magnet instead.  Both cases are shown in <a class="reference internal" href="#magnetinacoil"><span class="std std-numref">Fig. 4.3</span></a>.</p>
 <figure class="align-default" id="magnetinacoil">
 <img alt="../_images/MagnetInACoil1.png" src="../_images/MagnetInACoil1.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 4.1 </span><span class="caption-text">Direction of induced EMF from a moving magnetic into a coil, <b> Left</b> - North pole moving into coil, <b> Right </b> - North pole moving out of coil.</span><a class="headerlink" href="#magnetinacoil" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 4.3 </span><span class="caption-text">Direction of induced EMF from a moving magnetic into a coil, <b> Left</b> - North pole moving into coil, <b> Right </b> - North pole moving out of coil.</span><a class="headerlink" href="#magnetinacoil" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <section id="eddy-currents">
@@ -534,6 +555,13 @@ below when discussing transformers.</p>
 <p>Consider a rectangular coil of <span class="math notranslate nohighlight">\(N\)</span> turns and area <span class="math notranslate nohighlight">\(A\)</span>, rotating with constant angular velocity <span class="math notranslate nohighlight">\(\omega\)</span> about an axis perpendicular to a uniform
 magnetic field <span class="math notranslate nohighlight">\({\bf B}\)</span>.  If <span class="math notranslate nohighlight">\(\theta(t) = \omega t\)</span> is the angle between the coil’s area normal <span class="math notranslate nohighlight">\(\hat{\bf n}\)</span> and <span class="math notranslate nohighlight">\({\bf B}\)</span>, the flux through the
 coil is:</p>
+<figure class="align-default" id="electricgenerator">
+<img alt="../_images/ElectricGenerator.png" src="../_images/ElectricGenerator.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 4.4 </span><span class="caption-text">A coil of area <span class="math notranslate nohighlight">\(A\)</span> rotating at angular velocity <span class="math notranslate nohighlight">\(\omega\)</span> in a uniform field <span class="math notranslate nohighlight">\(\bf B\)</span>; the angle <span class="math notranslate nohighlight">\(\theta=\omega t\)</span> between the normal <span class="math notranslate nohighlight">\(\hat n\)</span> and
+<span class="math notranslate nohighlight">\(\bf B\)</span> sets the instantaneous flux through the coil.</span><a class="headerlink" href="#electricgenerator" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 <div class="math notranslate nohighlight">
 \[\Phi_B(t) = N\,B\,A\,\cos(\omega t)\]</div>
 <p>Applying Faraday’s law:</p>
@@ -550,14 +578,47 @@ turbine.</p></li>
 electrical contacts (brushes) to extract high currents from a spinning part - but the physics, and Equation <a class="reference internal" href="#equation-generatoremf">(4.2)</a>, are identical either
 way, by exactly the same change-of-frame argument we made earlier for the moving magnet.</p>
 </section>
+<section id="inductance">
+<h2><span class="section-number">4.3. </span>Inductance<a class="headerlink" href="#inductance" title="Link to this heading">#</a></h2>
+<p>Before we look at transformers — which rely on two <em>coupled</em> coils — it’s worth pausing on what Faraday’s law says about a single coil,
+and then about a pair of coils more generally.</p>
+<section id="self-inductance">
+<h3><span class="section-number">4.3.1. </span>Self-Inductance<a class="headerlink" href="#self-inductance" title="Link to this heading">#</a></h3>
+<p>Consider a single coil of wire — a solenoid, say — carrying a current <span class="math notranslate nohighlight">\(I\)</span>. That current produces its own magnetic flux <span class="math notranslate nohighlight">\(\Phi_B\)</span> threading the
+coil’s own turns. Provided the coil sits in a linear medium (no ferromagnetic saturation), <span class="math notranslate nohighlight">\(\Phi_B \propto I\)</span>, so the ratio is a fixed property of
+the coil’s geometry alone — its <b>self-inductance</b>:</p>
+<div class="math notranslate nohighlight" id="equation-selfinductancedef">
+<span class="eqno">(4.3)<a class="headerlink" href="#equation-selfinductancedef" title="Link to this equation">#</a></span>\[L \equiv \frac{N\,\Phi_B}{I}\]</div>
+<p>If <span class="math notranslate nohighlight">\(I\)</span> changes, Faraday’s law tells us this induces a “back-emf” opposing the change (consistent with Lenz’s law above):</p>
+<div class="math notranslate nohighlight" id="equation-selfinductanceemf">
+<span class="eqno">(4.4)<a class="headerlink" href="#equation-selfinductanceemf" title="Link to this equation">#</a></span>\[\mathcal{E} = -N\,\frac{\mathrm{d}\Phi_B}{\mathrm{d}t} = -L\,\frac{\mathrm{d}I}{\mathrm{d}t}\]</div>
+<p>This is exactly the physics behind the energy cost of “pumping up” a current in a coil, which we return to in the Energy chapter.</p>
+</section>
+<section id="mutual-inductance">
+<h3><span class="section-number">4.3.2. </span>Mutual Inductance<a class="headerlink" href="#mutual-inductance" title="Link to this heading">#</a></h3>
+<p>Now suppose we have <em>two</em> coils, arranged so that a current <span class="math notranslate nohighlight">\(I_1\)</span> in coil 1 produces some flux <span class="math notranslate nohighlight">\(\Phi_{21}\)</span> that also threads coil 2 (as it
+does for the two windings of a transformer, sharing an iron core). By exactly the same logic as above, we define the <b>mutual inductance</b>:</p>
+<div class="math notranslate nohighlight" id="equation-mutualinductancedef">
+<span class="eqno">(4.5)<a class="headerlink" href="#equation-mutualinductancedef" title="Link to this equation">#</a></span>\[M \equiv \frac{N_2\,\Phi_{21}}{I_1}, \qquad \mathcal{E}_2 = -M\,\frac{\mathrm{d}I_1}{\mathrm{d}t}\]</div>
+<p>i.e. a changing current in coil 1 induces an emf in coil 2, with <span class="math notranslate nohighlight">\(M\)</span> again a purely geometric quantity depending on how the two coils are arranged
+relative to one another.</p>
+<figure class="align-default" id="mutualinductancecoils">
+<img alt="../_images/MutualInductanceCoils.png" src="../_images/MutualInductanceCoils.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 4.5 </span><span class="caption-text">Two coils sharing a common flux path: coil 1’s own flux <span class="math notranslate nohighlight">\(\Phi_B\)</span> gives its self-inductance <span class="math notranslate nohighlight">\(L_1\)</span>, while the fraction <span class="math notranslate nohighlight">\(\Phi_{21}\)</span> that also threads
+coil 2 defines the mutual inductance <span class="math notranslate nohighlight">\(M\)</span> between them.</span><a class="headerlink" href="#mutualinductancecoils" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
 <section id="electrical-transformers">
-<h2><span class="section-number">4.3. </span>Electrical Transformers<a class="headerlink" href="#electrical-transformers" title="Link to this heading">#</a></h2>
-<p>We can apply Faraday’s law to investigate the flow of magnetic fields and EMF’s in a transformer, as depicted in <a class="reference internal" href="#transformer"><span class="std std-numref">Fig. 4.2</span></a>, where an initial
+<h2><span class="section-number">4.4. </span>Electrical Transformers<a class="headerlink" href="#electrical-transformers" title="Link to this heading">#</a></h2>
+<p>We can apply Faraday’s law to investigate the flow of magnetic fields and EMF’s in a transformer, as depicted in <a class="reference internal" href="#transformer"><span class="std std-numref">Fig. 4.6</span></a>, where an initial
 voltage <span class="math notranslate nohighlight">\(V_p\)</span> - of exactly the sinusoidal form produced by a generator, Equation <a class="reference internal" href="#equation-generatoremf">(4.2)</a> - typically pushes an initially large current <span class="math notranslate nohighlight">\(I_p\)</span> in the primary circuit and through the primary coil.</p>
 <figure class="align-default" id="transformer">
 <img alt="../_images/Transformer.png" src="../_images/Transformer.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 4.2 </span><span class="caption-text">Flow of magnetic flux in a transformer - we denote the left hand coil the Primary and right hand coil the Secondary, each carries a current <span class="math notranslate nohighlight">\(I_{p,s}\)</span> and EMF <span class="math notranslate nohighlight">\(V_{p,s}\)</span>.</span><a class="headerlink" href="#transformer" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 4.6 </span><span class="caption-text">Flow of magnetic flux in a transformer - we denote the left hand coil the Primary and right hand coil the Secondary, each carries a current <span class="math notranslate nohighlight">\(I_{p,s}\)</span> and EMF <span class="math notranslate nohighlight">\(V_{p,s}\)</span>.</span><a class="headerlink" href="#transformer" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The alternating voltage in the primary circuit, say:</p>
@@ -582,6 +643,20 @@ V_s &amp;=\, -N_s\,\frac{\mathrm{d}\Phi_B(t)}{\mathrm{d} t}\end{split}\]</div>
 <div class="math notranslate nohighlight">
 \[\begin{split}N_p &lt; N_s &amp;\Rightarrow\, a &lt; 1\,\, \textrm{step up}\\
 N_p &gt; N_s &amp;\Rightarrow\, a &gt; 1\,\, \textrm{step down}\end{split}\]</div>
+<section id="self-and-mutual-inductance-of-the-transformer">
+<h3><span class="section-number">4.4.1. </span>Self and Mutual Inductance of the Transformer<a class="headerlink" href="#self-and-mutual-inductance-of-the-transformer" title="Link to this heading">#</a></h3>
+<p>Since (ignoring losses) all of the flux produced by the primary coil also threads the secondary, we can relate the mutual inductance <span class="math notranslate nohighlight">\(M\)</span> directly
+to the primary’s self-inductance <span class="math notranslate nohighlight">\(L_p = N_p\Phi_B/I_p\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[M = \frac{N_s\,\Phi_B}{I_p} = \frac{N_s}{N_p}\,L_p\]</div>
+<p>Running the same argument the other way round (a current in the secondary inducing an emf in the primary) gives <span class="math notranslate nohighlight">\(M = (N_p/N_s)\,L_s\)</span> as well;
+setting these equal recovers <span class="math notranslate nohighlight">\(L_p/L_s = (N_p/N_s)^2\)</span> — consistent with the turns-ratio result above — and combining the two expressions for <span class="math notranslate nohighlight">\(M\)</span>
+gives a strikingly simple result for an ideally-coupled transformer like ours, where every field line from one coil threads the other:</p>
+<div class="math notranslate nohighlight">
+\[M^2 = L_p\,L_s\]</div>
+<p>More generally, for two coils that are not perfectly linked (some flux “leaks” and misses the other coil), one defines a <b>coupling coefficient</b>
+<span class="math notranslate nohighlight">\(k = M/\sqrt{L_p\,L_s} \leq 1\)</span>, with <span class="math notranslate nohighlight">\(k=1\)</span> recovering the ideal transformer above.</p>
+</section>
 </section>
 </section>
 
@@ -654,7 +729,15 @@ N_p &gt; N_s &amp;\Rightarrow\, a &gt; 1\,\, \textrm{step down}\end{split}\]</di
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electric-generators">4.2. Electric Generators</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electrical-transformers">4.3. Electrical Transformers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inductance">4.3. Inductance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#self-inductance">4.3.1. Self-Inductance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mutual-inductance">4.3.2. Mutual Inductance</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electrical-transformers">4.4. Electrical Transformers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#self-and-mutual-inductance-of-the-transformer">4.4.1. Self and Mutual Inductance of the Transformer</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 

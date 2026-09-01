@@ -29,6 +29,13 @@ Hence the motional emf is
 ```
 
 Now place the moving rod into a rectangular circuit so that the area enclosed by the loop changes with time.
+```{figure} ../figures/MotionalEMFRod.png
+---
+name: MotionalEMFRod
+---
+<b>Left</b> — the isolated rod: the magnetic force separates charge until the internal field $E=vB$ balances it. <b>Right</b> — the same rod
+closing a rectangular circuit, sweeping out area $A(t)=Lx(t)$ as it moves.
+```
 
 If the rod moves a distance $x(t)$,
 ```{math}
@@ -69,6 +76,13 @@ Consider a magnet moving past a stationary conducting loop.
   feel a genuine magnetic force $q({\bf v} \times {\bf B})$.
 - In the **rest frame of the conductor**, however, the charges start out at rest - yet a current is still induced.  There is no charge velocity for 
   the magnetic force to act on, so something else must be pushing the charges around the loop.
+```{figure} ../figures/TwoFrameArgument.png
+---
+name: TwoFrameArgument
+---
+The same relative motion, viewed in each frame: in the magnet's frame the induced current comes from a genuine $q\mathbf{v}\times\mathbf{B}$ force
+on the loop's moving charges; in the loop's frame the same current comes from an induced $\mathbf{E}$ field circulating around the (stationary) loop.
+```
 
 In this second frame, the effect of the moving magnet is described as an **induced electric field** circulating around the loop.  This is the deeper 
 content of Faraday's law:
@@ -140,6 +154,13 @@ below when discussing transformers.
 Consider a rectangular coil of $N$ turns and area $A$, rotating with constant angular velocity $\omega$ about an axis perpendicular to a uniform 
 magnetic field ${\bf B}$.  If $\theta(t) = \omega t$ is the angle between the coil's area normal $\hat{\bf n}$ and ${\bf B}$, the flux through the 
 coil is:
+```{figure} ../figures/ElectricGenerator.png
+---
+name: ElectricGenerator
+---
+A coil of area $A$ rotating at angular velocity $\omega$ in a uniform field $\bf B$; the angle $\theta=\omega t$ between the normal $\hat n$ and
+$\bf B$ sets the instantaneous flux through the coil.
+```
 ```{math}
 \Phi_B(t) = N\,B\,A\,\cos(\omega t)
 ```
@@ -157,6 +178,42 @@ turbine.
 Practical generators typically rotate a magnet inside a fixed set of coils, rather than rotating the coil itself, since this avoids needing sliding 
 electrical contacts (brushes) to extract high currents from a spinning part - but the physics, and Equation {eq}`GeneratorEMF`, are identical either 
 way, by exactly the same change-of-frame argument we made earlier for the moving magnet.
+
+## Inductance
+Before we look at transformers — which rely on two <em>coupled</em> coils — it's worth pausing on what Faraday's law says about a single coil, 
+and then about a pair of coils more generally.
+
+### Self-Inductance
+Consider a single coil of wire — a solenoid, say — carrying a current $I$. That current produces its own magnetic flux $\Phi_B$ threading the 
+coil's own turns. Provided the coil sits in a linear medium (no ferromagnetic saturation), $\Phi_B \propto I$, so the ratio is a fixed property of 
+the coil's geometry alone — its <b>self-inductance</b>:
+```{math}
+:label: SelfInductanceDef
+L \equiv \frac{N\,\Phi_B}{I}
+```
+If $I$ changes, Faraday's law tells us this induces a "back-emf" opposing the change (consistent with Lenz's law above):
+```{math}
+:label: SelfInductanceEmf
+\mathcal{E} = -N\,\frac{\mathrm{d}\Phi_B}{\mathrm{d}t} = -L\,\frac{\mathrm{d}I}{\mathrm{d}t}
+```
+This is exactly the physics behind the energy cost of "pumping up" a current in a coil, which we return to in the Energy chapter.
+
+### Mutual Inductance
+Now suppose we have <em>two</em> coils, arranged so that a current $I_1$ in coil 1 produces some flux $\Phi_{21}$ that also threads coil 2 (as it 
+does for the two windings of a transformer, sharing an iron core). By exactly the same logic as above, we define the <b>mutual inductance</b>:
+```{math}
+:label: MutualInductanceDef
+M \equiv \frac{N_2\,\Phi_{21}}{I_1}, \qquad \mathcal{E}_2 = -M\,\frac{\mathrm{d}I_1}{\mathrm{d}t}
+```
+i.e. a changing current in coil 1 induces an emf in coil 2, with $M$ again a purely geometric quantity depending on how the two coils are arranged 
+relative to one another.
+```{figure} ../figures/MutualInductanceCoils.png
+---
+name: MutualInductanceCoils
+---
+Two coils sharing a common flux path: coil 1's own flux $\Phi_B$ gives its self-inductance $L_1$, while the fraction $\Phi_{21}$ that also threads 
+coil 2 defines the mutual inductance $M$ between them.
+```
 
 ## Electrical Transformers
 We can apply Faraday's law to investigate the flow of magnetic fields and EMF's in a transformer, as depicted in {numref}`Transformer`, where an initial 
@@ -194,3 +251,18 @@ where $a$ is the so called turns ratio.  Combining with the energy conservation 
 N_p < N_s &\Rightarrow\, a < 1\,\, \textrm{step up}\\
 N_p > N_s &\Rightarrow\, a > 1\,\, \textrm{step down}
 ```
+
+### Self and Mutual Inductance of the Transformer
+Since (ignoring losses) all of the flux produced by the primary coil also threads the secondary, we can relate the mutual inductance $M$ directly 
+to the primary's self-inductance $L_p = N_p\Phi_B/I_p$:
+```{math}
+M = \frac{N_s\,\Phi_B}{I_p} = \frac{N_s}{N_p}\,L_p
+```
+Running the same argument the other way round (a current in the secondary inducing an emf in the primary) gives $M = (N_p/N_s)\,L_s$ as well; 
+setting these equal recovers $L_p/L_s = (N_p/N_s)^2$ — consistent with the turns-ratio result above — and combining the two expressions for $M$ 
+gives a strikingly simple result for an ideally-coupled transformer like ours, where every field line from one coil threads the other:
+```{math}
+M^2 = L_p\,L_s
+```
+More generally, for two coils that are not perfectly linked (some flux "leaks" and misses the other coil), one defines a <b>coupling coefficient</b> 
+$k = M/\sqrt{L_p\,L_s} \leq 1$, with $k=1$ recovering the ideal transformer above.

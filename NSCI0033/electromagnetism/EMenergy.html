@@ -65,7 +65,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'electromagnetism/EMenergy';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="7. Electromagnetic Scalar and Vector Potentials (non-examinable)" href="EMpotentials.html" />
+    <link rel="next" title="7. Particle Dynamics" href="../classicalmechanics/particledynamics.html" />
     <link rel="prev" title="5. Maxwell’s Equations" href="maxwellsequations.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -195,15 +195,14 @@
 <li class="toctree-l1"><a class="reference internal" href="faradayslaw.html">4. Faraday’s Law</a></li>
 <li class="toctree-l1"><a class="reference internal" href="maxwellsequations.html">5. Maxwell’s Equations</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">6. Energy in an Electromagnetic Field</a></li>
-<li class="toctree-l1"><a class="reference internal" href="EMpotentials.html">7. Electromagnetic Scalar and Vector Potentials (non-examinable)</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Classical Mechanics</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/particledynamics.html">8. Particle Dynamics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/newtonslaws.html">9. Newton’s Laws of Motion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/oscillations.html">10. Oscillations</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/gravity.html">11. Gravitation and Central Forces</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/systemsofparticles.html">12. Dynamics of Systems of Particles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/particledynamics.html">7. Particle Dynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/newtonslaws.html">8. Newton’s Laws of Motion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/oscillations.html">9. Oscillations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/gravity.html">10. Gravitation and Central Forces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../classicalmechanics/systemsofparticles.html">11. Dynamics of Systems of Particles</a></li>
 </ul>
 
     </div>
@@ -410,6 +409,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#energy-flux-and-the-poynting-vector">6.4. Energy Flux and the Poynting Vector</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electromagnetic-plane-waves">6.5. Electromagnetic Plane Waves</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-impedance">6.6. Characteristic Impedance*</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#radiation-pressure">6.7. Radiation Pressure*</a></li>
 </ul>
             </nav>
         </div>
@@ -524,10 +524,22 @@ modify this to consider a continuous charge density <span class="math notranslat
 Then we can define the energy density <span class="math notranslate nohighlight">\(u_E\)</span> through:</p>
 <div class="math notranslate nohighlight">
 \[U_E = \iiint u_E\,\mathrm{d} V= \iiint \frac{1}{2}\,\epsilon_0\,E^2 \, \mathrm{d} V \Longrightarrow u_E = \frac{1}{2}\,\epsilon_0\,E^2 \]</div>
+<p><strong>Connection to the parallel-plate capacitor.</strong> For the capacitor from the previous chapter, the field between the plates is uniform,
+<span class="math notranslate nohighlight">\(E = \sigma/\epsilon_0 = V_E/d\)</span>, filling a volume <span class="math notranslate nohighlight">\(A\,d\)</span>. The total stored energy is then just the energy density times this volume:</p>
+<div class="math notranslate nohighlight">
+\[U_E = u_E\,(A\,d) = \frac{1}{2}\,\epsilon_0\,\left(\frac{V_E}{d}\right)^2 (A\,d) = \frac{1}{2}\left(\frac{\epsilon_0\,A}{d}\right)V_E^2 = \frac{1}{2}\,C\,V_E^2\]</div>
+<p>using the capacitance <span class="math notranslate nohighlight">\(C = \epsilon_0 A/d\)</span> found previously — so the two ways of counting the energy (stored in the field, or stored in the
+charge configuration on the plates) agree exactly.</p>
 </section>
 <section id="energy-density-in-the-magnetic-field">
 <h2><span class="section-number">6.3. </span>Energy Density in the Magnetic Field<a class="headerlink" href="#energy-density-in-the-magnetic-field" title="Link to this heading">#</a></h2>
 <p>Consider a long solenoid (uniform magnetic field inside), of length <span class="math notranslate nohighlight">\( \ell \)</span>, cross-sectional area <span class="math notranslate nohighlight">\( A \)</span>, with <span class="math notranslate nohighlight">\( N \)</span> turns, carrying a current <span class="math notranslate nohighlight">\( I \)</span>.</p>
+<figure class="align-default" id="solenoidenergydensity">
+<img alt="../_images/SolenoidEnergyDensity.png" src="../_images/SolenoidEnergyDensity.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 6.1 </span><span class="caption-text">A long solenoid of length <span class="math notranslate nohighlight">\(\ell\)</span>, cross-sectional area <span class="math notranslate nohighlight">\(A\)</span>, and <span class="math notranslate nohighlight">\(N\)</span> turns, carrying current <span class="math notranslate nohighlight">\(I\)</span> and producing a uniform interior field <span class="math notranslate nohighlight">\(\bf B\)</span>.</span><a class="headerlink" href="#solenoidenergydensity" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
 <p>From Ampère’s law,</p>
 <div class="math notranslate nohighlight">
 \[B = \mu_0 \frac{N}{\ell} I,\]</div>
@@ -556,6 +568,12 @@ The instantaneous power delivered is</p>
 <p>Hence,</p>
 <div class="math notranslate nohighlight">
 \[U = \frac{1}{2}\mu_0 \frac{N^2 A}{\ell} I^2.\]</div>
+<p>Recall the self-inductance <span class="math notranslate nohighlight">\(L\)</span> from the previous chapter (Equation <a class="reference internal" href="faradayslaw.html#equation-selfinductancedef">(4.3)</a>) — for this solenoid, <span class="math notranslate nohighlight">\(L = \mu_0 N^2 A/\ell\)</span>, exactly
+the coefficient appearing above. The energy result can therefore be written compactly, and quite generally, as:</p>
+<div class="math notranslate nohighlight">
+\[U = \frac{1}{2}\,L\,I^2\]</div>
+<p>which is the magnetic-field analogue of the capacitor result <span class="math notranslate nohighlight">\(U_E = \tfrac{1}{2}\,C\,V_E^2\)</span> found above — in each case, the energy is stored in the
+field itself, but it is often more convenient to talk about it in terms of the circuit element (<span class="math notranslate nohighlight">\(L\)</span> or <span class="math notranslate nohighlight">\(C\)</span>) that produces that field.</p>
 <p>From</p>
 <div class="math notranslate nohighlight">
 \[B = \mu_0 \frac{N}{\ell} I,\]</div>
@@ -581,7 +599,7 @@ The instantaneous power delivered is</p>
 <p>We can also see that the form of the Equation <a class="reference internal" href="maxwellsequations.html#equation-curlb">(5.3)</a> in vacuum reveals that the units of the <span class="math notranslate nohighlight">\({\bf B}\)</span> field are related to the <span class="math notranslate nohighlight">\({\bf E}\)</span> field by:</p>
 <div class="math notranslate nohighlight" id="equation-bfrome">
 <span class="eqno">(6.5)<a class="headerlink" href="#equation-bfrome" title="Link to this equation">#</a></span>\[\frac{[B]}{[\textrm{Length}]} = \epsilon_0\,\mu_0\,\frac{[E]}{[\textrm{Time}]} \Rightarrow [B] = [E]\,[\textrm{Speed}]\,\epsilon_0\,\mu_0 \]</div>
-<p>Equation <a class="reference internal" href="maxwellsequations.html#equation-speedoflight">(5.10)</a> says <span class="math notranslate nohighlight">\(c = 1/\sqrt{\epsilon_0\,\mu_0}\)</span>, hence using <span class="math notranslate nohighlight">\(c\)</span> as the wave speed, <span class="math notranslate nohighlight">\(u_B\)</span> has the form:</p>
+<p>Equation <a class="reference internal" href="maxwellsequations.html#equation-speedoflight">(5.14)</a> says <span class="math notranslate nohighlight">\(c = 1/\sqrt{\epsilon_0\,\mu_0}\)</span>, hence using <span class="math notranslate nohighlight">\(c\)</span> as the wave speed, <span class="math notranslate nohighlight">\(u_B\)</span> has the form:</p>
 <div class="math notranslate nohighlight">
 \[u_B = \frac{1}{2}\,\epsilon_0\,c^2\,B^2 = \frac{1}{2\,\mu_0}\,B^2\]</div>
 </section>
@@ -618,7 +636,7 @@ own, it is continually exchanged with the matter carrying that current.</p>
 </section>
 <section id="electromagnetic-plane-waves">
 <h2><span class="section-number">6.5. </span>Electromagnetic Plane Waves<a class="headerlink" href="#electromagnetic-plane-waves" title="Link to this heading">#</a></h2>
-<p>Recall the plane wave solutions from Equation <a class="reference internal" href="maxwellsequations.html#equation-planewavesolns">(5.12)</a>:</p>
+<p>Recall the plane wave solutions from Equation <a class="reference internal" href="maxwellsequations.html#equation-planewavesolns">(5.16)</a>:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}{\bf E} &amp;=\begin{bmatrix}
  E_0 \\
@@ -640,7 +658,7 @@ time-averaged flux entirely.  Using the real fields:</p>
 <div class="math notranslate nohighlight">
 \[{\bf S} = \frac{E_0\,B_0}{2\,\mu_0}\Big[1 + \cos\big(2(k_z z - \omega t)\big)\Big]\,\hat{\bf z}\]</div>
 <p>which suggests for wave oscillations in the <span class="math notranslate nohighlight">\(({\bf x},\,{\bf y})\)</span> planes, the wave energy is transmitted in the <span class="math notranslate nohighlight">\({\bf z}\)</span> direction,
-as we see in <a class="reference internal" href="maxwellsequations.html#emplanewaves"><span class="std std-numref">Fig. 5.1</span></a> (we knew this from the Waves chapter).  Two features are worth pulling out separately here:</p>
+as we see in <a class="reference internal" href="maxwellsequations.html#emplanewaves"><span class="std std-numref">Fig. 5.2</span></a> (we knew this from the Waves chapter).  Two features are worth pulling out separately here:</p>
 <ul class="simple">
 <li><p>There is a constant, non-zero <em>average</em> flux <span class="math notranslate nohighlight">\(\langle {\bf S}\rangle = \frac{E_0 B_0}{2\mu_0}\,\hat{\bf z}\)</span> - this is the net rate the
 wave transports energy, and we will re-derive it independently (and check it agrees) in the next section.</p></li>
@@ -651,18 +669,18 @@ frequency <span class="math notranslate nohighlight">\(f_S = 2\,f_{E,\,B}\)</spa
 </section>
 <section id="characteristic-impedance">
 <h2><span class="section-number">6.6. </span>Characteristic Impedance*<a class="headerlink" href="#characteristic-impedance" title="Link to this heading">#</a></h2>
-<p>Another way to view these results is through Equation <a class="reference internal" href="maxwellsequations.html#equation-kebperp">(5.11)</a>,</p>
+<p>Another way to view these results is through Equation <a class="reference internal" href="maxwellsequations.html#equation-kebperp">(5.15)</a>,</p>
 <div class="math notranslate nohighlight">
 \[{\bf S} = \,\frac{1}{\mu_0}{\bf E}\times {\bf B} = \frac{1}{\mu_0}{\bf E}\times \left(\frac{1}{\omega} {\bf k} \times {\bf E}\right) 
 = \frac{1}{\omega\,\mu_0} \bigg[ \left({\bf E}\cdot {\bf E}\right){\bf k} - \left({\bf E} \cdot {\bf k} \right){\bf E} \bigg]\]</div>
-<p>where we have used the triple vector product expression, and given Equation <a class="reference internal" href="maxwellsequations.html#equation-kebperp">(5.11)</a> shows that <span class="math notranslate nohighlight">\(\bf E,\, k\)</span> are perpendicular:</p>
+<p>where we have used the triple vector product expression, and given Equation <a class="reference internal" href="maxwellsequations.html#equation-kebperp">(5.15)</a> shows that <span class="math notranslate nohighlight">\(\bf E,\, k\)</span> are perpendicular:</p>
 <div class="math notranslate nohighlight">
 \[{\bf S} = \frac{1}{\omega\,\mu_0}|{\bf E}|^2\,\,{\bf k} = \frac{k_z}{\omega\,\mu_0}|{\bf E}|^2\,\,\hat{{\bf z}}\]</div>
 <p>Given that <span class="math notranslate nohighlight">\(\omega / k_z = c\)</span> here, this means we can write the expression as:</p>
 <div class="math notranslate nohighlight">
 \[{\bf S} = \frac{1}{c\,\mu_0}\,|{\bf E}|^2\,\,\hat{{\bf z}}\]</div>
 <p>For a plane wave this will be a time varying expression, however recall in the Waves section we discussed time averaging waves when finding
-their power. For the plane wave propagating along the <span class="math notranslate nohighlight">\(z\)</span> axis in <a class="reference internal" href="maxwellsequations.html#equation-planewavesolns">(5.12)</a>:</p>
+their power. For the plane wave propagating along the <span class="math notranslate nohighlight">\(z\)</span> axis in <a class="reference internal" href="maxwellsequations.html#equation-planewavesolns">(5.16)</a>:</p>
 <div class="math notranslate nohighlight">
 \[{\bf E} = \textrm{Re}\Big[{\bf E_0}\,\exp(i({\bf k \cdot x} - \omega t))\Big] = {\bf E_0}\,\cos(k_z x - \omega t)\]</div>
 <p>therefore we find that:</p>
@@ -675,6 +693,29 @@ their power. For the plane wave propagating along the <span class="math notransl
 <span class="math notranslate nohighlight">\(\eta \simeq 377\, \Omega\)</span>, but in matter its value will vary according to <span class="math notranslate nohighlight">\(\epsilon(\omega),\,\mu(\omega)\)</span>, as mentioned previously.  This matches
 exactly the average flux <span class="math notranslate nohighlight">\(\langle {\bf S}\rangle = E_0 B_0/(2\mu_0)\)</span> found directly from the fields above, since in vacuum <span class="math notranslate nohighlight">\(B_0 = E_0/c\)</span> and
 <span class="math notranslate nohighlight">\(\eta = \mu_0 c\)</span>: <span class="math notranslate nohighlight">\(E_0 B_0/(2\mu_0) = E_0^2/(2\mu_0 c) = E_0^2/(2\eta)\)</span>, as it must.</p>
+</section>
+<section id="radiation-pressure">
+<h2><span class="section-number">6.7. </span>Radiation Pressure*<a class="headerlink" href="#radiation-pressure" title="Link to this heading">#</a></h2>
+<p>The Poynting vector tells us how energy flows in an electromagnetic wave — but a wave doing work on the charges it encounters (recall the
+<span class="math notranslate nohighlight">\({\bf J}\cdot{\bf E}\)</span> term from the energy-conservation argument above) is also exerting a force on them, in just the right direction to push them
+along the direction of propagation. Averaged over a cycle, this amounts to a genuine <b>radiation pressure</b>.</p>
+<figure class="align-default" id="radiationpressure">
+<img alt="../_images/RadiationPressure.png" src="../_images/RadiationPressure.png" />
+<figcaption>
+<p><span class="caption-number">Fig. 6.2 </span><span class="caption-text">An absorbing surface (left) receives momentum at a rate <span class="math notranslate nohighlight">\(\langle S\rangle/c\)</span>; a perfectly reflecting surface (right) receives twice that, since the
+field’s momentum is reversed rather than absorbed.</span><a class="headerlink" href="#radiationpressure" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<p>For a surface that fully absorbs an incident wave, momentum (like energy) is delivered at a rate set by <span class="math notranslate nohighlight">\(\langle S\rangle /c\)</span>, so the pressure
+exerted is:</p>
+<div class="math notranslate nohighlight">
+\[P_{rad} = \frac{\langle S \rangle}{c}\]</div>
+<p>For a surface that instead perfectly <em>reflects</em> the wave, the field’s momentum is reversed rather than absorbed — exactly as in an elastic
+collision, this doubles the momentum transfer:</p>
+<div class="math notranslate nohighlight">
+\[P_{rad} = \frac{2\,\langle S \rangle}{c}\]</div>
+<p>Radiation pressure from sunlight is tiny (order <span class="math notranslate nohighlight">\(\mu\textrm{Pa}\)</span> at Earth’s orbit) but not negligible over large areas or long times — it is a real
+engineering constraint on solar sails, and can dominate the orbital perturbations of small enough dust grains and satellites.</p>
 </section>
 </section>
 
@@ -718,11 +759,11 @@ exactly the average flux <span class="math notranslate nohighlight">\(\langle {\
       </div>
     </a>
     <a class="right-next"
-       href="EMpotentials.html"
+       href="../classicalmechanics/particledynamics.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">7. </span>Electromagnetic Scalar and Vector Potentials (non-examinable)</p>
+        <p class="prev-next-title"><span class="section-number">7. </span>Particle Dynamics</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -753,6 +794,7 @@ exactly the average flux <span class="math notranslate nohighlight">\(\langle {\
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#energy-flux-and-the-poynting-vector">6.4. Energy Flux and the Poynting Vector</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#electromagnetic-plane-waves">6.5. Electromagnetic Plane Waves</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#characteristic-impedance">6.6. Characteristic Impedance*</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#radiation-pressure">6.7. Radiation Pressure*</a></li>
 </ul>
   </nav></div>
 

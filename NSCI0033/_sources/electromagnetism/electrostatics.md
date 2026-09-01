@@ -90,6 +90,13 @@ Two point charges, $ q_1 $ and $ q_2 $, are placed in a 2D coordinate plane:
 - $ q_1 = +2 \, \mu\mathrm{C} $ is located at $ \mathbf{r}_1 = (0, 0) \, \mathrm{m} $ (origin).
 - $ q_2 = -3 \, \mu\mathrm{C} $ is located at $ \mathbf{r}_2 = (4, 0) \, \mathrm{m} $ (along the x-axis).
 - Find the net electric field $ \mathbf{E}_{\text{net}} $ at point $ P $ located at $ (2, 3) \, \mathrm{m} $.
+```{figure} ../figures/SuperpositionExample.png
+---
+name: SuperpositionExample
+---
+Geometry of the worked example: charges $q_1,\,q_2$ and field point $P$, with the individual field contributions $\mathbf{E}_1,\,\mathbf{E}_2$
+drawn at $P$ before they are added by superposition.
+```
 
 *Electric Field Contributions*
 The electric field $ \mathbf{E}_i $ due to a point charge $ q_i $ is:
@@ -182,6 +189,67 @@ Thus:
 ```{math}
 \mathbf{E}_{\text{net}} = 5022 \, \mathrm{N/C} \, \text{at an angle of } 96.6^\circ \, \text{counterclockwise from the } x\text{-axis.}
 ```
+
+## Electric Dipole
+One of the most important charge configurations in nature is the <mark>electric dipole</mark>: two equal and opposite charges $+q$ and $-q$, 
+separated by a small displacement $\mathbf{d}$ (pointing from the negative to the positive charge). Neutral atoms and molecules very often have 
+zero net charge but a non-zero separation of their positive and negative charge — this is exactly a dipole, and it is the reason polar molecules 
+(like water) interact so strongly with electric fields. We define the <mark>electric dipole moment</mark>:
+```{math}
+:label: DipoleMoment
+{\bf p} = q\,{\bf d}
+```
+```{figure} ../figures/ElectricDipoleField.png
+---
+name: ElectricDipoleField
+---
+An electric dipole: charges $+q,\,-q$ separated by $\bf d$, with dipole moment $\bf p=q\bf d$. The field at a far-away point on the axis is
+twice the magnitude of, and points opposite to, the field at the corresponding point on the equatorial plane.
+```
+
+By superposition, we could in principle add the two point-charge fields exactly using Equation {eq}`SuperpositionN` with $N=2$. What makes the 
+dipole useful, however, is the <em>far field</em> limit $r \gg d$, where the two nearly-cancelling contributions simplify enormously.
+
+**On the dipole axis.** Place $+q$ at $z = d/2$ and $-q$ at $z=-d/2$, and consider a point a distance $r$ away on the $z$ axis, with $r \gg d$:
+```{math}
+E_{axis} = \frac{q}{4\pi\,\epsilon_0}\left[\frac{1}{(r-d/2)^2} - \frac{1}{(r+d/2)^2}\right]
+```
+Expanding each term to first order in $d/r$ using $(1\mp d/2r)^{-2} \approx 1 \pm d/r$:
+```{math}
+E_{axis} \approx \frac{q}{4\pi\,\epsilon_0\,r^2}\left[\left(1+\frac{d}{r}\right) - \left(1-\frac{d}{r}\right)\right] = \frac{2\,q\,d}{4\pi\,\epsilon_0\,r^3} 
+= \frac{2\,p}{4\pi\,\epsilon_0\,r^3}
+```
+
+**On the equatorial plane** (the perpendicular bisector of $\bf d$), a short calculation along the same lines (the components of each field 
+perpendicular to the axis cancel, exactly as in the semicircular arc example later in this chapter) gives a field of the same magnitude but 
+<em>half</em> the size, and pointing in the <em>opposite</em> direction to $\bf p$:
+```{math}
+E_{eq} = -\frac{p}{4\pi\,\epsilon_0\,r^3}
+```
+
+These two special cases are limits of the general far-field expression for a dipole aligned along $\hat{\bf z}$, written in spherical polar 
+coordinates ($\theta$ measured from the dipole axis):
+```{math}
+:label: DipoleField
+{\bf E}({\bf r}) = \frac{p}{4\pi\,\epsilon_0\,r^3}\Big(2\cos\theta\,\hat{{\bf r}} + \sin\theta\,\hat{\boldsymbol\theta}\Big)
+```
+which reduces to $E_{axis}$ at $\theta=0$ and to $E_{eq}$ at $\theta = \pi/2$, as above. Notice the field falls off as $1/r^3$ rather than $1/r^2$ 
+— physically, this is because at large distance the $+q$ and $-q$ fields almost completely cancel, and only the leading correction from their 
+finite separation $d$ survives.
+
+**Dipole in an external field.** If a dipole is instead placed in a uniform external field ${\bf E}$ (rather than being the source of a field 
+itself), each charge feels a force $\pm q{\bf E}$; these are equal and opposite, so there is no net force, but since they act at different points 
+there is a net torque tending to align $\bf p$ with $\bf E$:
+```{math}
+:label: DipoleTorque
+{\boldsymbol \tau} = {\bf p} \times {\bf E}
+```
+and an associated potential energy, minimised when $\bf p$ is parallel to $\bf E$:
+```{math}
+U = -{\bf p}\cdot{\bf E}
+```
+We will meet an exact magnetic analogue of both of these results — a magnetic dipole moment, and its torque and energy in an external field — 
+in the next chapter.
 
 ## Gauss's Law
 Lets now look at electric fields from the point of view of a containing surface and flux crossing the surface boundary.  Starting with a charge 

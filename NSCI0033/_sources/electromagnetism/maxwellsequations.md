@@ -111,6 +111,51 @@ ${\bf E} \rightarrow {\bf D}$ and ${\bf B} \rightarrow {\bf H}$ fields, which we
 ```
 where $\rho_{free}$ and ${\bf J}_{free}$ represent charges that move within matter.  
 
+### Boundary Conditions at an Interface*
+Since real systems are rarely uniform all the way to infinity, it's worth asking how ${\bf E},\,{\bf D},\,{\bf B},\,{\bf H}$ behave when we cross a 
+boundary between two different media (or between a medium and vacuum). We can find these <b>boundary conditions</b> by shrinking Gauss's-law 
+pillboxes and Ampère/Faraday loops down until they hug the interface.
+```{figure} ../figures/BoundaryConditionsInterface.png
+---
+name: BoundaryConditionsInterface
+---
+<b>Left</b> — a pillbox shrunk flat across the interface, used to find the normal-component jump conditions on $\bf D,\,B$. <b>Right</b> — a loop 
+shrunk flat the same way, used to find the tangential-component conditions on $\bf E,\,H$.
+```
+
+**Normal components.** Take a thin pillbox straddling the interface, with its flat faces parallel to the surface and its height shrunk to zero. 
+Only the flat faces contribute to the flux integral, so Gauss's law $\oint {\bf D}\cdot\mathrm{d}{\bf A} = Q_{free,enc}$ gives:
+```{math}
+:label: BoundaryDnormal
+D_{2\perp} - D_{1\perp} = \sigma_{free}
+```
+i.e. the normal component of $\bf D$ jumps by exactly the free surface charge density $\sigma_{free}$ on the interface. Since $\nabla\cdot{\bf B}=0$ 
+always (Equation {eq}`divB`), the same pillbox argument applied to $\bf B$ finds no equivalent source term:
+```{math}
+:label: BoundaryBnormal
+B_{2\perp} = B_{1\perp}
+```
+— the normal component of $\bf B$ is always continuous.
+
+**Tangential components.** Now take a thin rectangular loop straddling the interface, with its long sides parallel to the surface and its short 
+sides shrunk to zero. Faraday's law $\oint {\bf E}\cdot\mathrm{d}{\bf \ell} = -\mathrm{d}\Phi_B/\mathrm{d}t$ has its right-hand side vanish as the 
+loop's enclosed area shrinks to zero, leaving:
+```{math}
+:label: BoundaryEtangential
+E_{2\parallel} = E_{1\parallel}
+```
+— the tangential component of $\bf E$ is always continuous. Applying the same shrinking-loop argument to Ampère's law $\oint {\bf H}\cdot 
+\mathrm{d}{\bf \ell} = I_{free,enc}$, the displacement-current term vanishes with the area but a free <em>surface</em> current density $K_{free}$ 
+can still contribute to $I_{enc}$ even in the limit:
+```{math}
+:label: BoundaryHtangential
+H_{2\parallel} - H_{1\parallel} = K_{free}
+```
+
+**A familiar special case.** Inside a conductor in electrostatic equilibrium we already found ${\bf E}=0$ (recall the Conductors section from the 
+first chapter). Equation {eq}`BoundaryEtangential` then tells us the tangential field just outside the conductor's surface must vanish too — the 
+electric field at a conductor's surface is always purely normal to it, exactly as the field lines were drawn in that earlier figure.
+
 
 ## Magnetic Monopoles*
 If magnetic monopoles were found to exist, then we could add the additional terms to Maxwell's equations that would need to be present:
@@ -286,5 +331,95 @@ $\epsilon = \epsilon_0\,\epsilon_r$ and so:
 ```
 If we calculate the energy of waves travelling through this media, the dispersion part corresponds to the energy losses of the electromagnetic field.
 
-Maxwell's equations can also be rewritten in terms of a scalar and vector potential $\phi,\,{\bf A}$ - a different, and often more powerful, way to view 
-the same physics, which we take up in its own chapter next.
+Maxwell's equations can also be rewritten in terms of a scalar and vector potential $\phi,\,{\bf A}$ - a different, and often more powerful, way to view the same physics.
+
+## Electromagnetic Scalar and Vector Potentials (non-examinable)
+
+There is a different way to view these equations of electromagnetism, using the rules of vector calculus. Lets begin simply by expressing the 
+electric field ${\bf E}$ in terms of a potential:
+```{math}
+:label: electricpotential1
+{\bf E} = -\nabla \phi
+```
+where $\phi = \phi(x,\,y,\,z)$ is the scalar electric potential.  Gauss's law $\nabla\cdot {\bf E} = \rho/\epsilon_0$ means this now forms a Poisson equation:
+```{math}
+\nabla^2\phi = -\frac{\rho}{\epsilon_0}
+```
+However the issue with Equation {eq}`electricpotential1` is that it lacks any time dependence, which to solve Faraday's law 
+$\nabla \times {\bf E} = -\partial {\bf B}/\partial t$ can cause issues:
+```{math}
+\nabla \times {\bf E} = -\nabla \times \nabla \phi = 0 
+```
+where this result stems simply from vector calculus identities.  Therefore in order to solve problems with time dependence, we must add a vector potential ${\bf A}$:
+```{math}
+{\bf E} = -\nabla \phi - \frac{\partial {\bf A}}{\partial t}
+```
+Substituting this into Faraday's law now results in:
+```{math}
+\nabla \times {\bf E} = -\nabla \times \nabla \phi - \nabla \times \frac{\partial {\bf A}}{\partial t} = 
+0 - \frac{\partial}{\partial t}\left(\nabla \times {\bf A}\right) = - \frac{\partial {\bf B}}{\partial t}
+```
+which neatly suggests that:
+```{math}
+{\bf B} = \nabla \times {\bf A}
+```
+which again through vector calculus identities satisfies $\nabla \cdot {\bf B} = 0$.  If we re-examine Gauss's and Ampère's laws in light of these additions we find:
+```{math}
+\nabla \cdot {\bf E} &= \,-\frac{\partial}{\partial t}\left( \nabla \cdot {\bf A}\right) - \nabla^2\phi = \frac{\rho}{\epsilon_0}\\
+\nabla \times {\bf B} &=\, \nabla \times \left( \nabla \times {\bf A} \right) = \mu_0 {\bf J} + \mu_0 \epsilon_0 \frac{\partial {\bf E}}{\partial t} \\ 
+&= \,\mu_0 {\bf J} - \mu_0 \epsilon_0 \frac{\partial}{\partial t} \nabla \phi - \mu_0 \epsilon_0 \frac{\partial^2 {\bf A}}{\partial t^2}
+```
+which we can rearrange, collect together terms and use vector identities to find a modified wave equation:
+```{math}
+\frac{1}{c^2}\frac{\partial^2 {\bf A}}{\partial t^2} = 
+\nabla^2 {\bf A} - \nabla \left(\nabla \cdot {\bf A} + \frac{1}{c^2}\frac{\partial \phi}{\partial t} \right) + \mu_0 {\bf J}
+```
+These two sets of equations are non-trivial to solve for $\phi$ and ${\bf A}$. There are however a number of symmetries in this system of equations, 
+one is that we can shift the parameters $\phi,\,{\bf A}$ by functions of space and time and see what equations these should satisfy:
+```{math}
+{\bf A} &\rightarrow\, {\bf A} + \alpha({\bf x},\,t) \\
+\phi &\rightarrow\, \phi + f({\bf x},\,t)
+```
+where $f$ is a scalar shift and $\alpha$ is a vector shift.  If these shifts are to be symmetries of the electromagnetic equations, 
+then they should NOT change the electric and magnetic fields overall, which means that:
+```{math}
+{\bf E} &\rightarrow -\frac{\partial}{\partial t}\left( {\bf A} + \alpha\right) - \nabla(\phi + f) = {\bf E} - \frac{\partial \alpha}{\partial t} - \nabla f \\
+{\bf B} &\rightarrow \nabla \times \left( {\bf A} + \alpha\right) = \nabla \times {\bf A} + \nabla \times \alpha = {\bf B} + \nabla \times \alpha 
+```
+and hence for unchanged fields, we must simultaneously satisfy:
+```{math}
+\nabla \times \alpha &=\, 0 \\
+\frac{\partial \alpha}{\partial t} + \nabla f &=\, 0
+```
+Given that we can write a vector field with vanishing curl as a gradient of a scalar, 
+```{math}
+\alpha = \nabla \lambda
+```
+this means our second condition has the form
+```{math}
+\nabla f = -\frac{\partial \alpha}{\partial t} = -\nabla \left(\frac{\partial \lambda}{\partial t} \right)
+```
+which we can rewrite our initial transformations in terms of 
+```{math}
+{\bf A} &\rightarrow\, {\bf A} + \nabla \lambda\\
+\phi &\rightarrow\, \phi - \frac{\partial \lambda}{\partial t}
+```
+Despite these transformations leaving ${\bf E},\,{\bf B}$ unchanged, the equations for Gauss's and Ampère's laws are not invariant, since $\nabla \cdot {\bf A}$ 
+is still unconstrained.  Thus we can use different choices of $\phi$ and ${\bf A}$ here to simplify solving these.  These different choices are known as 
+<b>Gauge Choices</b>.
+
+Two choices are particularly common. The <b>Lorenz gauge</b> imposes:
+```{math}
+\nabla \cdot {\bf A} + \frac{1}{c^2}\frac{\partial \phi}{\partial t} = 0
+```
+which is exactly the combination needed to turn the modified wave equation above (and its scalar counterpart) into two clean, decoupled wave 
+equations — one for $\bf A$, one for $\phi$ — each sourced only by ${\bf J}$ or $\rho$ respectively. The <b>Coulomb gauge</b>, $\nabla\cdot{\bf A}=0$, 
+is often more convenient in problems with no time dependence, since it reduces Gauss's law back to the familiar Poisson equation for $\phi$ alone.
+
+Writing electromagnetism this way opens the door to genuinely quantum effects with no classical analogue - the clearest example is the 
+Aharonov-Bohm (AB) effect, in which the potentials $\phi,\,{\bf A}$ produce a measurable physical effect (a phase shift in a charged particle's 
+wavefunction) even in a region where ${\bf E}$ and ${\bf B}$ are both exactly zero.  For more information on the AB effect, check out 
+[these DAMTP notes](https://www.damtp.cam.ac.uk/user/tong/qhe/qhe.pdf).
+
+
+

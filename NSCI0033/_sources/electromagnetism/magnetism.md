@@ -47,6 +47,40 @@ we see that if there is no charge velocity, the magnetic field has no effect on 
 field may then interact with it.  Additionally this means if the magnetic field ${\bf B}$ is directed parallel to the charge velocity ${\bf v}$ i.e. $\theta = 0$, 
 then the magnetic field has no effect on charges.  Likewise we see a maximum force felt with $\theta = \pi/2$, i.e. perpendicular charge velocity to magnetic field.
 
+## Circular Motion in a Uniform Magnetic Field
+A particularly important consequence of the Lorentz force follows directly from the bullet points above: since ${\bf F}_B = q{\bf v}\times{\bf B}$ 
+is always perpendicular to $\bf v$, it can never change the <em>speed</em> of a charge, only its <em>direction</em>. For a charge $q$ (mass $m$) 
+moving with speed $v$ perpendicular to a uniform field $\bf B$, the magnetic force therefore acts purely as a centripetal force, producing uniform 
+circular motion:
+```{math}
+q\,v\,B = \frac{m\,v^2}{r} \quad \Rightarrow \quad r = \frac{m\,v}{q\,B}
+```
+This radius is often called the <b>cyclotron radius</b> (or gyroradius). The period of the resulting circular motion is:
+```{math}
+:label: CyclotronPeriod
+T = \frac{2\pi r}{v} = \frac{2\pi m}{q B}
+```
+Notice that $T$ (and so the <b>cyclotron frequency</b> $\omega_c = qB/m$) does not depend on the speed $v$ at all — faster particles simply move on 
+larger circles, taking the same time to go around. This is the operating principle of the <b>cyclotron</b>, a particle accelerator that repeatedly 
+kicks charges to higher speeds while they stay resonant with a fixed-frequency alternating field, and of the <b>mass spectrometer</b>, which infers 
+an unknown mass-to-charge ratio $m/q$ from a measured orbit radius $r$ at known $v,\,B$.
+
+If we now also allow a uniform electric field ${\bf E}$, perpendicular to both $\bf v$ and $\bf B$, we can arrange for the electric and magnetic 
+forces to exactly cancel:
+```{math}
+q\,E = q\,v\,B \quad \Rightarrow \quad v = \frac{E}{B}
+```
+— exactly the same balance we will meet again when we derive the motional emf in the next chapter. Only charges moving at this precise speed pass 
+through undeflected; this is the basis of a <b>velocity selector</b>, often used to prepare a beam of known speed before it enters a mass 
+spectrometer or cyclotron.
+```{figure} ../figures/CyclotronVelocitySelector.png
+---
+name: CyclotronVelocitySelector
+---
+<b>Left</b> — a charge moving perpendicular to a uniform $\bf B$ (into the page) traces a circle of radius $r=mv/qB$. <b>Right</b> — a velocity 
+selector: crossed uniform $\bf E$ and $\bf B$ fields, with only charges at $v=E/B$ passing through undeflected.
+```
+
 ## Current as Moving Charge
 Before we can go further — finding either the force on a current-carrying wire, or the field a current produces — it helps to translate "current" into the language 
 of moving charges. If we take a conducting wire and pass an electric field ${\bf E}$ through it, free charges will begin to move setting up a current $I$. 
@@ -64,6 +98,37 @@ I\,\mathrm{\bf d} \ell = n\,A\,\mathrm{d} \ell\,q\,|{\bf v}|\,\hat{\bf z} = \mat
 where $N$ is the number of free charges in the conductor and we have moved the vector dependence from the direction of the length element 
 $\mathrm{\bf d} \ell$ to the drift velocity $\bf v$.  This suggests we have a <em>current momentum</em> $Q\,{\bf v}$ in the wire — a quantity we will put to 
 immediate use both for the force on a current-carrying wire (Laplace Force, below) and for the field it produces (Biot-Savart Law).
+
+## The Hall Effect
+Equation {eq}`driftvelocity` tells us that the charge carriers in a current-carrying conductor have some drift velocity $\bf v$ — and moving 
+charges in a magnetic field feel a Lorentz force. Consider a flat conducting slab of width $w$ and thickness $t$, carrying a current $I$ along its 
+length, placed in a uniform field $\bf B$ perpendicular to the slab's flat face. The charge carriers drifting along the slab feel a sideways force 
+$q{\bf v}\times{\bf B}$, and are pushed towards one edge of the slab.
+```{figure} ../figures/HallEffect.png
+---
+name: HallEffect
+---
+The Hall effect: a current-carrying slab in a perpendicular field $\bf B$ develops a transverse charge separation, and so a transverse Hall field 
+$E_H$ and voltage $V_H$, once the magnetic and electric forces on the carriers balance.
+```
+
+Charge builds up on that edge (and a deficit on the other) until the resulting transverse electric field ${\bf E}_H$ — the <b>Hall field</b> — 
+exerts an equal and opposite force, restoring equilibrium:
+```{math}
+q\,E_H = q\,v\,B \quad \Rightarrow \quad E_H = v\,B
+```
+This produces a measurable transverse potential difference across the width of the slab, the <b>Hall voltage</b>:
+```{math}
+V_H = E_H\,w = v\,B\,w
+```
+Using Equation {eq}`driftvelocity` with $A = w\,t$ to eliminate the (usually unknown) drift velocity $v$ in favour of the measured current $I$:
+```{math}
+:label: HallVoltage
+V_H = \frac{I\,B}{n\,q\,t}
+```
+The <b>Hall effect</b> is a genuinely useful diagnostic: since $I$, $B$ and $t$ are all directly measurable, a measured $V_H$ gives the charge 
+carrier density $n$ directly — and the <em>sign</em> of $V_H$ reveals the sign of the charge carriers themselves. This is how we know, for 
+example, that current in some semiconductors is effectively carried by positive charge carriers (holes) rather than electrons.
 
 ## Laplace Force
 If we put a wire carrying a current $I$, which has electrons moving with a drift velocity $v$, in a magnetic field $\bf B$, then by Ampère's law the current's magnetic 
@@ -411,6 +476,42 @@ name: BFieldCoilofWireFull
 Full magnetic field are a coil of current carrying wire, the straight line through the middle of the coil represents the field calculated along the $z$ axis.
 ```
 
+### Magnetic Dipole Moment and Torque*
+Looking back at the on-axis field we just found for a single circular loop, in the far-field limit $z \gg R$ this simplifies (dropping $R^2$ next 
+to $z^2$) to:
+```{math}
+{\bf B} \approx \frac{\mu_0\,I\,R^2}{2\,z^3}\,{\mathbf{e_ z}} = \frac{\mu_0}{4\pi}\frac{2m}{z^3}\,{\mathbf{e_ z}}
+```
+where we define the <b>magnetic dipole moment</b> of the loop:
+```{math}
+:label: MagDipoleMoment
+{\bf m} = I\,A\,\hat{{\bf n}}
+```
+with $A = \pi R^2$ the loop area and $\hat{\bf n}$ the normal direction set by the right hand rule from the direction of current flow. This is 
+exactly the magnetic analogue of the electric dipole field found in the previous chapter (Equation {eq}`DipoleField`), with 
+$1/4\pi\epsilon_0 \leftrightarrow \mu_0/4\pi$ and $p \leftrightarrow m$ — indeed a current loop behaves, from far away, exactly like a tiny bar 
+magnet with moment $\bf m$.
+
+If instead this current loop sits in an external uniform field $\bf B$, we can find the torque it feels. Take a rectangular loop of sides $a$ and 
+$b$ (area $A = ab$), free to rotate about an axis through its centre, with its normal $\hat{\bf n}$ making an angle $\theta$ with $\bf B$. The two 
+sides of length $a$ perpendicular to the rotation axis each carry a Laplace force of magnitude $F = I\,a\,B$; these two forces are equal, 
+opposite, and offset by a perpendicular distance $b\sin\theta$, forming a couple:
+```{math}
+\tau = F\,(b\sin\theta) = I\,a\,b\,B\sin\theta = I\,A\,B\sin\theta = m\,B\sin\theta
+```
+which we can write in vector form (with a similar right-hand-rule argument to fix the direction) as:
+```{math}
+:label: MagDipoleTorque
+{\boldsymbol\tau} = {\bf m}\times{\bf B}
+```
+and an associated potential energy $U = -{\bf m}\cdot{\bf B}$, exactly paralleling the electric dipole result from the previous chapter.
+```{figure} ../figures/MagneticDipoleTorque.png
+---
+name: MagneticDipoleTorque
+---
+<b>Left</b> — a current loop's far field looks exactly like that of a point dipole $\bf m=IA\,\hat n$. <b>Right</b> — in an external field $\bf B$, 
+the Laplace forces on the loop's two sides perpendicular to the rotation axis form a couple, giving $\tau = mB\sin\theta$.
+```
 
 ### Magnetic Field in Solenoids*
 Through superposition of coils, we can find the magnetic field around a solenoid, as shown in {numref}`BFieldSolenoid`.  The (almost) 

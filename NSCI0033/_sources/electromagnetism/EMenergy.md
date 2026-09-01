@@ -121,8 +121,22 @@ Then we can define the energy density $u_E$ through:
 U_E = \iiint u_E\,\mathrm{d} V= \iiint \frac{1}{2}\,\epsilon_0\,E^2 \, \mathrm{d} V \Longrightarrow u_E = \frac{1}{2}\,\epsilon_0\,E^2 
 ```
 
+**Connection to the parallel-plate capacitor.** For the capacitor from the previous chapter, the field between the plates is uniform, 
+$E = \sigma/\epsilon_0 = V_E/d$, filling a volume $A\,d$. The total stored energy is then just the energy density times this volume:
+```{math}
+U_E = u_E\,(A\,d) = \frac{1}{2}\,\epsilon_0\,\left(\frac{V_E}{d}\right)^2 (A\,d) = \frac{1}{2}\left(\frac{\epsilon_0\,A}{d}\right)V_E^2 = \frac{1}{2}\,C\,V_E^2
+```
+using the capacitance $C = \epsilon_0 A/d$ found previously — so the two ways of counting the energy (stored in the field, or stored in the 
+charge configuration on the plates) agree exactly.
+
 ## Energy Density in the Magnetic Field
 Consider a long solenoid (uniform magnetic field inside), of length $ \ell $, cross-sectional area $ A $, with $ N $ turns, carrying a current $ I $.
+```{figure} ../figures/SolenoidEnergyDensity.png
+---
+name: SolenoidEnergyDensity
+---
+A long solenoid of length $\ell$, cross-sectional area $A$, and $N$ turns, carrying current $I$ and producing a uniform interior field $\bf B$.
+```
 
 From Ampère's law,
 ```{math}
@@ -165,6 +179,14 @@ Hence,
 ```{math}
 U = \frac{1}{2}\mu_0 \frac{N^2 A}{\ell} I^2.
 ```
+
+Recall the self-inductance $L$ from the previous chapter (Equation {eq}`SelfInductanceDef`) — for this solenoid, $L = \mu_0 N^2 A/\ell$, exactly 
+the coefficient appearing above. The energy result can therefore be written compactly, and quite generally, as:
+```{math}
+U = \frac{1}{2}\,L\,I^2
+```
+which is the magnetic-field analogue of the capacitor result $U_E = \tfrac{1}{2}\,C\,V_E^2$ found above — in each case, the energy is stored in the 
+field itself, but it is often more convenient to talk about it in terms of the circuit element ($L$ or $C$) that produces that field.
 
 From
 ```{math}
@@ -314,3 +336,28 @@ where $\eta$ is the characteristic impedance of the transmission medium, which h
 $\eta \simeq 377\, \Omega$, but in matter its value will vary according to $\epsilon(\omega),\,\mu(\omega)$, as mentioned previously.  This matches 
 exactly the average flux $\langle {\bf S}\rangle = E_0 B_0/(2\mu_0)$ found directly from the fields above, since in vacuum $B_0 = E_0/c$ and 
 $\eta = \mu_0 c$: $E_0 B_0/(2\mu_0) = E_0^2/(2\mu_0 c) = E_0^2/(2\eta)$, as it must.
+
+## Radiation Pressure*
+The Poynting vector tells us how energy flows in an electromagnetic wave — but a wave doing work on the charges it encounters (recall the 
+${\bf J}\cdot{\bf E}$ term from the energy-conservation argument above) is also exerting a force on them, in just the right direction to push them 
+along the direction of propagation. Averaged over a cycle, this amounts to a genuine <b>radiation pressure</b>.
+```{figure} ../figures/RadiationPressure.png
+---
+name: RadiationPressure
+---
+An absorbing surface (left) receives momentum at a rate $\langle S\rangle/c$; a perfectly reflecting surface (right) receives twice that, since the 
+field's momentum is reversed rather than absorbed.
+```
+
+For a surface that fully absorbs an incident wave, momentum (like energy) is delivered at a rate set by $\langle S\rangle /c$, so the pressure 
+exerted is:
+```{math}
+P_{rad} = \frac{\langle S \rangle}{c}
+```
+For a surface that instead perfectly <em>reflects</em> the wave, the field's momentum is reversed rather than absorbed — exactly as in an elastic 
+collision, this doubles the momentum transfer:
+```{math}
+P_{rad} = \frac{2\,\langle S \rangle}{c}
+```
+Radiation pressure from sunlight is tiny (order $\mu\textrm{Pa}$ at Earth's orbit) but not negligible over large areas or long times — it is a real 
+engineering constraint on solar sails, and can dominate the orbital perturbations of small enough dust grains and satellites.

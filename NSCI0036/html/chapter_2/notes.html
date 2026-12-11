@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>2. Arrays and Plotting &#8212; Scientific Computing Workbook</title>
+    <title>Arrays and Plotting &#8212; Scientific Computing Workbook</title>
   
   
   
@@ -64,8 +64,8 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapter_2/notes';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="3. Functions" href="../chapter_3/notes.html" />
-    <link rel="prev" title="1. Fundamentals" href="../chapter_1/notes.html" />
+    <link rel="next" title="Workshop 2: Modelling Change" href="workshop.html" />
+    <link rel="prev" title="Workshop 1: Solutions" href="../chapter_1/workshop_solutions.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -185,11 +185,44 @@
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Programming with Python</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../chapter_1/notes.html">1. Fundamentals</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Arrays and Plotting</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapter_3/notes.html">3. Functions</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapter_4/notes.html">4. Lists and Strings</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapter_5/notes.html">5. Further Arrays</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapter_1/notes.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../chapter_1/workshop.html">Workshop 1: Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1/workshop_solutions.html">Workshop 1: Solutions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Arrays and Plotting</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="workshop.html">Workshop 2: Modelling Change</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="workshop_solutions.html">Workshop 2: Solutions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="exercises.html">Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapter_3/notes.html">Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3/workshop.html">Workshop 3: Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3/exercises.html">Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapter_4/notes.html">Lists and Strings</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_4/workshop.html">Workshop 4: Lists and Strings</a></li>
+
+<li class="toctree-l2 has-children"><a class="reference internal" href="../chapter_4/l_systems.html">L-Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_4/l_systems_solutions.html">L-Systems Solutions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapter_5/notes.html">Further Arrays</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../chapter_5/workshop.html">Workshop 5: Further Arrays</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_5/workshop_solutions.html">Workshop 5: Solutions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5/exercises.html">Exercises</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -386,13 +419,13 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-libraries">2.1. Python Libraries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-libraries">2.2. Importing Libraries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numpy-arrays">2.3. <code class="docutils literal notranslate"><span class="pre">numpy</span></code> Arrays</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-arrays">2.4. Slicing Arrays</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-numpy-arrays">2.5. Creating Numpy Arrays</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-loops">2.6. <code class="docutils literal notranslate"><span class="pre">for</span></code> Loops</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-using-matplotlib">2.7. Plotting using Matplotlib</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-libraries">Python Libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-libraries">Importing Libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numpy-arrays"><code class="docutils literal notranslate"><span class="pre">numpy</span></code> Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-arrays">Slicing Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-numpy-arrays">Creating Numpy Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-loops"><code class="docutils literal notranslate"><span class="pre">for</span></code> Loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-using-matplotlib">Plotting using Matplotlib</a></li>
 </ul>
             </nav>
         </div>
@@ -405,13 +438,13 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="arrays-and-plotting">
-<h1><span class="section-number">2. </span>Arrays and Plotting<a class="headerlink" href="#arrays-and-plotting" title="Link to this heading">#</a></h1>
+<h1>Arrays and Plotting<a class="headerlink" href="#arrays-and-plotting" title="Link to this heading">#</a></h1>
 <section id="python-libraries">
-<h2><span class="section-number">2.1. </span>Python Libraries<a class="headerlink" href="#python-libraries" title="Link to this heading">#</a></h2>
+<h2>Python Libraries<a class="headerlink" href="#python-libraries" title="Link to this heading">#</a></h2>
 <p>The standard Python language is very extensive, containing a wide range of built-in data types and functions, some of which we looked at last week. In addition, we can access an ever-growing collection of Python code libraries. A library is a package of pre-built code that provides useful functions to extend the standard Python library. Probably the two most useful libraries for scientists are <code class="docutils literal notranslate"><span class="pre">numpy</span></code> (for numerical computing) and <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> (for plotting graphs).</p>
 </section>
 <section id="importing-libraries">
-<h2><span class="section-number">2.2. </span>Importing Libraries<a class="headerlink" href="#importing-libraries" title="Link to this heading">#</a></h2>
+<h2>Importing Libraries<a class="headerlink" href="#importing-libraries" title="Link to this heading">#</a></h2>
 <p>To access <code class="docutils literal notranslate"><span class="pre">numpy</span></code> the numpy library we first have to import it using the <code class="docutils literal notranslate"><span class="pre">import</span></code> keyword.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -447,7 +480,7 @@ document.write(`
 <p>See the online documentation for the many mathematical <a class="reference external" href="https://numpy.org/doc/stable/reference/routines.math.html">functions</a> and <a class="reference external" href="https://numpy.org/doc/stable/reference/constants.html">constants</a> defined by <code class="docutils literal notranslate"><span class="pre">numpy</span></code>.</p>
 <div class="exercise admonition" id="exercise_2_1">
 
-<p class="admonition-title"><span class="caption-number">Exercise 2.1 </span></p>
+<p class="admonition-title"><span class="caption-number">Exercise 27 </span></p>
 <section id="exercise-content">
 <p>Import the numpy library and use it to calculate</p>
 <div class="math notranslate nohighlight">
@@ -456,7 +489,7 @@ document.write(`
 </div>
 <div class="solution dropdown admonition" id="chapter_2/notes-solution-1">
 
-<p class="admonition-title">Solution to<a class="reference internal" href="#exercise_2_1"> Exercise 2.1</a></p>
+<p class="admonition-title">Solution to<a class="reference internal" href="#exercise_2_1"> Exercise 27</a></p>
 <section id="solution-content">
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -489,7 +522,7 @@ document.write(`
 </div>
 </section>
 <section id="numpy-arrays">
-<h2><span class="section-number">2.3. </span><code class="docutils literal notranslate"><span class="pre">numpy</span></code> Arrays<a class="headerlink" href="#numpy-arrays" title="Link to this heading">#</a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">numpy</span></code> Arrays<a class="headerlink" href="#numpy-arrays" title="Link to this heading">#</a></h2>
 <p>An array is a Numpy data type that stores a sequence of values. For example, suppose we have the following data representing five years’ population data:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -542,7 +575,7 @@ Population in year 3: 54
 </div>
 <div class="exercise admonition" id="exercise_2_2">
 
-<p class="admonition-title"><span class="caption-number">Exercise 2.2 </span></p>
+<p class="admonition-title"><span class="caption-number">Exercise 28 </span></p>
 <section id="exercise-content">
 <p>Use <code class="docutils literal notranslate"><span class="pre">np.array</span></code> to create an array with the following values <code class="docutils literal notranslate"><span class="pre">1,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">6,</span> <span class="pre">8</span></code>.</p>
 <p>Change the value of the element at index position <code class="docutils literal notranslate"><span class="pre">4</span></code> to <code class="docutils literal notranslate"><span class="pre">5</span></code> instead of <code class="docutils literal notranslate"><span class="pre">6</span></code>.</p>
@@ -550,7 +583,7 @@ Population in year 3: 54
 </div>
 <div class="solution dropdown admonition" id="chapter_2/notes-solution-3">
 
-<p class="admonition-title">Solution to<a class="reference internal" href="#exercise_2_2"> Exercise 2.2</a></p>
+<p class="admonition-title">Solution to<a class="reference internal" href="#exercise_2_2"> Exercise 28</a></p>
 <section id="solution-content">
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -574,7 +607,7 @@ Population in year 3: 54
 </div>
 </section>
 <section id="slicing-arrays">
-<h2><span class="section-number">2.4. </span>Slicing Arrays<a class="headerlink" href="#slicing-arrays" title="Link to this heading">#</a></h2>
+<h2>Slicing Arrays<a class="headerlink" href="#slicing-arrays" title="Link to this heading">#</a></h2>
 <p><strong>Slicing</strong> means extracting a portion of an array from one given index to another given index. The basic syntax is</p>
 <p><code class="docutils literal notranslate"><span class="pre">x[start:end]</span></code></p>
 <p>which extracts the elements of <code class="docutils literal notranslate"><span class="pre">x</span></code> starting at index <code class="docutils literal notranslate"><span class="pre">start</span></code> and ending at index <code class="docutils literal notranslate"><span class="pre">end</span></code>. The result  includes the start index but excludes the end index. For example,</p>
@@ -643,7 +676,7 @@ Population in year 3: 54
 </div>
 </section>
 <section id="creating-numpy-arrays">
-<h2><span class="section-number">2.5. </span>Creating Numpy Arrays<a class="headerlink" href="#creating-numpy-arrays" title="Link to this heading">#</a></h2>
+<h2>Creating Numpy Arrays<a class="headerlink" href="#creating-numpy-arrays" title="Link to this heading">#</a></h2>
 <p>Above, we created an array using the <code class="docutils literal notranslate"><span class="pre">np.array</span></code> function. Other ways to create an array include the functions <code class="docutils literal notranslate"><span class="pre">np.zeros</span></code> and <code class="docutils literal notranslate"><span class="pre">np.linspace</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -674,7 +707,7 @@ Population in year 3: 54
 </div>
 <div class="exercise admonition" id="exercise_2_3">
 
-<p class="admonition-title"><span class="caption-number">Exercise 2.3 </span></p>
+<p class="admonition-title"><span class="caption-number">Exercise 29 </span></p>
 <section id="exercise-content">
 <p>Use <code class="docutils literal notranslate"><span class="pre">np.linspace</span></code> to create an array with the following values:</p>
 <p><code class="docutils literal notranslate"><span class="pre">[0.,</span> <span class="pre">0.25,</span> <span class="pre">0.5,</span> <span class="pre">0.75,</span> <span class="pre">1.]</span></code></p>
@@ -682,7 +715,7 @@ Population in year 3: 54
 </div>
 <div class="solution dropdown admonition" id="chapter_2/notes-solution-5">
 
-<p class="admonition-title">Solution to<a class="reference internal" href="#exercise_2_3"> Exercise 2.3</a></p>
+<p class="admonition-title">Solution to<a class="reference internal" href="#exercise_2_3"> Exercise 29</a></p>
 <section id="solution-content">
 <p>The array contains 5 numbers so <code class="docutils literal notranslate"><span class="pre">num</span> <span class="pre">=</span> <span class="pre">5</span></code>; it starts at 0 and ends at 1 so we need:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
@@ -693,7 +726,7 @@ Population in year 3: 54
 </div>
 </section>
 <section id="for-loops">
-<h2><span class="section-number">2.6. </span><code class="docutils literal notranslate"><span class="pre">for</span></code> Loops<a class="headerlink" href="#for-loops" title="Link to this heading">#</a></h2>
+<h2><code class="docutils literal notranslate"><span class="pre">for</span></code> Loops<a class="headerlink" href="#for-loops" title="Link to this heading">#</a></h2>
 <p>A <code class="docutils literal notranslate"><span class="pre">for</span></code> loop is used to iterate over a sequence of values. The simplest form of the <code class="docutils literal notranslate"><span class="pre">for</span></code> statement is to iterate over a range of <code class="docutils literal notranslate"><span class="pre">n</span></code> integer values. For example, the following code will execute the indented statements once for each integer from <code class="docutils literal notranslate"><span class="pre">0</span></code> to <code class="docutils literal notranslate"><span class="pre">4</span></code>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -752,7 +785,7 @@ i = 9
 </div>
 <div class="exercise admonition" id="exercise_2_4">
 
-<p class="admonition-title"><span class="caption-number">Exercise 2.4 </span></p>
+<p class="admonition-title"><span class="caption-number">Exercise 30 </span></p>
 <section id="exercise-content">
 <p>Write a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop which prints the following:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">i</span> <span class="o">=</span> <span class="mi">2</span>
@@ -765,7 +798,7 @@ i = 9
 </div>
 <div class="solution dropdown admonition" id="chapter_2/notes-solution-7">
 
-<p class="admonition-title">Solution to<a class="reference internal" href="#exercise_2_4"> Exercise 2.4</a></p>
+<p class="admonition-title">Solution to<a class="reference internal" href="#exercise_2_4"> Exercise 30</a></p>
 <section id="solution-content">
 <p>The first value is 2, so <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">2</span></code>; the final value is 11 so <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span> <span class="pre">=</span> <span class="pre">11</span></code>, therefore <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">=</span> <span class="pre">12</span></code>; the values increase in steps of 3 so <code class="docutils literal notranslate"><span class="pre">step</span> <span class="pre">=</span> <span class="pre">3</span></code>, so we need:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
@@ -776,7 +809,7 @@ i = 9
 </div>
 </section>
 <section id="plotting-using-matplotlib">
-<h2><span class="section-number">2.7. </span>Plotting using Matplotlib<a class="headerlink" href="#plotting-using-matplotlib" title="Link to this heading">#</a></h2>
+<h2>Plotting using Matplotlib<a class="headerlink" href="#plotting-using-matplotlib" title="Link to this heading">#</a></h2>
 <p>Suppose we have collected the following data which we would like to plot on a line graph.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
@@ -822,7 +855,7 @@ i = 9
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&lt;matplotlib.lines.Line2D at 0x2a3bad68cd0&gt;]
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&lt;matplotlib.lines.Line2D at 0x17b03088cd0&gt;]
 </pre></div>
 </div>
 <img alt="../_images/9585f0e2e16daa47c7201462036cabe068c57aa1ef1c11c19417df6d30f9af7b.png" src="../_images/9585f0e2e16daa47c7201462036cabe068c57aa1ef1c11c19417df6d30f9af7b.png" />
@@ -840,7 +873,7 @@ i = 9
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&lt;matplotlib.lines.Line2D at 0x2a3bae55310&gt;]
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>[&lt;matplotlib.lines.Line2D at 0x17b03175310&gt;]
 </pre></div>
 </div>
 <img alt="../_images/c2856e01ee9efea1d76580f5c19d72710d49a30bc9695b31814ce6867b6fce6c.png" src="../_images/c2856e01ee9efea1d76580f5c19d72710d49a30bc9695b31814ce6867b6fce6c.png" />
@@ -866,7 +899,7 @@ i = 9
 </div>
 <div class="exercise admonition" id="exercise_2_5">
 
-<p class="admonition-title"><span class="caption-number">Exercise 2.5 </span></p>
+<p class="admonition-title"><span class="caption-number">Exercise 31 </span></p>
 <section id="exercise-content">
 <p>Plot the following data on a line graph. Include axis labels and a suitable title.</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -896,7 +929,7 @@ i = 9
 </div>
 <div class="solution dropdown admonition" id="chapter_2/notes-solution-9">
 
-<p class="admonition-title">Solution to<a class="reference internal" href="#exercise_2_5"> Exercise 2.5</a></p>
+<p class="admonition-title">Solution to<a class="reference internal" href="#exercise_2_5"> Exercise 31</a></p>
 <section id="solution-content">
 <p>The time data contains 6 evenly-spaced time points starting at 5 and ending at 30, so we can use <code class="docutils literal notranslate"><span class="pre">np.linspace</span></code> to create the array. The mass data is not a straightforward sequence, so it is easier to just hard code the array.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># record data</span>
@@ -914,6 +947,8 @@ i = 9
 </section>
 </div>
 </section>
+<div class="toctree-wrapper compound">
+</div>
 </section>
 
     <script type="text/x-thebe-config">
@@ -947,20 +982,20 @@ i = 9
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../chapter_1/notes.html"
+       href="../chapter_1/workshop_solutions.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">1. </span>Fundamentals</p>
+        <p class="prev-next-title">Workshop 1: Solutions</p>
       </div>
     </a>
     <a class="right-next"
-       href="../chapter_3/notes.html"
+       href="workshop.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">3. </span>Functions</p>
+        <p class="prev-next-title">Workshop 2: Modelling Change</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -980,13 +1015,13 @@ i = 9
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-libraries">2.1. Python Libraries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-libraries">2.2. Importing Libraries</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numpy-arrays">2.3. <code class="docutils literal notranslate"><span class="pre">numpy</span></code> Arrays</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-arrays">2.4. Slicing Arrays</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-numpy-arrays">2.5. Creating Numpy Arrays</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-loops">2.6. <code class="docutils literal notranslate"><span class="pre">for</span></code> Loops</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-using-matplotlib">2.7. Plotting using Matplotlib</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-libraries">Python Libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#importing-libraries">Importing Libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numpy-arrays"><code class="docutils literal notranslate"><span class="pre">numpy</span></code> Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-arrays">Slicing Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-numpy-arrays">Creating Numpy Arrays</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-loops"><code class="docutils literal notranslate"><span class="pre">for</span></code> Loops</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-using-matplotlib">Plotting using Matplotlib</a></li>
 </ul>
   </nav></div>
 

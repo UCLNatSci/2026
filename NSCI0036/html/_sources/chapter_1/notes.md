@@ -322,6 +322,7 @@ print("v:", v)
 
 +++
 
+<!--
 ## Getting Help
 
 `print` is the first of many Python in-built functions that we will study.
@@ -337,6 +338,8 @@ For example, from this we can see how to change the default seperator using `sep
 ```{code-cell} ipython3
 print("1", "2", "3", sep="-")
 ```
+
+-->
 
 (fundamentals_modulo_arithmetic)=
 ## Modulo Arithmetic
@@ -359,7 +362,7 @@ To calculate the remainder after floor division, use the **modulus** operator `%
 9 % 4
 ```
 
-### Example 1
+### Example
 The `%` operator is useful to determine if a variable is divisible by a number. For example, if a number is even its remainder after dividing by 2 is zero; if it is odd its remainder after dividing by 2 is 1:
 
 ```{code-cell} ipython3
@@ -369,7 +372,8 @@ x = 6
 print(x % 2)
 ```
 
-### Example 2
+<!--
+### Example
 Suppose we have 1234 pennies in the piggy-bank. How much do we have in pounds and pence? First we divide by 100 to get the whole number of pounds:
 
 ```{code-cell} ipython3
@@ -384,6 +388,7 @@ Next we use the `%` operator to find the number of pence:
 pence = num_pennies % 100
 print("Pence:", pence)
 ```
+-->
 
 ## Repeating code using `while`
 

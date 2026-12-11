@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>4. Lists and Strings &#8212; Scientific Computing Workbook</title>
+    <title>Lists and Strings &#8212; Scientific Computing Workbook</title>
   
   
   
@@ -62,8 +62,8 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'chapter_4/notes';</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="5. Further Arrays" href="../chapter_5/notes.html" />
-    <link rel="prev" title="3. Functions" href="../chapter_3/notes.html" />
+    <link rel="next" title="Workshop 4: Lists and Strings" href="workshop.html" />
+    <link rel="prev" title="Exercises" href="../chapter_3/exercises.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -183,11 +183,44 @@
         </ul>
         <p aria-level="2" class="caption" role="heading"><span class="caption-text">Programming with Python</span></p>
 <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../chapter_1/notes.html">1. Fundamentals</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapter_2/notes.html">2. Arrays and Plotting</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapter_3/notes.html">3. Functions</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">4. Lists and Strings</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../chapter_5/notes.html">5. Further Arrays</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapter_1/notes.html">Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../chapter_1/workshop.html">Workshop 1: Fundamentals</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_1/workshop_solutions.html">Workshop 1: Solutions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapter_2/notes.html">Arrays and Plotting</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../chapter_2/workshop.html">Workshop 2: Modelling Change</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_2/workshop_solutions.html">Workshop 2: Solutions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_2/exercises.html">Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapter_3/notes.html">Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3/workshop.html">Workshop 3: Functions</a></li>
+
+<li class="toctree-l2"><a class="reference internal" href="../chapter_3/exercises.html">Exercises</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Lists and Strings</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="workshop.html">Workshop 4: Lists and Strings</a></li>
+
+<li class="toctree-l2 has-children"><a class="reference internal" href="l_systems.html">L-Systems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="l_systems_solutions.html">L-Systems Solutions</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../chapter_5/notes.html">Further Arrays</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../chapter_5/workshop.html">Workshop 5: Further Arrays</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../chapter_5/workshop_solutions.html">Workshop 5: Solutions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../chapter_5/exercises.html">Exercises</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -384,20 +417,20 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lists">4.1. Lists</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#traversing-lists">4.2. Traversing Lists</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appending-elements-to-a-list">4.3. Appending Elements to a List</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-a-list-element">4.4. Finding a List Element</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings">4.5. Strings</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-variables">4.6. String Variables</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-concatenation">4.7. String Concatenation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-between-strings-and-numbers">4.8. Converting between strings and numbers</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-methods">4.9. String Methods</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings-and-characters">4.10. Strings and Characters</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-lists-and-strings">4.11. Slicing Lists and Strings</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">4.12. Example</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#escape-sequences">4.13. Escape Sequences</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-line-strings">4.14. Multi-line Strings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lists">Lists</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#traversing-lists">Traversing Lists</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appending-elements-to-a-list">Appending Elements to a List</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-a-list-element">Finding a List Element</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings">Strings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-variables">String Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-concatenation">String Concatenation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-between-strings-and-numbers">Converting between strings and numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-methods">String Methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings-and-characters">Strings and Characters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-lists-and-strings">Slicing Lists and Strings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#escape-sequences">Escape Sequences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-line-strings">Multi-line Strings</a></li>
 </ul>
             </nav>
         </div>
@@ -410,7 +443,7 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="lists-and-strings">
-<h1><span class="section-number">4. </span>Lists and Strings<a class="headerlink" href="#lists-and-strings" title="Link to this heading">#</a></h1>
+<h1>Lists and Strings<a class="headerlink" href="#lists-and-strings" title="Link to this heading">#</a></h1>
 <div class="tip admonition">
 <p class="admonition-title">What you’ll learn</p>
 <ul class="simple">
@@ -424,7 +457,7 @@ document.write(`
 </ul>
 </div>
 <section id="lists">
-<h2><span class="section-number">4.1. </span>Lists<a class="headerlink" href="#lists" title="Link to this heading">#</a></h2>
+<h2>Lists<a class="headerlink" href="#lists" title="Link to this heading">#</a></h2>
 <p>A <code class="docutils literal notranslate"><span class="pre">list</span></code> is a Python data type that stores a sequence of values. For example, suppose we have the following data representing five years’ population data:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -495,7 +528,7 @@ Population in year 3: 102
 </div>
 </section>
 <section id="traversing-lists">
-<h2><span class="section-number">4.2. </span>Traversing Lists<a class="headerlink" href="#traversing-lists" title="Link to this heading">#</a></h2>
+<h2>Traversing Lists<a class="headerlink" href="#traversing-lists" title="Link to this heading">#</a></h2>
 <p>There are two ways of accessing all elements of a list. The first way is to use a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop to loop over all index values. We use the Python function <code class="docutils literal notranslate"><span class="pre">len</span></code> to determine the number of elements in the list.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -536,7 +569,7 @@ Population: 206
 </div>
 </section>
 <section id="appending-elements-to-a-list">
-<h2><span class="section-number">4.3. </span>Appending Elements to a List<a class="headerlink" href="#appending-elements-to-a-list" title="Link to this heading">#</a></h2>
+<h2>Appending Elements to a List<a class="headerlink" href="#appending-elements-to-a-list" title="Link to this heading">#</a></h2>
 <p>After a list is created, we can add items to it using the <code class="docutils literal notranslate"><span class="pre">append</span></code> method. Suppose that we have recorded the species population for the next year as <code class="docutils literal notranslate"><span class="pre">420</span></code>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -569,7 +602,7 @@ Population: 206
 </div>
 </section>
 <section id="finding-a-list-element">
-<h2><span class="section-number">4.4. </span>Finding a List Element<a class="headerlink" href="#finding-a-list-element" title="Link to this heading">#</a></h2>
+<h2>Finding a List Element<a class="headerlink" href="#finding-a-list-element" title="Link to this heading">#</a></h2>
 <p>If you want to know the index of an element in a list, use the <code class="docutils literal notranslate"><span class="pre">index</span></code> method. <code class="docutils literal notranslate"><span class="pre">string.index(s)</span></code> returns the first element equal to argument <code class="docutils literal notranslate"><span class="pre">s</span></code>:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -587,10 +620,10 @@ Population: 206
 </div>
 </section>
 <section id="strings">
-<h2><span class="section-number">4.5. </span>Strings<a class="headerlink" href="#strings" title="Link to this heading">#</a></h2>
+<h2>Strings<a class="headerlink" href="#strings" title="Link to this heading">#</a></h2>
 </section>
 <section id="string-variables">
-<h2><span class="section-number">4.6. </span>String Variables<a class="headerlink" href="#string-variables" title="Link to this heading">#</a></h2>
+<h2>String Variables<a class="headerlink" href="#string-variables" title="Link to this heading">#</a></h2>
 <p>A string is data type representing character data. In Python, string literals are surrounded either by double quote <code class="docutils literal notranslate"><span class="pre">&quot;</span></code> or single quote <code class="docutils literal notranslate"><span class="pre">'</span></code> characters.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -609,7 +642,7 @@ Population: 206
 </div>
 </section>
 <section id="string-concatenation">
-<h2><span class="section-number">4.7. </span>String Concatenation<a class="headerlink" href="#string-concatenation" title="Link to this heading">#</a></h2>
+<h2>String Concatenation<a class="headerlink" href="#string-concatenation" title="Link to this heading">#</a></h2>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">+</span></code> symbol to <strong>concatentate</strong> strings</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -658,7 +691,7 @@ Population: 206
 </div>
 </section>
 <section id="converting-between-strings-and-numbers">
-<h2><span class="section-number">4.8. </span>Converting between strings and numbers<a class="headerlink" href="#converting-between-strings-and-numbers" title="Link to this heading">#</a></h2>
+<h2>Converting between strings and numbers<a class="headerlink" href="#converting-between-strings-and-numbers" title="Link to this heading">#</a></h2>
 <p>Functions <code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">int</span></code> and <code class="docutils literal notranslate"><span class="pre">float</span></code> are available to convert between strings and other data types.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -692,7 +725,7 @@ Population: 206
 </div>
 </section>
 <section id="string-methods">
-<h2><span class="section-number">4.9. </span>String Methods<a class="headerlink" href="#string-methods" title="Link to this heading">#</a></h2>
+<h2>String Methods<a class="headerlink" href="#string-methods" title="Link to this heading">#</a></h2>
 <p>A string is an <strong>object</strong>, which is a data type with <strong>methods</strong> directly attached with it which can be called similarly to calling a function. The <code class="docutils literal notranslate"><span class="pre">upper</span></code> method converts a string to upper case, and <code class="docutils literal notranslate"><span class="pre">lower</span></code> to lowercase:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -756,7 +789,7 @@ jeremy bentham
 </div>
 </section>
 <section id="strings-and-characters">
-<h2><span class="section-number">4.10. </span>Strings and Characters<a class="headerlink" href="#strings-and-characters" title="Link to this heading">#</a></h2>
+<h2>Strings and Characters<a class="headerlink" href="#strings-and-characters" title="Link to this heading">#</a></h2>
 <p>A string is composed of a sequence of characters, and most of the operations that can be performed on lists can also be performed on strings. For example, individual characters can be accessed using square brackets enclosing the index position.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -807,7 +840,7 @@ jeremy bentham
 </div>
 </section>
 <section id="slicing-lists-and-strings">
-<h2><span class="section-number">4.11. </span>Slicing Lists and Strings<a class="headerlink" href="#slicing-lists-and-strings" title="Link to this heading">#</a></h2>
+<h2>Slicing Lists and Strings<a class="headerlink" href="#slicing-lists-and-strings" title="Link to this heading">#</a></h2>
 <p>Given a list or string, we can access a single element using square brackets:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -853,7 +886,7 @@ jeremy bentham
 </div>
 </section>
 <section id="example">
-<h2><span class="section-number">4.12. </span>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
 <p>Natural Sciences modules are identified by a 8 character code consisting of <code class="docutils literal notranslate"><span class="pre">NSCI</span></code> followed by a four digit number. The following paragraph of text contains Natural Sciences module codes mixed up with other data. We will write Python code to extract a list of Module codes from the text.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -883,7 +916,7 @@ jeremy bentham
 </div>
 </section>
 <section id="escape-sequences">
-<h2><span class="section-number">4.13. </span>Escape Sequences<a class="headerlink" href="#escape-sequences" title="Link to this heading">#</a></h2>
+<h2>Escape Sequences<a class="headerlink" href="#escape-sequences" title="Link to this heading">#</a></h2>
 <p>If you want to include special characters in a string, use an <strong>escape sequence</strong>. Precede the character you want to want to escape by a backslash character <code class="docutils literal notranslate"><span class="pre">\</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -942,7 +975,7 @@ ABC
 </div>
 </section>
 <section id="multi-line-strings">
-<h2><span class="section-number">4.14. </span>Multi-line Strings<a class="headerlink" href="#multi-line-strings" title="Link to this heading">#</a></h2>
+<h2>Multi-line Strings<a class="headerlink" href="#multi-line-strings" title="Link to this heading">#</a></h2>
 <p>String literals can span multiple lines, using triple-quotes: <code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;</span></code>…<code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">'''</span></code>…<code class="docutils literal notranslate"><span class="pre">'''</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -964,6 +997,8 @@ not even a mouse.
 </div>
 </div>
 </section>
+<div class="toctree-wrapper compound">
+</div>
 </section>
 
     <script type="text/x-thebe-config">
@@ -997,20 +1032,20 @@ not even a mouse.
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../chapter_3/notes.html"
+       href="../chapter_3/exercises.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title"><span class="section-number">3. </span>Functions</p>
+        <p class="prev-next-title">Exercises</p>
       </div>
     </a>
     <a class="right-next"
-       href="../chapter_5/notes.html"
+       href="workshop.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title"><span class="section-number">5. </span>Further Arrays</p>
+        <p class="prev-next-title">Workshop 4: Lists and Strings</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -1030,20 +1065,20 @@ not even a mouse.
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lists">4.1. Lists</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#traversing-lists">4.2. Traversing Lists</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appending-elements-to-a-list">4.3. Appending Elements to a List</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-a-list-element">4.4. Finding a List Element</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings">4.5. Strings</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-variables">4.6. String Variables</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-concatenation">4.7. String Concatenation</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-between-strings-and-numbers">4.8. Converting between strings and numbers</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-methods">4.9. String Methods</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings-and-characters">4.10. Strings and Characters</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-lists-and-strings">4.11. Slicing Lists and Strings</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">4.12. Example</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#escape-sequences">4.13. Escape Sequences</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-line-strings">4.14. Multi-line Strings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lists">Lists</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#traversing-lists">Traversing Lists</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#appending-elements-to-a-list">Appending Elements to a List</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-a-list-element">Finding a List Element</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings">Strings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-variables">String Variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-concatenation">String Concatenation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-between-strings-and-numbers">Converting between strings and numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#string-methods">String Methods</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#strings-and-characters">Strings and Characters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-lists-and-strings">Slicing Lists and Strings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#escape-sequences">Escape Sequences</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-line-strings">Multi-line Strings</a></li>
 </ul>
   </nav></div>
 

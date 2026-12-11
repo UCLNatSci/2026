@@ -11,8 +11,11 @@ kernelspec:
   name: python3
 ---
 
-# Fundamentals
+```{attention}
+Before you start, create a new folder and notebook to do your work. See [](create-folder-label) in the Getting Started section.
+```
 
+# Fundamentals
 
 Programming is all about breaking down a problem into simple steps that a computer can understand. In our case the 'simple steps' are instructions, written in the Python programming language, which perform operations such as arithmetic calculations or setting the value of variables. These instructions are usually performed one at a time in sequence, although some instructions might cause the program to branch to a different section of code or to repeat a section of code. In this section we will introduce some of the most common Python constructs and some techniques to solve simple computational problems.
 
